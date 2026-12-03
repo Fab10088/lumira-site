@@ -1,0 +1,110 @@
+{
+  "titre": "Semaine du 15 au 21 septembre 2026",
+  "debut": "2026-09-15",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "Entre fête et compétition : Munich ouvre l’Oktoberfest, Saint-Sébastien lève le rideau, Montréal accueille les Mondiaux de cyclisme, tandis que l’OMS plaide pour des soins plus sûrs et plus justes.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Les Mondiaux de cyclisme s’ouvrent à Montréal",
+      "titre_court": "Les Mondiaux sur route s’ouvrent au Canada",
+      "categorie": "Cyclisme",
+      "lieu": "Montréal, Canada",
+      "lieu_court": "Montréal",
+      "date": "2026-09-20",
+      "texte": "Pour la première fois depuis 2015, les Championnats du monde de cyclisme sur route posent leurs roues en Amérique du Nord : Montréal accueille l’épreuve du 20 au 27 septembre. Contre-la-montre, courses en ligne et maillot arc-en-ciel à la clé, sur un parcours exigeant tracé dans la ville. La planète vélo retient son souffle.",
+      "image": "/media/actus/mondiaux-cyclisme-montreal-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UCI",
+          "lien": "https://www.uci.org/pressrelease/200-days-to-go-a-look-at-the-courses-of-the-2026-uci-road-world/7MNCbBHZySudjNAoDW4R8x"
+        },
+        {
+          "media": "Cyclingnews",
+          "lien": "https://www.cyclingnews.com/pro-cycling/races/2026-uci-road-world-championships"
+        }
+      ]
+    },
+    {
+      "titre": "L’Oktoberfest lève les chopes pour sa 191e édition",
+      "titre_court": "L’Oktoberfest lève les chopes pour sa 191e édition",
+      "categorie": "Société",
+      "lieu": "Munich, Allemagne",
+      "lieu_court": "Munich",
+      "date": "2026-09-19",
+      "texte": "Au cri de « O’zapft is! », Munich a ouvert le 19 septembre la 191e édition de l’Oktoberfest sur la Theresienwiese. Jusqu’au 4 octobre, la plus grande fête populaire du monde attire des millions de visiteurs autour de ses tentes à bière, parades en costumes et manèges. Un rituel bavarois devenu un phénomène culturel planétaire.",
+      "image": "/media/actus/oktoberfest-2026-munich.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Ville de Munich",
+          "lien": "https://www.muenchen.de/int/en/events/oktoberfest.html"
+        }
+      ]
+    },
+    {
+      "titre": "Saint-Sébastien ouvre sa 74e édition",
+      "titre_court": "Le festival basque ouvre sa 74e édition",
+      "categorie": "Cinéma",
+      "lieu": "Saint-Sébastien, Espagne",
+      "lieu_court": "Saint-Sébastien",
+      "date": "2026-09-18",
+      "texte": "La 74e édition du festival de Saint-Sébastien a ouvert ses portes le 18 septembre, la dernière sous la direction de José Luis Rebordinos. Pendant neuf jours, le plus grand rendez-vous du cinéma en langue espagnole fait concourir les films pour la Coquille d’or. Une édition de transition pour l’un des festivals majeurs d’Europe.",
+      "image": "/media/actus/san-sebastian-2026-ouverture.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "San Sebastián Festival",
+          "lien": "https://www.sansebastianfestival.com/eng"
+        },
+        {
+          "media": "Cineuropa",
+          "lien": "https://cineuropa.org/newsdetail/493564/"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de la sécurité des patients",
+      "titre_court": "Journée mondiale de la sécurité des patients",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-17",
+      "texte": "Le 17 septembre, la Journée mondiale de la sécurité des patients a mis l’accent sur les soins sûrs face aux maladies chroniques — cardiovasculaires, cancers, diabète. Chaque année, des millions de patients sont victimes d’erreurs évitables dans les systèmes de santé. L’OMS appelle à faire de la sécurité des soins une priorité mondiale.",
+      "image": "/media/actus/journee-securite-patients-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/campaigns/world-patient-safety-day"
+        },
+        {
+          "media": "Erevo",
+          "lien": "https://www.erevo.fr/blog/securite-soins-maladies-chroniques-oms-2026"
+        }
+      ]
+    },
+    {
+      "titre": "L’OMS veut sécuriser l’accès aux anticancéreux pour enfants",
+      "titre_court": "L’OMS veut sécuriser les anticancéreux pour enfants",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-15",
+      "texte": "L’OMS a dévoilé une stratégie 2026-2030 pour garantir l’accès aux médicaments contre les cancers de l’enfant, alors que, dans de nombreux pays, moins de la moitié des traitements essentiels sont disponibles. Chaque année, quelque 400 000 enfants développent un cancer, avec des chances de survie très inégales selon les pays. Un enjeu de justice sanitaire mondiale.",
+      "image": "/media/actus/oms-cancers-enfants-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/initiatives/the-global-initiative-for-childhood-cancer"
+        },
+        {
+          "media": "Presse Mag",
+          "lien": "https://pressemag.fr/article/oms-strategie-medicaments-cancer-enfants-2026"
+        }
+      ]
+    }
+  ]
+}

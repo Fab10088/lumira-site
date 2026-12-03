@@ -1,0 +1,98 @@
+{
+  "titre": "Semaine du 17 au 23 novembre 2026",
+  "debut": "2026-11-17",
+  "resume": "5 actualités · Sport, société & santé",
+  "introduction": "Verstappen gagne à Las Vegas, les droits de l’enfant et la philosophie à l’honneur, la Coupe Davis couronne l’année du tennis et la BPCO mobilise.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Verstappen remporte le Grand Prix de Las Vegas",
+      "titre_court": "Verstappen remporte le Grand Prix de Las Vegas",
+      "categorie": "Formule 1",
+      "lieu": "Las Vegas, États-Unis",
+      "lieu_court": "Las Vegas",
+      "date": "2026-11-21",
+      "texte": "Sur le Strip illuminé, Max Verstappen a résisté à George Russell pour signer sa 75e victoire en carrière, sa troisième à Las Vegas, alors qu’Antonelli a déjà été sacré champion.",
+      "image": "/media/actus/gp-las-vegas-2026-verstappen.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Silverstone",
+          "lien": "https://www.silverstone.co.uk/news/f1-2026-las-vegas-grand-prix-results-verstappen-wins-after-race-long-battle-russell"
+        },
+        {
+          "media": "Al Jazeera",
+          "lien": "https://www.aljazeera.com/sports/2026/11/22/max-verstappen-las-vegas-grand-prix-f1-norris-piastri-russell-antonelli"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de l’enfance",
+      "titre_court": "Journée mondiale de l’enfance",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-20",
+      "texte": "Le 20 novembre, la Journée mondiale de l’enfance a rappelé les droits fondamentaux des enfants, alors que des millions d’entre eux restent privés d’école, de soins ou de protection.",
+      "image": "/media/actus/journee-enfance-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UNICEF / ONU",
+          "lien": "https://www.un.org/fr/observances/world-childrens-day"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de la BPCO",
+      "titre_court": "Journée mondiale de la BPCO",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-18",
+      "texte": "Le 18 novembre, la Journée mondiale de la BPCO a alerté sur cette maladie pulmonaire chronique, l’une des premières causes de mortalité, encore trop peu diagnostiquée.",
+      "image": "/media/actus/journee-bpco-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "GOLD",
+          "lien": "https://goldcopd.org/world-copd-day/"
+        }
+      ]
+    },
+    {
+      "titre": "La Coupe Davis couronne la saison du tennis",
+      "titre_court": "La Coupe Davis couronne la saison du tennis",
+      "categorie": "Tennis",
+      "lieu": "Bologne, Italie",
+      "lieu_court": "Italie",
+      "date": "2026-11-22",
+      "texte": "La phase finale de la Coupe Davis a réuni les meilleures nations pour le dernier grand rendez-vous de la saison, où le tennis se joue par équipe et pour les couleurs d’un pays.",
+      "image": "/media/actus/coupe-davis-finales-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Coupe Davis",
+          "lien": "https://www.daviscup.com/"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de la philosophie",
+      "titre_court": "Journée mondiale de la philosophie",
+      "categorie": "Culture",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-19",
+      "texte": "Le 19 novembre, l’UNESCO a célébré la philosophie comme espace de dialogue et de pensée critique, un besoin renouvelé à l’heure des fractures et de la désinformation.",
+      "image": "/media/actus/journee-philosophie-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU",
+          "lien": "https://www.un.org/fr/observances/philosophy-day"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "titre": "Semaine du 27 octobre au 2 novembre 2026",
+  "debut": "2026-10-27",
+  "resume": "5 actualités · Sport, société & santé",
+  "introduction": "Antonelli champion du monde de F1, New York court son marathon, le Mexique fête ses morts et le monde se mobilise contre l’AVC.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Antonelli champion du monde de Formule 1 à Mexico",
+      "titre_court": "Antonelli champion du monde de Formule 1",
+      "categorie": "Formule 1",
+      "lieu": "Mexico, Mexique",
+      "lieu_court": "Mexico",
+      "date": "2026-11-01",
+      "texte": "Verstappen a gagné le Grand Prix du Mexique, mais c’est Kimi Antonelli qui a fait la fête : en terminant troisième, le pilote Mercedes a décroché son premier titre de champion du monde, à 20 ans.",
+      "image": "/media/actus/gp-mexique-2026-antonelli-champion.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "PlanetF1",
+          "lien": "https://www.planetf1.com/news/f1-results-mexico-city-grand-prix-2026-race"
+        },
+        {
+          "media": "The Race",
+          "lien": "https://www.the-race.com/formula-1/f1-2026-mexican-grand-prix-race-result/"
+        }
+      ]
+    },
+    {
+      "titre": "Des dizaines de milliers de coureurs au Marathon de New York",
+      "titre_court": "Des dizaines de milliers de coureurs au Marathon de NY",
+      "categorie": "Athlétisme",
+      "lieu": "New York, États-Unis",
+      "lieu_court": "New York",
+      "date": "2026-11-01",
+      "texte": "Le 1er novembre, le marathon de New York a lancé des dizaines de milliers de coureurs à travers les cinq quartiers, dans l’un des plus grands rendez-vous de course à pied au monde.",
+      "image": "/media/actus/marathon-new-york-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "NYRR",
+          "lien": "https://www.nyrr.org/tcsnycmarathon"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de l’AVC",
+      "titre_court": "Journée mondiale de l’AVC",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-29",
+      "texte": "Le 29 octobre, la Journée mondiale de l’AVC a rappelé que l’accident vasculaire cérébral, l’une des premières causes de handicap, peut souvent être évité et que chaque minute compte.",
+      "image": "/media/actus/journee-avc-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "World Stroke Organization",
+          "lien": "https://www.world-stroke.org/world-stroke-day-campaign"
+        }
+      ]
+    },
+    {
+      "titre": "Le Mexique célèbre son Jour des morts",
+      "titre_court": "Le Mexique célèbre son Jour des morts",
+      "categorie": "Culture",
+      "lieu": "Mexique",
+      "lieu_court": "Mexique",
+      "date": "2026-11-01",
+      "texte": "Les 1er et 2 novembre, le Dia de los Muertos a illuminé le Mexique d’autels fleuris et de défilés colorés. Une fête inscrite au patrimoine de l’UNESCO, où la mort se célèbre avec la vie.",
+      "image": "/media/actus/dia-de-los-muertos-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UNESCO",
+          "lien": "https://ich.unesco.org/fr/RL/les-fetes-indigenes-dediees-aux-morts-00054"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale des villes",
+      "titre_court": "Journée mondiale des villes",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-31",
+      "texte": "Le 31 octobre, la Journée mondiale des villes a interrogé l’avenir urbain, alors que plus de la moitié de l’humanité vit en ville et que les métropoles font face au défi climatique.",
+      "image": "/media/actus/journee-mondiale-villes-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU",
+          "lien": "https://www.un.org/fr/observances/world-cities-day"
+        }
+      ]
+    }
+  ]
+}

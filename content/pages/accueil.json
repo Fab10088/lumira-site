@@ -1,0 +1,14 @@
+{
+  "surtitre": "Un voyage culturel à travers le monde",
+  "titre": "Travel",
+  "titre_accent": "culture.",
+  "introduction": "La culture internationale, racontée comme un voyage. Chaque semaine, je choisis quelques actualités à travers le monde et je les raconte en analyse et en images : ce qui se passe, pourquoi ça compte, et ce que ça dit de nous.",
+  "image": "/media/accueil-port.jpg",
+  "image_description": "Un port et ses bateaux au mouillage, sous un ciel voilé",
+  "concept_texte": "Chaque semaine, un parcours à travers l’actualité culturelle du monde, en photos, vidéos et notes d’analyse. Un média qui informe et fait voyager.",
+  "apercu_titre": "Quelques histoires, racontées.",
+  "themes": ["Art", "Musique", "Cinéma", "Société", "Idées", "Technologie", "Événements", "Voyage"],
+  "soutien_titre": "Envie de nous aider ?",
+  "soutien_texte": "LUMIRA est un média indépendant. Le plus beau soutien : suivre l’aventure sur nos réseaux, la partager autour de vous, et nous écrire pour toute collaboration.",
+  "soutien_collaboration": "Une collaboration professionnelle ? Écrivez-nous en direct."
+}

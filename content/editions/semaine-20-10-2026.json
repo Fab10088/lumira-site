@@ -1,0 +1,102 @@
+{
+  "titre": "Semaine du 20 au 26 octobre 2026",
+  "debut": "2026-10-20",
+  "resume": "5 actualités · Sport, société & santé",
+  "introduction": "Une semaine de trophées : Kane et Putellas sacrés au Ballon d’Or, Antonelli gagne à Austin, la Ligue des champions continue, pendant que le monde se mobilise contre la polio.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Ballon d’Or : Harry Kane et Alexia Putellas sacrés",
+      "titre_court": "Ballon d’Or : Harry Kane et Alexia Putellas sacrés",
+      "categorie": "Football",
+      "lieu": "Londres, Angleterre",
+      "lieu_court": "Londres",
+      "date": "2026-10-26",
+      "texte": "Pour ses 70 ans, le Ballon d’Or a quitté Paris pour Londres : Harry Kane devient le premier Anglais sacré depuis 25 ans, et Alexia Putellas remporte son troisième trophée.",
+      "image": "/media/actus/ballon-dor-2026-kane-putellas.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "The Score",
+          "lien": "https://www.thescore.com/news/3635375/2026-ballon-d-or-kane-ends-englands-drought-putellas-claims-3-rd-trophy"
+        },
+        {
+          "media": "Legit",
+          "lien": "https://legit.ng/sports/football/1738045-ballon-dor-2026-full-list-winners-harry-kane-claims-top-awards"
+        }
+      ]
+    },
+    {
+      "titre": "Antonelli s’impose à Austin et vise le titre",
+      "titre_court": "Antonelli s’impose à Austin et vise le titre",
+      "categorie": "Formule 1",
+      "lieu": "Austin, États-Unis",
+      "lieu_court": "Austin",
+      "date": "2026-10-26",
+      "texte": "Au Grand Prix des États-Unis, Kimi Antonelli a dominé devant Leclerc et Verstappen, se rapprochant un peu plus d’un premier titre mondial à seulement 20 ans.",
+      "image": "/media/actus/gp-etats-unis-2026-antonelli.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Silverstone",
+          "lien": "https://www.silverstone.co.uk/news/f1-2026-united-states-grand-prix-results-antonelli-dominates-austin"
+        },
+        {
+          "media": "Al Jazeera",
+          "lien": "https://www.aljazeera.com/sports/2026/10/26/kimi-antonelli-wins-us-grand-prix-closes-in-on-f1-championship"
+        }
+      ]
+    },
+    {
+      "titre": "Ligue des champions : la phase de ligue s’intensifie",
+      "titre_court": "Ligue des champions : la phase de ligue s’intensifie",
+      "categorie": "Football",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-10-21",
+      "texte": "La troisième journée a rebattu les cartes du classement unique à 36 équipes, où chaque point compte pour viser une qualification directe en huitièmes de finale.",
+      "image": "/media/actus/ligue-champions-j3-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UEFA.com",
+          "lien": "https://www.uefa.com/uefachampionsleague/"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale contre la polio",
+      "titre_court": "Journée mondiale contre la polio",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-24",
+      "texte": "Le 24 octobre, la Journée mondiale contre la polio a rappelé que la maladie, en voie d’éradication, résiste encore dans quelques foyers, où la vaccination reste cruciale.",
+      "image": "/media/actus/journee-polio-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Initiative pour l’éradication de la polio",
+          "lien": "https://polioeradication.org/"
+        }
+      ]
+    },
+    {
+      "titre": "La Journée des Nations unies célèbre le multilatéralisme",
+      "titre_court": "La Journée des Nations unies célèbre le multilatéralisme",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-24",
+      "texte": "Le 24 octobre, la Journée des Nations unies a marqué l’anniversaire de la Charte de l’ONU, dans un contexte de tensions où la coopération internationale est mise à l’épreuve.",
+      "image": "/media/actus/journee-nations-unies-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU",
+          "lien": "https://www.un.org/fr/observances/un-day"
+        }
+      ]
+    }
+  ]
+}

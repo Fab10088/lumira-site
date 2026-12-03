@@ -1,0 +1,102 @@
+{
+  "titre": "Semaine du 6 au 12 octobre 2026",
+  "debut": "2026-10-06",
+  "resume": "5 actualités · Sport, culture & santé",
+  "introduction": "Une semaine de distinctions : Verstappen gagne à Singapour, Anne Carson et Navi Pillay honorées par les Nobel, Lyon célèbre le cinéma et la santé mentale est à l’honneur.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Verstappen s’impose enfin à Singapour",
+      "titre_court": "Verstappen s’impose enfin à Singapour",
+      "categorie": "Formule 1",
+      "lieu": "Singapour",
+      "lieu_court": "Singapour",
+      "date": "2026-10-11",
+      "texte": "Sur le circuit de Marina Bay, Max Verstappen a signé un week-end parfait et décroché sa première victoire à Singapour, devant Leclerc et Antonelli, toujours en tête du championnat.",
+      "image": "/media/actus/gp-singapour-2026-verstappen.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Formula1.com",
+          "lien": "https://www.formula1.com/en/latest/article/highlights-catch-the-action-from-the-singapore-grand-prix-as-norris-secures.5QagqHoGIzlhU5m5eCJtwq"
+        },
+        {
+          "media": "PlanetF1",
+          "lien": "https://www.planetf1.com/news/singapore-grand-prix-2026-race-report"
+        }
+      ]
+    },
+    {
+      "titre": "Nobel de littérature à la poète Anne Carson",
+      "titre_court": "Nobel de littérature à la poète Anne Carson",
+      "categorie": "Littérature",
+      "lieu": "Stockholm, Suède",
+      "lieu_court": "Stockholm",
+      "date": "2026-10-08",
+      "texte": "La poète et essayiste canadienne Anne Carson a reçu le Nobel de littérature pour une œuvre audacieuse en dialogue avec la tradition classique, saluée pour ses formes nouvelles.",
+      "image": "/media/actus/nobel-litterature-2026-carson.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "NobelPrize.org",
+          "lien": "https://www.nobelprize.org/prizes/literature/2026/"
+        },
+        {
+          "media": "Korea Times",
+          "lien": "https://www.koreatimes.co.kr/world/20261008/canadian-poet-anne-carson-wins-nobel-prize-in-literature"
+        }
+      ]
+    },
+    {
+      "titre": "Nobel de la paix pour Navi Pillay",
+      "titre_court": "Nobel de la paix pour Navi Pillay",
+      "categorie": "Société",
+      "lieu": "Oslo, Norvège",
+      "lieu_court": "Oslo",
+      "date": "2026-10-09",
+      "texte": "Le comité norvégien a décerné le Nobel de la paix à Navi Pillay, pour son courage et son intégrité au service d’un ordre juridique mondial plus complet.",
+      "image": "/media/actus/nobel-paix-2026-pillay.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "NobelPrize.org",
+          "lien": "https://www.nobelprize.org/prizes/peace/2026/"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de la santé mentale",
+      "titre_court": "Journée mondiale de la santé mentale",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-10",
+      "texte": "Le 10 octobre, la Journée mondiale de la santé mentale a mis en lumière le mal-être croissant, en particulier chez les jeunes, et le manque d’accès aux soins dans le monde.",
+      "image": "/media/actus/journee-sante-mentale-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/campaigns/world-mental-health-day"
+        }
+      ]
+    },
+    {
+      "titre": "Lyon célèbre le cinéma au Festival Lumière",
+      "titre_court": "Lyon célèbre le cinéma au Festival Lumière",
+      "categorie": "Cinéma",
+      "lieu": "Lyon, France",
+      "lieu_court": "Lyon",
+      "date": "2026-10-12",
+      "texte": "Berceau du cinématographe, Lyon a déroulé le tapis du Festival Lumière, qui remet chaque année son prix à une grande figure du septième art et célèbre le patrimoine du cinéma.",
+      "image": "/media/actus/festival-lumiere-lyon-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Festival Lumière",
+          "lien": "https://www.festival-lumiere.org/"
+        }
+      ]
+    }
+  ]
+}

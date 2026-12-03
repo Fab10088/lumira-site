@@ -1,0 +1,110 @@
+{
+  "titre": "Semaine du 11 au 17 août 2026",
+  "debut": "2026-08-11",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "Cinq temps forts de la semaine, choisis, racontés et sourcés : culture, sport et santé. Du sacre du PSG en Supercoupe à l’alerte de l’OMS, cinq façons de prendre le pouls du monde.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Le PSG s’offre une deuxième Supercoupe d’Europe d’affilée",
+      "titre_court": "Le PSG remporte une 2ᵉ Supercoupe d’Europe d’affilée",
+      "categorie": "Sport",
+      "lieu": "Salzbourg, Autriche",
+      "lieu_court": "Salzbourg",
+      "date": "2026-08-12",
+      "texte": "À Salzbourg, le Paris Saint-Germain a battu Aston Villa 2-1 pour décrocher une deuxième Supercoupe de l’UEFA consécutive — une performance que seul le Real Madrid avait réalisée avant lui. Kvaratskhelia puis Désiré Doué ont fait la différence face à des Villans accrocheurs, privés de plusieurs cadres au retour du Mondial. Au-delà du trophée, la saison européenne s’ouvre et confirme le statut de favori du club parisien.",
+      "image": "/media/actus/supercoupe-uefa-psg-aston-villa-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UEFA.com",
+          "lien": "https://www.uefa.com/uefasupercup/"
+        },
+        {
+          "media": "Al Jazeera",
+          "lien": "https://www.aljazeera.com/amp/sports/liveblog/2026/8/12/psg-vs-aston-villa-live-uefa-super-cup-2026"
+        }
+      ]
+    },
+    {
+      "titre": "Sziget transforme une île de Budapest en capitale du festival",
+      "titre_court": "Sziget transforme une île de Budapest en capitale du festival",
+      "categorie": "Musique",
+      "lieu": "Budapest, Hongrie",
+      "lieu_court": "Budapest",
+      "date": "2026-08-13",
+      "texte": "Du 11 au 15 août, l’île d’Óbuda accueille la 31ᵉ édition du Sziget, l’un des plus grands festivals d’Europe. Twenty One Pilots, Florence + The Machine ou Bring Me The Horizon mènent une affiche de plus de 300 artistes, dans une « île de la liberté » qui brasse chaque année des centaines de milliers de festivaliers venus du monde entier. Un rappel que le festival est devenu une destination à part entière, autant qu’un rendez-vous musical.",
+      "image": "/media/actus/sziget-festival-budapest-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Sziget Festival",
+          "lien": "https://szigetfestival.com/"
+        },
+        {
+          "media": "Daily News Hungary",
+          "lien": "https://dailynewshungary.com/what-can-we-expect-from-the-sziget-festival-this-year/"
+        }
+      ]
+    },
+    {
+      "titre": "Léopard d’or à Locarno pour le roumain « You Don’t Belong Here »",
+      "titre_court": "Léopard d’or pour le roumain « You Don’t Belong Here »",
+      "categorie": "Cinéma",
+      "lieu": "Locarno, Suisse",
+      "lieu_court": "Locarno",
+      "date": "2026-08-15",
+      "texte": "La 79ᵉ édition du Festival de Locarno s’est refermée en décernant son Léopard d’or au film roumain « Nu e locul tău aici » (You Don’t Belong Here) de Florin Șerban. Sur la mythique Piazza Grande comme dans les salles, le festival tessinois a confirmé son rôle de vigie du cinéma d’auteur, là où se révèlent les voix de demain loin des logiques de marché. Le prix du public est allé à « Frank & Louis » de la Suissesse Petra Volpe.",
+      "image": "/media/actus/locarno-2026-leopard-d-or-palmares.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "swissinfo",
+          "lien": "https://www.swissinfo.ch/eng/culture/the-golden-leopard-for-the-romanian-film-nu-e-locul-tau-aici/91905224"
+        },
+        {
+          "media": "Cineuropa",
+          "lien": "https://cineuropa.org/en/newsdetail/494507/"
+        }
+      ]
+    },
+    {
+      "titre": "Canicule : une France sous vigilance orange à la mi-août",
+      "titre_court": "Canicule : une France sous vigilance orange à la mi-août",
+      "categorie": "Santé",
+      "lieu": "France",
+      "lieu_court": "France",
+      "date": "2026-08-17",
+      "texte": "Du 11 au 17 août, la quasi-totalité du pays a vécu sous la chaleur : 91 % de la population métropolitaine a connu au moins une journée de vigilance orange canicule, selon Santé publique France. Les passages aux urgences liés à la chaleur ont culminé le 14 août avant de refluer. Derrière les chiffres, un enjeu de santé publique devenu structurel : adapter les villes, protéger les plus fragiles et vivre avec des étés plus extrêmes.",
+      "image": "/media/actus/canicule-france-mi-aout-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Santé publique France",
+          "lien": "https://inpes.santepubliquefrance.fr/climat/fortes-chaleurs-canicule/bulletin-national/canicule-et-sante-en-france-bulletin-du-19-aout-2026"
+        }
+      ]
+    },
+    {
+      "titre": "L’OMS alerte sur la multiplication des attaques contre les soins",
+      "titre_court": "L’OMS alerte sur les attaques contre les soins",
+      "categorie": "Santé",
+      "lieu": "Genève, Suisse",
+      "lieu_court": "Genève",
+      "date": "2026-08-14",
+      "texte": "Lors d’un point de presse à Genève le 14 août, l’Organisation mondiale de la santé a rappelé l’ampleur des attaques visant soignants et hôpitaux : 914 attaques recensées sur la seule année 2026, au moins 911 morts et près de 1 500 blessés. Une étude sur le nord-ouest de la Syrie montre l’effet en cascade : les consultations chutent de moitié au lendemain d’une attaque. Protéger les soins en zone de conflit est devenu un combat sanitaire mondial.",
+      "image": "/media/actus/oms-attaques-soins-sante-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU Genève",
+          "lien": "https://www.unognewsroom.org/story/fr/3224/un-geneva-press-briefing-14-august-2026/0"
+        },
+        {
+          "media": "ONU Info",
+          "lien": "https://news.un.org/fr/tags/oms"
+        }
+      ]
+    }
+  ]
+}

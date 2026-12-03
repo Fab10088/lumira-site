@@ -1,0 +1,94 @@
+{
+  "titre": "Semaine du 13 au 19 octobre 2026",
+  "debut": "2026-10-13",
+  "resume": "5 actualités · Sport, culture & santé",
+  "introduction": "Du terrain aux salons : la Ligue des champions reprend, Francfort fête le livre, l’OMS alerte sur les soignants et le monde célèbre l’alimentation et la science.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "La Ligue des champions reprend sa phase de ligue",
+      "titre_court": "La Ligue des champions reprend sa phase de ligue",
+      "categorie": "Football",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-10-13",
+      "texte": "La deuxième journée de la phase de ligue a offert son lot de chocs entre les 36 cadors du continent, resserrant un classement unique qui tient tout le football européen en haleine.",
+      "image": "/media/actus/ligue-des-champions-j2-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UEFA.com",
+          "lien": "https://www.uefa.com/uefachampionsleague/"
+        }
+      ]
+    },
+    {
+      "titre": "Francfort, plus grand rendez-vous mondial du livre",
+      "titre_court": "Francfort, plus grand rendez-vous mondial du livre",
+      "categorie": "Littérature",
+      "lieu": "Francfort, Allemagne",
+      "lieu_court": "Francfort",
+      "date": "2026-10-14",
+      "texte": "La Foire du livre de Francfort a réuni éditeurs, auteurs et agents du monde entier, où se négocient les droits et se dessinent les succès littéraires de demain.",
+      "image": "/media/actus/foire-livre-francfort-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Frankfurter Buchmesse",
+          "lien": "https://www.buchmesse.de/en"
+        }
+      ]
+    },
+    {
+      "titre": "L’OMS alerte sur une pénurie mondiale de soignants",
+      "titre_court": "L’OMS alerte sur une pénurie mondiale de soignants",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-19",
+      "texte": "Alors qu’un médecin sur quatre approche de la retraite, l’OMS met en garde contre un déficit mondial de personnels de santé qui pourrait fragiliser des systèmes entiers.",
+      "image": "/media/actus/oms-penurie-soignants-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/fr/news/item/19-10-2026-one-in-four-doctors-nearing-retirement-age-as-who-warns-of-global-health-workforce-gap"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de l’alimentation",
+      "titre_court": "Journée mondiale de l’alimentation",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-16",
+      "texte": "Le 16 octobre, la FAO a rappelé que des centaines de millions de personnes souffrent encore de la faim, appelant à des systèmes alimentaires plus justes et durables.",
+      "image": "/media/actus/journee-alimentation-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "FAO",
+          "lien": "https://www.fao.org/world-food-day"
+        }
+      ]
+    },
+    {
+      "titre": "La Fête de la science ouvre les labos au public",
+      "titre_court": "La Fête de la science ouvre les labos au public",
+      "categorie": "Science",
+      "lieu": "France",
+      "lieu_court": "France",
+      "date": "2026-10-13",
+      "texte": "Partout en France, la Fête de la science a invité le public à pousser les portes des laboratoires, des conférences aux ateliers, pour partager le goût de la découverte.",
+      "image": "/media/actus/fete-de-la-science-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Fête de la science",
+          "lien": "https://www.fetedelascience.fr/"
+        }
+      ]
+    }
+  ]
+}

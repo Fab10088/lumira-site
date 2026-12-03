@@ -1,0 +1,52 @@
+{
+  "actus": [
+    {
+      "titre": "Tomorrowland, le festival devenu un langage mondial",
+      "titre_court": "",
+      "categorie": "Musique",
+      "lieu": "Boom, Belgique",
+      "lieu_court": "",
+      "date": "2026-07-26",
+      "texte": "Cette semaine à Boom, Tomorrowland réunit près de 400 000 personnes venues de plus de 200 pays. Au-delà de la fête, le festival est devenu un phénomène culturel et économique majeur : un modèle d’expérience immersive qui inspire toute l’industrie de l’événementiel. Ce qu’il révèle : la musique électronique est devenue un langage mondial, et un pont entre les cultures.",
+      "image": "/media/actus/tomorrowland-le-festival-devenu-un-langage-mondial.jpg",
+      "video": "",
+      "sources": []
+    },
+    {
+      "titre": "La Biennale de Venise, laboratoire de l’art mondial",
+      "titre_court": "",
+      "categorie": "Art",
+      "lieu": "Venise, Italie",
+      "lieu_court": "",
+      "date": "2026-07-19",
+      "texte": "Chaque édition transforme la ville en carte du monde de l’art contemporain : des dizaines de pavillons nationaux, une même question posée à toutes les cultures. La Biennale rappelle que l’art reste un terrain de dialogue, et parfois de tension, entre les nations.",
+      "image": "/media/actus/la-biennale-de-venise-laboratoire-de-lart-mondial.jpg",
+      "video": "",
+      "sources": []
+    },
+    {
+      "titre": "À Cannes, le cinéma du monde se donne rendez-vous",
+      "titre_court": "",
+      "categorie": "Cinéma",
+      "lieu": "Cannes, France",
+      "lieu_court": "",
+      "date": "2026-07-12",
+      "texte": "Douze jours durant, la Croisette devient la vitrine du cinéma international : films d’auteur, premières mondiales et industries entières qui se rencontrent. Au-delà du glamour, un véritable thermomètre des récits que le monde a envie de se raconter.",
+      "image": "/media/actus/a-cannes-le-cinema-du-monde-se-donne-rendez-vous.jpg",
+      "video": "",
+      "sources": []
+    },
+    {
+      "titre": "Tokyo, capitale discrète des cultures de demain",
+      "titre_court": "",
+      "categorie": "Société",
+      "lieu": "Tokyo, Japon",
+      "lieu_court": "",
+      "date": "2026-08-02",
+      "texte": "Entre quartiers néon, scènes musicales souterraines et innovation permanente, Tokyo continue d’exporter une esthétique qui influence le monde entier. Un rappel que la culture se fabrique aussi dans les marges, loin des grands festivals.",
+      "image": "/media/actus/tokyo-capitale-discrete-des-cultures-de-demain.jpg",
+      "video": "",
+      "sources": []
+    }
+  ]
+}

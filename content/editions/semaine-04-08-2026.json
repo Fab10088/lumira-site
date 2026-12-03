@@ -1,0 +1,114 @@
+{
+  "titre": "Semaine du 4 au 10 août 2026",
+  "debut": "2026-08-04",
+  "resume": "5 actualités · France & Europe",
+  "introduction": "Cinq temps forts culturels en France et en Europe, choisis et racontés : le contexte, l’analyse et une image. De Lorient à Édimbourg, cinq façons de voyager par la culture.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Le Festival Interceltique de Lorient clôt sa 55ᵉ édition",
+      "titre_court": "Le Festival Interceltique clôt sa 55ᵉ édition",
+      "categorie": "Musique",
+      "lieu": "Lorient, France",
+      "lieu_court": "Lorient",
+      "date": "2026-08-09",
+      "texte": "Pendant dix jours, Lorient est devenue la capitale des cultures celtiques. Bretagne, Irlande, Écosse, Galice, mais aussi Australie et Amériques : plus d’une centaine de délégations ont défilé, joué et dansé devant des centaines de milliers de visiteurs. La grande parade et le bagad final ont refermé cette 55ᵉ édition, rappelant qu’une identité régionale peut rassembler le monde entier autour d’une même pulsation.",
+      "image": "/media/actus/interceltique-lorient-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Festival Interceltique de Lorient",
+          "lien": "https://www.festival-interceltique.bzh/"
+        },
+        {
+          "media": "Lorient Bretagne Sud Tourisme",
+          "lien": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/festival-interceltique-de-lorient-du-31-juillet-au-9-aout-2026-lorient_TFOYFESTIVALINTERCELTIQUEFESTIVALINTERCELTIQUEINGENIE/"
+        }
+      ]
+    },
+    {
+      "titre": "Locarno ouvre sa 79ᵉ édition au bord du lac Majeur",
+      "titre_court": "Locarno ouvre sa 79ᵉ édition au bord du lac Majeur",
+      "categorie": "Cinéma",
+      "lieu": "Locarno, Suisse",
+      "lieu_court": "Locarno",
+      "date": "2026-08-06",
+      "texte": "Du 5 au 15 août, la petite ville tessinoise devient l’un des grands rendez-vous du cinéma d’auteur mondial. 233 films, dont 103 premières mondiales, y sont présentés loin des logiques de marché. Le soir, la légendaire Piazza Grande et son écran géant réunissent des milliers de spectateurs sous les étoiles : un cinéma à la fois populaire et exigeant, où se révèlent souvent les talents de demain.",
+      "image": "/media/actus/locarno-79e-edition-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "swissinfo",
+          "lien": "https://www.swissinfo.ch/eng/culture/young-voices-and-new-money-shape-locarno-2026/91905225"
+        },
+        {
+          "media": "Cineuropa",
+          "lien": "https://cineuropa.org/en/newsdetail/494507/"
+        }
+      ]
+    },
+    {
+      "titre": "« Beyond the Streets » : les contre-cultures urbaines à La Villette",
+      "titre_court": "« Beyond the Streets » : le street art à La Villette",
+      "categorie": "Art",
+      "lieu": "Paris, France",
+      "lieu_court": "Paris",
+      "date": "2026-08-07",
+      "texte": "Dans la Grande Halle de La Villette, plus de cent artistes retracent un demi-siècle de graffiti, de street art et de cultures urbaines. Du métro new-yorkais des années 1970 aux muralistes d’aujourd’hui, l’exposition raconte comment une pratique née dans la rue est devenue un langage artistique mondial. À voir jusqu’au 30 août, avant que ces murs ne redeviennent silencieux.",
+      "image": "/media/actus/beyond-the-streets-la-villette.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Paris.fr",
+          "lien": "https://www.paris.fr/evenements/beyond-the-streets-l-expo-dediee-au-graffiti-au-street-art-et-aux-contre-cultures-109168"
+        },
+        {
+          "media": "Sortir à Paris",
+          "lien": "https://www.sortiraparis.com/arts-culture/exposition/articles/342763-beyond-the-streets-a-la-grande-halle-de-la-villette-l-exposition-dediee-aux-legendes-du-graffiti-et-du-street-art"
+        }
+      ]
+    },
+    {
+      "titre": "Les grands pianistes sous les séquoias de La Roque-d’Anthéron",
+      "titre_court": "Les grands pianistes de La Roque-d’Anthéron",
+      "categorie": "Musique",
+      "lieu": "La Roque-d’Anthéron, France",
+      "lieu_court": "Provence",
+      "date": "2026-08-08",
+      "texte": "Dans le parc du château de Florans, à l’ombre de séquoias centenaires, le plus prestigieux festival de piano de France poursuit sa route jusqu’au 16 août. Récitals nocturnes, jeunes prodiges et maîtres reconnus s’y succèdent dans une acoustique de plein air unique. Un rendez-vous où la musique classique se vit comme une expérience presque physique, entre nature et virtuosité.",
+      "image": "/media/actus/la-roque-d-antheron-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Festival de Piano",
+          "lien": "https://www.festival-piano.com/"
+        },
+        {
+          "media": "Bachtrack",
+          "lien": "https://bachtrack.com/fr_FR/festival/festival-international-de-piano-de-la-roque-dantheron"
+        }
+      ]
+    },
+    {
+      "titre": "Édimbourg vibre au rythme du plus grand festival d’arts vivants",
+      "titre_court": "Le plus grand festival d’arts vivants du monde",
+      "categorie": "Société",
+      "lieu": "Édimbourg, Écosse",
+      "lieu_court": "Édimbourg",
+      "date": "2026-08-07",
+      "texte": "Chaque mois d’août, la capitale écossaise se transforme en une scène géante à ciel ouvert. Le Fringe, plus grand festival d’arts vivants au monde, déploie plus de 2 000 spectacles de théâtre, d’humour, de danse et de performances, dans les salles, les caves et jusque dans la rue. Un immense laboratoire où des artistes du monde entier tentent leur chance, et où le public fait et défait les réputations.",
+      "image": "/media/actus/edinburgh-fringe-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Edinburgh Festival Fringe",
+          "lien": "https://www.edfringe.com/"
+        },
+        {
+          "media": "The National",
+          "lien": "https://www.inkl.com/news/edinburgh-fringe-2026-programme-revealed-with-3649-shows-and-all-the-dates"
+        }
+      ]
+    }
+  ]
+}

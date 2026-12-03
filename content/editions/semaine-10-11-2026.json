@@ -1,0 +1,94 @@
+{
+  "titre": "Semaine du 10 au 16 novembre 2026",
+  "debut": "2026-11-10",
+  "resume": "5 actualités · Société, sport & santé",
+  "introduction": "L’Europe commémore le 11 novembre, la science et la tolérance sont à l’honneur, le diabète mobilise la planète et le Masters réunit l’élite du tennis.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Le 11 novembre commémore l’Armistice de 1918",
+      "titre_court": "Le 11 novembre commémore l’Armistice de 1918",
+      "categorie": "Histoire",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-11-11",
+      "texte": "Le 11 novembre, la France et ses voisins ont honoré la mémoire des morts de la Première Guerre mondiale. Un devoir de mémoire qui résonne alors que la guerre est de retour aux portes de l’Europe.",
+      "image": "/media/actus/armistice-11-novembre-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Britannica",
+          "lien": "https://www.britannica.com/event/Armistice-Day"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale de la science au service de la paix",
+      "titre_court": "Journée mondiale de la science au service de la paix",
+      "categorie": "Science",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-10",
+      "texte": "Le 10 novembre, l’UNESCO a célébré la place de la science dans nos sociétés, rappelant son rôle pour relever les défis du climat, de la santé et des inégalités.",
+      "image": "/media/actus/journee-science-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UNESCO",
+          "lien": "https://www.unesco.org/en/days/science"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale du diabète",
+      "titre_court": "Journée mondiale du diabète",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-14",
+      "texte": "Le 14 novembre, la Journée mondiale du diabète a rappelé qu’environ 830 millions de personnes vivent avec cette maladie, souvent sans le savoir, et que la prévention est essentielle.",
+      "image": "/media/actus/journee-diabete-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Journée mondiale du diabète",
+          "lien": "https://worlddiabetesday.org/"
+        }
+      ]
+    },
+    {
+      "titre": "Le Masters ATP réunit les huit meilleurs à Turin",
+      "titre_court": "Le Masters ATP réunit les huit meilleurs",
+      "categorie": "Tennis",
+      "lieu": "Turin, Italie",
+      "lieu_court": "Turin",
+      "date": "2026-11-15",
+      "texte": "À Turin, les huit meilleurs joueurs de la saison se sont affrontés au Masters ATP, dernier grand rendez-vous de l’année avant la Coupe Davis. Le bouquet final d’une saison de tennis intense.",
+      "image": "/media/actus/masters-atp-turin-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ATP Tour",
+          "lien": "https://www.atptour.com/en/tournaments/nitto-atp-finals/605/overview"
+        }
+      ]
+    },
+    {
+      "titre": "Journée internationale de la tolérance",
+      "titre_court": "Journée internationale de la tolérance",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-16",
+      "texte": "Le 16 novembre, la Journée de la tolérance a appelé au respect des différences, alors que montent les discours de haine et les crispations identitaires à traver le monde.",
+      "image": "/media/actus/journee-tolerance-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU",
+          "lien": "https://www.un.org/fr/observances/tolerance-day"
+        }
+      ]
+    }
+  ]
+}

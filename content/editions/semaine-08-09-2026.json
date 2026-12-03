@@ -1,0 +1,114 @@
+{
+  "titre": "Semaine du 8 au 14 septembre 2026",
+  "debut": "2026-09-08",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "Une semaine de consécrations : Venise couronne « Woman Unknown », l’US Open sacre Zverev et Rybakina, Enric Mas gagne la Vuelta, les Emmy récompensent les séries et l’OMS plaide pour des soins plus sûrs.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Lion d’or à Venise pour « Woman Unknown » de May el-Toukhy",
+      "titre_court": "Lion d’or pour « Woman Unknown » de May el-Toukhy",
+      "categorie": "Cinéma",
+      "lieu": "Venise, Italie",
+      "lieu_court": "Venise",
+      "date": "2026-09-12",
+      "texte": "Pour la première fois depuis 2022, une réalisatrice remporte le Lion d’or : la Danoise May el-Toukhy est sacrée pour « Woman Unknown », récit de vengeance au féminin. John Malkovich repart meilleur acteur et Mathilde Arcel meilleure actrice, au terme d’une édition dominée par les femmes. Venise confirme sa place de rampe de lancement vers la saison des Oscars.",
+      "image": "/media/actus/venise-2026-lion-d-or-woman-unknown.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "La Biennale",
+          "lien": "https://www.labiennale.org/en/news/official-awards-83rd-venice-international-film-festival"
+        },
+        {
+          "media": "Euronews",
+          "lien": "https://www.euronews.com/culture/2026/09/12/venice-film-festival-2026-woman-unknown-of-may-el-toukhy-wins-the-golden-lion"
+        }
+      ]
+    },
+    {
+      "titre": "Zverev et Rybakina sacrés à l’US Open",
+      "titre_court": "Zverev et Rybakina sacrés à l’US Open",
+      "categorie": "Tennis",
+      "lieu": "New York, États-Unis",
+      "lieu_court": "New York",
+      "date": "2026-09-13",
+      "texte": "À New York, l’Allemand Alexander Zverev a dominé l’Américain Ben Shelton pour décrocher son deuxième titre du Grand Chelem. Chez les femmes, Elena Rybakina a renversé la tenante du titre Aryna Sabalenka pour soulever son premier trophée à Flushing Meadows. Deux sacres récompensés par un chèque record de 5,5 millions de dollars.",
+      "image": "/media/actus/us-open-2026-zverev-rybakina.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "US Open",
+          "lien": "https://www.usopen.org/en_US/news/articles/2026-09-12/who_won_the_2026_us_open.html"
+        },
+        {
+          "media": "Al Jazeera",
+          "lien": "https://www.aljazeera.com/amp/sports/liveblog/2026/9/13/us-open-mens-singles-final-live-alexander-zverev-vs-ben-shelton"
+        }
+      ]
+    },
+    {
+      "titre": "Enric Mas remporte sa première Vuelta à Grenade",
+      "titre_court": "Enric Mas remporte sa première Vuelta",
+      "categorie": "Cyclisme",
+      "lieu": "Grenade, Espagne",
+      "lieu_court": "Grenade",
+      "date": "2026-09-13",
+      "texte": "Trois semaines après le départ de Monaco, la Vuelta s’est achevée à Grenade sur le sacre d’Enric Mas, premier Grand Tour de la carrière de l’Espagnol. Longtemps dans l’ombre des cadors, le grimpeur a saisi sa chance après l’abandon de Pogačar. Une victoire à domicile, saluée par tout un pays.",
+      "image": "/media/actus/vuelta-2026-enric-mas-sacre-grenade.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Cyclingnews",
+          "lien": "https://www.cyclingnews.com/pro-cycling/races/vuelta-a-espana-2026"
+        },
+        {
+          "media": "ProCycling UK",
+          "lien": "https://procyclinguk.com/vuelta-a-espana-2026-week-one-review-hail-pogacar-dominance-a-shock-crash-and-a-completely-new-race/"
+        }
+      ]
+    },
+    {
+      "titre": "« The Pitt » et « Widow’s Bay » raflent les Emmy",
+      "titre_court": "« The Pitt » et « Widow’s Bay » raflent les Emmy",
+      "categorie": "Télévision",
+      "lieu": "Los Angeles, États-Unis",
+      "lieu_court": "Los Angeles",
+      "date": "2026-09-14",
+      "texte": "À Los Angeles, la télévision américaine a sacré « The Pitt », meilleure série dramatique pour la deuxième année de suite, et la comédie horrifique « Widow’s Bay », record de 14 statuettes. Noah Wyle et Jean Smart figurent parmi les grands gagnants de cette 78e cérémonie. Un palmarès qui dit l’âge d’or — et la férocité — des séries.",
+      "image": "/media/actus/emmy-awards-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "NBC New York",
+          "lien": "https://www.nbcnewyork.com/entertainment/entertainment-news/emmy-awards-2026-see-the-full-list-of-winners/"
+        },
+        {
+          "media": "Al Jazeera",
+          "lien": "https://www.aljazeera.com/amp/news/2026/9/15/emmy-winners-2026-widows-bay-and-the-pitt-dominate"
+        }
+      ]
+    },
+    {
+      "titre": "L’OMS prépare la Journée mondiale de la sécurité des patients",
+      "titre_court": "L’OMS prépare la Journée de la sécurité des patients",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-09",
+      "texte": "L’OMS a lancé le 9 septembre la campagne de sa Journée mondiale de la sécurité des patients, fixée au 17 septembre, autour des soins sûrs pour les maladies chroniques (cardiovasculaires, cancers, diabète). Erreurs évitables et sécurité des soins restent un enjeu de santé publique mondial, souvent sous-estimé. Soigner sans nuire : un combat de tous les jours.",
+      "image": "/media/actus/oms-securite-patients-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/campaigns/world-patient-safety-day"
+        },
+        {
+          "media": "Erevo",
+          "lien": "https://www.erevo.fr/blog/securite-soins-maladies-chroniques-oms-2026"
+        }
+      ]
+    }
+  ]
+}

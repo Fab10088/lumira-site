@@ -1,0 +1,114 @@
+{
+  "titre": "Semaine du 18 au 24 août 2026",
+  "debut": "2026-08-18",
+  "resume": "5 actualités · Sport, culture & santé",
+  "introduction": "Une semaine très sportive — la Vuelta s’élance de Monaco, Cincinnati sacre ses champions et la Premier League repart — sans oublier la musique à Hasselt et l’alerte de l’OMS sur Ebola.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "La Vuelta s’élance de Monaco, Pogačar en rouge",
+      "titre_court": "La Vuelta s’élance de Monaco, Pogačar en rouge",
+      "categorie": "Cyclisme",
+      "lieu": "Monaco",
+      "lieu_court": "Monaco",
+      "date": "2026-08-22",
+      "texte": "Pour la première fois de son histoire, le Tour d’Espagne a pris son départ à Monaco, par un contre-la-montre spectaculaire le long du Rocher. Tadej Pogačar a frappé d’entrée en s’emparant de l’étape et du maillot rouge de leader. Trois semaines de montagne attendent le peloton, jusqu’à l’arrivée à Grenade.",
+      "image": "/media/actus/vuelta-2026-grand-depart-monaco.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Cyclingnews",
+          "lien": "https://www.cyclingnews.com/pro-cycling/races/vuelta-a-espana-2026"
+        },
+        {
+          "media": "Cyclingstage",
+          "lien": "https://www.cyclingstage.com/vuelta-2026-route"
+        }
+      ]
+    },
+    {
+      "titre": "Cincinnati : Gauff et Fils sacrés avant l’US Open",
+      "titre_court": "Gauff et Fils sacrés avant l’US Open",
+      "categorie": "Tennis",
+      "lieu": "Cincinnati, États-Unis",
+      "lieu_court": "Cincinnati",
+      "date": "2026-08-23",
+      "texte": "Dernière grande répétition avant l’US Open, le Masters 1000 de Cincinnati a sacré Coco Gauff, victorieuse de Jessica Pegula pour un deuxième titre dans l’Ohio. Chez les hommes, le Français Arthur Fils a dominé Frances Tiafoe pour décrocher son tout premier Masters 1000. Deux trajectoires qui montent, à quelques jours de New York.",
+      "image": "/media/actus/cincinnati-open-2026-gauff-fils.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "NBC Sports",
+          "lien": "https://www.nbcsports.com/tennis/news/coco-gauff-beats-jessica-pegula-for-2nd-cincinnati-open-title-arthur-fils-beats-frances-tiafoe-in-mens-final"
+        },
+        {
+          "media": "ATP Tour",
+          "lien": "https://www.atptour.com/en/news/fils-tiafoe-cincinnati-2026-final"
+        }
+      ]
+    },
+    {
+      "titre": "La Premier League fait son grand retour",
+      "titre_court": "La Premier League fait son grand retour",
+      "categorie": "Football",
+      "lieu": "Angleterre",
+      "lieu_court": "Angleterre",
+      "date": "2026-08-22",
+      "texte": "Un an après un Mondial estival, le championnat anglais a repris plus tard que d’habitude, le temps de laisser souffler les joueurs. Arsenal a lancé la saison face à Coventry, avant un week-end complet de retrouvailles. Le feuilleton du titre entre Arsenal, Liverpool et City peut recommencer.",
+      "image": "/media/actus/premier-league-reprise-2026-27.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Premier League",
+          "lien": "https://www.premierleague.com/en/news/4675508"
+        },
+        {
+          "media": "Sky Sports",
+          "lien": "https://www.skysports.com/football/news/11681/13555675/premier-league-2026-27-fixtures-dates-schedule-arsenal-face-coventry-and-liverpool-in-opening-round"
+        }
+      ]
+    },
+    {
+      "titre": "Pukkelpop clôt l’été des grands festivals",
+      "titre_court": "Pukkelpop clôt l’été des grands festivals",
+      "categorie": "Musique",
+      "lieu": "Hasselt, Belgique",
+      "lieu_court": "Hasselt",
+      "date": "2026-08-21",
+      "texte": "Du 20 au 23 août, le festival belge de Hasselt a refermé la saison des grands rendez-vous européens. Tyler, The Creator, Florence + The Machine ou Deftones ont enflammé le Festivalpark Kiewit devant des dizaines de milliers de festivaliers. Un dernier grand week-end avant la rentrée.",
+      "image": "/media/actus/pukkelpop-2026-hasselt.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Pukkelpop",
+          "lien": "https://www.pukkelpop.be/en/news"
+        },
+        {
+          "media": "RTBF",
+          "lien": "https://www.rtbf.be/article/pukkelpop-2026-15-nouveaux-noms-annonces-dont-kelis-purple-disco-machine-et-dom-dolla-11677547"
+        }
+      ]
+    },
+    {
+      "titre": "Ebola : l’OMS réunit son comité d’urgence en RDC",
+      "titre_court": "Ebola : l’OMS réunit son comité d’urgence",
+      "categorie": "Santé",
+      "lieu": "RD Congo",
+      "lieu_court": "RDC",
+      "date": "2026-08-18",
+      "texte": "Devenue la plus meurtrière de l’histoire du pays, l’épidémie d’Ebola (souche Bundibugyo) qui frappe l’est de la RD Congo a conduit l’OMS à réunir son comité d’urgence le 18 août. L’organisation juge la flambée « loin d’être maîtrisée » et appelle à une trêve humanitaire pour permettre la riposte en zone de conflit. Un rappel que la santé mondiale se joue aussi dans les crises oubliées.",
+      "image": "/media/actus/ebola-rdc-oms-comite-urgence-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU Info",
+          "lien": "https://news.un.org/fr/story/2026/08/1159352"
+        },
+        {
+          "media": "Vidal",
+          "lien": "https://www.vidal.fr/actualites/38195-ebola-en-rdc-l-epidemie-est-loin-d-etre-maitrisee-alerte-l-oms.html"
+        }
+      ]
+    }
+  ]
+}

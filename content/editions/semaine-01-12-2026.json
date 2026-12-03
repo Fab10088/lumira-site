@@ -1,0 +1,98 @@
+{
+  "titre": "Semaine du 30 novembre au 6 décembre 2026",
+  "debut": "2026-11-30",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "Cinq temps forts de la semaine, choisis et racontés : la culture, le sport et la santé qui font bouger le monde. Du 1er décembre à Abou Dabi, cinq façons de prendre le pouls de la planète.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "1er décembre : le monde se mobilise contre le sida",
+      "titre_court": "1er décembre, le monde se mobilise contre le sida",
+      "categorie": "Santé",
+      "lieu": "Dans le monde",
+      "lieu_court": "Monde",
+      "date": "2026-12-01",
+      "texte": "Chaque 1er décembre, la Journée mondiale de lutte contre le sida rappelle un combat loin d’être terminé. Les traitements ont transformé la maladie en condition chronique dans de nombreux pays, mais l’accès aux soins reste très inégal et la prévention recule par endroits. Au-delà des chiffres, la journée porte une bataille culturelle : faire tomber la peur et la stigmatisation, partout dans le monde.",
+      "image": "/media/actus/journee-mondiale-sida-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONUSIDA",
+          "lien": "https://www.unaids.org/fr"
+        },
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/campaigns/world-aids-day"
+        }
+      ]
+    },
+    {
+      "titre": "Strasbourg rallume sa « Capitale de Noël »",
+      "titre_court": "Strasbourg rallume sa « Capitale de Noël »",
+      "categorie": "Culture",
+      "lieu": "Strasbourg, France",
+      "lieu_court": "Strasbourg",
+      "date": "2026-12-05",
+      "texte": "Depuis 1570, Strasbourg tient l’un des plus anciens marchés de Noël d’Europe. Chaque hiver, la ville se transforme en vitrine lumineuse qui attire des millions de visiteurs autour du grand sapin de la place Kléber. Derrière les chalets et le vin chaud, un véritable rituel collectif : une tradition régionale devenue, année après année, un symbole européen du partage.",
+      "image": "/media/actus/strasbourg-capitale-de-noel-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Noël à Strasbourg",
+          "lien": "https://www.noel.strasbourg.eu/"
+        }
+      ]
+    },
+    {
+      "titre": "Val d’Isère ouvre l’hiver de la Coupe du monde de ski",
+      "titre_court": "Val d’Isère ouvre l’hiver de la Coupe du monde de ski",
+      "categorie": "Sport",
+      "lieu": "Val d’Isère, France",
+      "lieu_court": "Val d’Isère",
+      "date": "2026-12-06",
+      "texte": "La neige de décembre relance le cirque blanc : les meilleures skieuses et les meilleurs skieurs de la planète enchaînent les classiques alpines, de Val d’Isère aux pentes autrichiennes et italiennes. Descentes, géants et slaloms rythment un sport spectaculaire où tout se joue parfois au centième de seconde. Un hiver de vitesse qui mènera, course après course, jusqu’aux grands rendez-vous du printemps.",
+      "image": "/media/actus/coupe-du-monde-ski-val-d-isere-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "FIS Ski",
+          "lien": "https://www.fis-ski.com/"
+        }
+      ]
+    },
+    {
+      "titre": "Abou Dabi referme la saison de Formule 1 sous les projecteurs",
+      "titre_court": "Abou Dabi referme la saison de Formule 1",
+      "categorie": "Sport",
+      "lieu": "Abou Dabi, Émirats arabes unis",
+      "lieu_court": "Abou Dabi",
+      "date": "2026-12-06",
+      "texte": "Sur le circuit de Yas Marina, la dernière manche clôt une saison de Formule 1 disputée sur tous les continents. Entre course au titre, adieux de pilotes et promesses d’une nouvelle génération, le sport automobile offre son final annuel au coucher du soleil. Au-delà de la performance, un spectacle planétaire où technologie, nations et argent se rencontrent à plus de 300 km/h.",
+      "image": "/media/actus/grand-prix-abou-dabi-f1-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Formula1.com",
+          "lien": "https://www.formula1.com/en/racing/2026/abu-dhabi"
+        }
+      ]
+    },
+    {
+      "titre": "Art Basel Miami Beach, le marché de l’art prend ses quartiers d’hiver",
+      "titre_court": "Art Basel Miami Beach prend ses quartiers d’hiver",
+      "categorie": "Art",
+      "lieu": "Miami, États-Unis",
+      "lieu_court": "Miami",
+      "date": "2026-12-04",
+      "texte": "Début décembre, la foire la plus influente des Amériques réunit galeries, collectionneurs et artistes venus du monde entier. Pendant quelques jours, Miami devient le thermomètre du marché de l’art contemporain, entre spéculation, découvertes et tendances qui dicteront l’année à venir. Un rappel que l’art est aussi une industrie mondiale, où création et argent avancent main dans la main.",
+      "image": "/media/actus/art-basel-miami-beach-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Art Basel",
+          "lien": "https://www.artbasel.com/miami-beach"
+        }
+      ]
+    }
+  ]
+}

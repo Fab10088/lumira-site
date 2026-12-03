@@ -1,0 +1,194 @@
+// Générateur du site LUMIRA. Aucune dépendance : `node build.mjs` écrit le site dans dist/.
+// BASE_PATH : préfixe des liens quand le site vit dans un sous-dossier (ex. /lumira-site).
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { copierMedias } from './lib/medias.mjs';
+import { creerBlocs } from './lib/blocs.mjs';
+
+const root = import.meta.dirname;
+const out = path.join(root, 'dist');
+const base = (process.env.BASE_PATH || '').replace(/\/$/, '');
+const read = (f) => JSON.parse(fs.readFileSync(path.join(root, 'content', f), 'utf8'));
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Espaces insécables de la typographie française : évite les « ou ? isolés en fin de ligne.
+const t = (s) => esc(String(s ?? '').replace(/« /g, '« ').replace(/ ([»?!:;])/g, ' $1'));
+const url = (u) => {
+  const s = String(u ?? '').trim();
+  if (/^https?:\/\//i.test(s)) return esc(s);
+  return /^\/(?![/\\])/.test(s) ? esc(base + s) : ''; // refuse javascript:, data:, //autre-site…
+};
+
+const R = read('reglages.json');
+const domaine = R.domaine.replace(/\/$/, '');
+const P = Object.fromEntries(['accueil', 'actu', 'qui-je-suis', 'a-propos'].map((n) => [n, read(`pages/${n}.json`)]));
+const byDate = (a, b) => String(b.date).localeCompare(String(a.date));
+// Lit un dossier de contenus publiés. Le nom du fichier devient l'adresse de la page.
+const dossier = (d) => fs.readdirSync(path.join(root, 'content', d))
+  .filter((f) => f.endsWith('.json'))
+  .map((f) => ({ ...read(`${d}/${f}`), slug: f.slice(0, -5) }))
+  .filter((e) => e.publier !== false)
+  .map((e) => {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)) throw new Error(`Nom de fichier invalide : content/${d}/${e.slug}.json (minuscules, chiffres et tirets seulement)`);
+    return e;
+  });
+const editions = dossier('editions')
+  .sort((a, b) => String(b.debut).localeCompare(String(a.debut)));
+for (const e of editions) e.actus = (e.actus || []).map((a) => ({ ...a, href: `/actu/${e.slug}/` }));
+const toutes = [...editions.flatMap((e) => e.actus), ...(read('hors-edition.json').actus || [])].sort(byDate);
+
+const articles = dossier('articles').sort(byDate);
+const galerie = read('galerie.json');
+const RESERVES = new Set(['actu', 'articles', 'galerie', 'qui-je-suis', 'a-propos', 'assets', 'media', '404', 'index']);
+const libres = dossier('pages-libres');
+for (const p of libres) if (RESERVES.has(p.slug)) throw new Error(`L'adresse /${p.slug}/ est déjà utilisée par le site : renommez cette page.`);
+
+const svg = (inner, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const I = {
+  arrow: (s = 20) => svg('<path d="M5 12h14M12 5l7 7-7 7"/>', s, 2.2),
+  insta: (s = 20) => svg('<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.4 6.6h.01"/>', s, 2.1),
+  linkedin: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="1.5" fill="currentColor"/><path d="M3.600 9h3.500v11.400H3.600ZM9.300 9h3.350v1.550c.5-.9 1.650-1.800 3.400-1.800 3.550 0 4.250 2.350 4.250 5.400v6.250h-3.500v-5.550c0-1.350 0-3.050-1.850-3.050s-2.150 1.450-2.150 2.950v5.650H9.300Z" fill="#fff"/><circle cx="5.350" cy="5.450" r="2.050" fill="#fff"/></svg>`,
+  compass: () => svg('<circle cx="12" cy="12" r="10"/><path d="m16.200 7.800-2.100 6.300-6.300 2.100 2.100-6.300Z"/>', 22),
+  sparkles: () => svg('<path d="m12 4 1.900 5.100L19 11l-5.100 1.900L12 18l-1.900-5.100L5 11l5.100-1.900ZM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/>', 22),
+  globe: () => svg('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c5.300 5.800 5.300 14.200 0 20M12 2c-5.300 5.800-5.300 14.200 0 20"/>', 22),
+};
+
+const ext = 'target="_blank" rel="noopener"';
+const btn = (txt, href, attrs = '') => `<a class="btn" href="${url(href)}" ${attrs}>${t(txt)}${I.arrow()}</a>`;
+const pill = (txt, href, icon) => `<a class="pill" href="${url(href)}" ${ext}>${icon}${t(txt)}</a>`;
+const carteMini = (a, href, m) => `<a class="mini reveal" href="${url(href)}"><div class="mini-i">${img(a.image)}</div><div class="mini-b">${m}<h3 class="h3">${t(a.titre)}</h3></div></a>`;
+const dateFr = (d) => { const x = new Date(d); return Number.isNaN(+x) ? '' : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+const meta = (a) => `<p class="meta"><b>${t(a.categorie)}</b><i></i><span>${t(a.lieu)}</span></p>`;
+const img = (src, alt = '', lazy = true) => (url(src) ? `<img src="${url(src)}" alt="${t(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">` : '');
+
+const { blocs, video, galerie: grillePhotos } = creerBlocs({ t, url, img, btn, ext });
+
+const carte = (a) => `<article class="news reveal">
+<div class="news-img">${img(a.image)}</div>
+<div class="news-body">${meta(a)}
+<h3>${t(a.titre)}</h3>
+<p class="body">${t(a.texte)}</p>
+${url(a.video) ? `<a class="chip" href="${url(a.video)}" ${ext}>Voir la vidéo</a>` : ''}
+${a.sources?.length ? `<div class="sources"><p>Sources</p>${a.sources.filter((s) => url(s.lien)).map((s) => `<a class="chip" href="${url(s.lien)}" ${ext}>${t(s.media)}</a>`).join('')}</div>` : ''}
+</div></article>`;
+
+const lead = (s, cls = '') => `<p class="lead ${cls}">${t(s)}</p>`;
+const entete = (surtitre, titre, suite = '', cls = '') => `<section class="head ${cls}"><div class="wrap"><p class="kicker">${t(surtitre)}</p><h1 class="display">${t(titre)}</h1>${suite}</div></section>`;
+const cta = (txt) => `<section class="end"><div class="wrap"><div class="cta reveal"><p class="cta-k">Suis le voyage</p><h2>${t(R.cta_titre)}</h2><p class="cta-t">${t(txt)}</p>${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}</div></div></section>`;
+
+const NAV = [['Accueil', '/'], ['Actu culturelle', '/actu/'], ...(articles.length ? [['Articles', '/articles/']] : []),
+  ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : []),
+  ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`]),
+  ['Qui je suis', '/qui-je-suis/'], ['À propos', '/a-propos/']];
+const JS_ACTIF = "document.documentElement.classList.add('js')";
+const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "base-uri 'none'", "form-action 'none'", 'upgrade-insecure-requests'].join('; ');
+const pages = [];
+function page(route, { titre, description, image, corps, noindex }) {
+  const canon = esc(domaine + route);
+  const nav = NAV.map(([n, h]) => `<a href="${url(h)}"${(h === '/' ? route === '/' : route.startsWith(h)) ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const html = `<!doctype html>
+<html lang="fr"${NAV.length > 5 ? ' class="nav-longue"' : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${t(titre)}</title><meta name="description" content="${t(description)}">
+${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">`}
+<meta property="og:type" content="website"><meta property="og:site_name" content="LUMIRA"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${t(titre)}"><meta property="og:description" content="${t(description)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(domaine + (image || P.accueil.image))}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F0E8"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml">
+<link rel="preload" href="${url('/assets/fonts/clash-600.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${url('/assets/style.css')}"><script>${JS_ACTIF}</script><script src="${url('/assets/site.js')}" defer></script></head>
+<body><a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap"><a class="logo" href="${url('/')}" aria-label="LUMIRA, accueil">LUMIRA<i></i></a>
+<nav class="links" aria-label="Navigation principale">${nav}</nav>
+<a class="follow" href="${url(R.instagram)}" ${ext}>${I.insta(17)}Suivre</a>
+<details class="menu"><summary aria-label="Menu">${svg('<path d="M4 8h16M4 16h16"/>', 24)}</summary><nav aria-label="Navigation mobile">${nav}</nav></details></div></header>
+<main id="contenu">${corps}</main>
+<footer><div class="wrap"><div class="foot"><div class="foot-a"><p class="logo big">LUMIRA<i></i></p><p class="foot-t">${t(R.pied_texte)}</p><a href="${url(R.instagram)}" ${ext}>${I.insta(26)}${t(R.instagram_nom)}</a><a href="${url(R.linkedin)}" ${ext}>${I.linkedin(26)}${t(R.linkedin_nom)}</a></div>
+<nav class="foot-b" aria-label="Explorer"><p>Explorer</p>${nav}</nav></div>
+<div class="foot-c"><span>${t(R.pied_copyright)}</span><a href="${url('/')}">lumiramedia.eu</a></div></div></footer></body></html>`;
+  const file = route.endsWith('/') ? path.join(out, route, 'index.html') : path.join(out, route);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+  if (!noindex) pages.push(canon);
+}
+
+fs.rmSync(out, { recursive: true, force: true });
+fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
+copierMedias(path.join(root, 'media'), path.join(out, 'media'));
+
+// Accueil
+const A = P.accueil;
+const VILLES = [['Paris', 'Europe/Paris'], ['Londres', 'Europe/London'], ['Berlin', 'Europe/Berlin'], ['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['São Paulo', 'America/Sao_Paulo'], ['Le Cap', 'Africa/Johannesburg'], ['Dubai', 'Asia/Dubai'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
+const villes = VILLES.map(([n, z]) => `<span class="city">${n}<time data-tz="${z}">--:--:--</time><i></i></span>`).join('');
+const themes = A.themes.map((x) => `<span>${t(x)}</span><i></i>`).join('');
+const defile = (x) => `<div class="track"><div>${x}</div><div aria-hidden="true">${x}</div></div>`;
+page('/', {
+  titre: 'LUMIRA · Travel culture', description: A.introduction, corps: `
+<section class="hero"><div class="wrap"><p class="kicker">${t(A.surtitre)}</p><h1>${t(A.titre)} <em>${t(A.titre_accent)}</em></h1>${lead(A.introduction)}
+<div class="row">${btn('Voir l’actu culturelle', '/actu/')}${btn('Qui je suis', '/qui-je-suis/')}</div><div class="photo hero-img">${img(A.image, A.image_description, false)}</div></div></section>
+<section class="clock" aria-label="L’heure dans le monde"><b><i></i>En direct</b><div class="scroll">${defile(villes)}</div></section>
+<section class="concept"><div class="wrap"><div class="tint center reveal"><p class="c-logo">LUMIRA ${I.arrow(34)} <em>Travel with culture</em></p><p class="body">${t(A.concept_texte)}</p>${btn('Découvrir l’actu', '/actu/')}</div></div></section>
+<section class="apercu"><div class="wrap"><div class="bar"><div><p class="kicker">L’actu de la semaine</p><h2 class="h2">${t(A.apercu_titre)}</h2></div>${btn('Toute l’actu', '/actu/')}</div>
+<div class="grid3">${toutes.slice(0, 3).map((a) => carteMini(a, a.href || '/actu/', meta(a))).join('')}</div></div></section>
+<section class="marquee" aria-label="Nos thèmes">${defile(themes)}</section>
+<section class="end home"><div class="wrap"><div class="cta reveal"><p class="cta-k">Soutenez le média</p><h2>${t(A.soutien_titre)}</h2><p class="cta-t wide">${t(A.soutien_texte)}</p><div class="row mid">${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}${pill('Suivre sur LinkedIn', R.linkedin, I.linkedin())}</div>
+<p class="cta-i">${t(A.soutien_collaboration)}</p><div class="row mid"><a class="ghost" href="${url(R.instagram_dm)}" ${ext}>DM sur Instagram</a><a class="ghost" href="${url(R.linkedin)}" ${ext}>DM sur LinkedIn</a></div></div></div></section>`,
+});
+
+// Sommaire des éditions
+const num = (i) => String(i + 1).padStart(2, '0');
+page('/actu/', {
+  titre: 'Actu culturelle · LUMIRA', description: P.actu.introduction, corps: `
+${entete(P.actu.surtitre, P.actu.titre, lead(P.actu.introduction, 'muted'))}
+<section class="sommaire"><div class="wrap"><p class="kicker">Le sommaire</p><h2 class="h2">Les éditions</h2><p class="body s-t">${t(P.actu.sommaire_texte)}</p>
+${editions.map((e) => `<a class="cover reveal" href="${url(`/actu/${e.slug}/`)}"><div class="cover-a"><p class="cover-k">Édition de la semaine</p><h3>${t(e.titre)}</h3><p class="cover-r">${t(e.resume)}</p><span class="read">Lire l’édition</span></div><ol>${e.actus.map((a, i) => `<li><small>${[num(i), t(a.categorie), t(a.lieu_court || a.lieu)].join(' · ')}</small><b>${t(a.titre_court || a.titre)}</b></li>`).join('')}</ol></a>`).join('\n')}</div></section>
+<section class="list"><div class="wrap"><p class="kicker">Le fil complet</p><h2 class="h2">Toutes les actualités</h2><div class="grid2">${toutes.map(carte).join('\n')}</div></div></section>${cta(R.cta_texte)}`,
+});
+
+// Une page par édition
+for (const e of editions) {
+  page(`/actu/${e.slug}/`, {
+    titre: `${e.titre} · LUMIRA`, description: e.introduction, image: e.actus[0]?.image, corps: `
+${entete('L’édition de la semaine', e.titre, lead(e.introduction, 'muted'))}
+<section class="list"><div class="wrap">${e.actus.length ? `<div class="grid2">${[...e.actus].sort(byDate).map(carte).join('\n')}</div>` : '<p class="body">Aucune actualité pour cette édition.</p>'}</div></section>${cta(R.cta_texte_edition)}`,
+  });
+}
+
+const Q = P['qui-je-suis'];
+page('/qui-je-suis/', {
+  titre: 'Qui je suis · LUMIRA', description: Q.introduction, image: Q.image, corps: `
+${entete(Q.surtitre, Q.titre, '', 'short')}<section class="bio"><div class="wrap"><div class="photo">${img(Q.image, Q.image_description, false)}</div><div>${lead(Q.introduction)}<p class="body">${t(Q.texte)}</p></div></div></section>
+<section class="part"><div class="wrap"><div class="tint reveal"><p class="kicker">Partenariats &#38; collaborations</p><h2 class="h2">${t(Q.partenariat_titre)}</h2><p class="body">${t(Q.partenariat_texte)}</p>${btn('Écrire sur Instagram', R.instagram, ext)}</div></div></section>`,
+});
+
+const O = P['a-propos'];
+page('/a-propos/', {
+  titre: 'À propos · LUMIRA', description: O.introduction, image: O.image, corps: `
+${entete(O.surtitre, O.titre, lead(O.introduction))}<section class="piliers"><div class="wrap">${lead(O.texte, 'muted')}<div class="grid3">${[[I.compass, 'Analyse', O.analyse], [I.sparkles, 'Image', O.image_pilier], [I.globe, 'Voyage', O.voyage]].map(([ic, n, x]) => `<div class="pilier reveal"><span>${ic()}</span><h3 class="h3">${n}</h3><p class="body">${t(x)}</p></div>`).join('')}</div></div></section>
+<section class="part"><div class="wrap"><div class="photo wide-img reveal">${img(O.image, O.image_description)}</div></div></section>${cta(R.cta_texte)}`,
+});
+
+// Articles, galerie et pages ajoutées depuis l'administration
+const contenu = (x) => `<section class="libre"><div class="wrap">${url(x.image) ? `<div class="photo hero-img">${img(x.image, x.image_description, false)}</div>` : ''}<div class="prose">${blocs(x.blocs)}</div></div></section>`;
+if (articles.length) {
+  page('/articles/', {
+    titre: 'Articles · LUMIRA', description: 'Les articles et récits de LUMIRA.', corps: `
+${entete('À lire', 'Les articles.')}<section class="list"><div class="wrap"><div class="grid3">${articles.map((a) => carteMini(a, `/articles/${a.slug}/`, `<p class="meta"><b>${t(a.categorie)}</b><i></i><span>${dateFr(a.date)}</span></p>`)).join('')}</div></div></section>${cta(R.cta_texte)}`,
+  });
+}
+for (const a of articles) {
+  const infos = [a.auteur, dateFr(a.date)].filter(Boolean).map(t).join(' · ');
+  page(`/articles/${a.slug}/`, { titre: `${a.titre} · LUMIRA`, description: a.introduction, image: a.image, corps: `<article>${entete(a.categorie, a.titre, `${lead(a.introduction, 'muted')}<p class="meta">${infos}</p>`)}${contenu(a)}</article>${cta(R.cta_texte)}` });
+}
+if (galerie.photos?.length || galerie.videos?.length) {
+  page('/galerie/', {
+    titre: 'Galerie · LUMIRA', description: galerie.introduction || 'Photos et vidéos de LUMIRA.', image: galerie.photos?.[0]?.image, corps: `
+${entete(galerie.surtitre, galerie.titre, lead(galerie.introduction, 'muted'))}<section class="libre"><div class="wrap">${galerie.videos?.length ? `<div class="galerie">${galerie.videos.map(video).join('')}</div>` : ''}${galerie.photos?.length ? grillePhotos(galerie.photos) : ''}</div></section>${cta(R.cta_texte)}`,
+  });
+}
+for (const p of libres) page(`/${p.slug}/`, { titre: `${p.titre} · LUMIRA`, description: p.introduction || p.titre, image: p.image, corps: `${entete(p.surtitre, p.titre, p.introduction ? lead(p.introduction, 'muted') : '')}${contenu(p)}` });
+
+page('/404.html', {
+  titre: 'Page introuvable · LUMIRA', description: 'Cette page n’existe pas.', noindex: true,
+  corps: entete('Erreur 404', 'Cette page n’existe pas.', btn('Retour à l’accueil', '/')),
+});
+fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>\n`);
+fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${domaine}/sitemap.xml\n`);
+console.log(`Site généré : ${pages.length} pages, ${toutes.length} actualités.`);

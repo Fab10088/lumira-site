@@ -1,0 +1,98 @@
+{
+  "titre": "Semaine du 29 septembre au 5 octobre 2026",
+  "debut": "2026-09-29",
+  "resume": "5 actualités · Science, société & santé",
+  "introduction": "Entre Nobel et journées mondiales : la science du cerveau récompensée, le cancer en débat, Munich referme l’Oktoberfest et l’éducation à l’honneur.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Nobel de médecine pour l’optogénétique",
+      "titre_court": "Nobel de médecine pour l’optogénétique",
+      "categorie": "Science",
+      "lieu": "Stockholm, Suède",
+      "lieu_court": "Stockholm",
+      "date": "2026-10-05",
+      "texte": "Le Nobel de médecine récompense Deisseroth, Hegemann et Nagel pour l’optogénétique, qui permet d’allumer ou d’éteindre des neurones par la lumière. Une révolution pour explorer le cerveau.",
+      "image": "/media/actus/nobel-medecine-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "NobelPrize.org",
+          "lien": "https://www.nobelprize.org/prizes/medicine/2026/"
+        },
+        {
+          "media": "Saudi Gazette",
+          "lien": "https://saudigazette.com.sa/article/665133/world/nobel-prize-in-medicine-awarded-to-trio-for-research-into-mysteries-of-brain"
+        }
+      ]
+    },
+    {
+      "titre": "Un cancer sur huit serait d’origine infectieuse",
+      "titre_court": "Un cancer sur huit serait d’origine infectieuse",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-29",
+      "texte": "Selon une étude de The Lancet Oncology, environ un cancer sur huit dans le monde (2,3 millions de cas) est d’origine infectieuse, donc souvent évitable par la vaccination et le dépistage.",
+      "image": "/media/actus/cancer-infections-lancet-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "RTS",
+          "lien": "https://www.rts.ch/info/sante/2026/article/cancer-un-cas-sur-huit-est-cause-par-une-infection-selon-l-oms-29370451.html"
+        }
+      ]
+    },
+    {
+      "titre": "L’Oktoberfest referme ses tentes à Munich",
+      "titre_court": "L’Oktoberfest referme ses tentes à Munich",
+      "categorie": "Société",
+      "lieu": "Munich, Allemagne",
+      "lieu_court": "Munich",
+      "date": "2026-10-04",
+      "texte": "Après deux semaines de fête, la 191e édition de l’Oktoberfest s’est achevée le 4 octobre sur la Theresienwiese, après avoir attiré des millions de visiteurs du monde entier.",
+      "image": "/media/actus/oktoberfest-2026-cloture.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Ville de Munich",
+          "lien": "https://www.muenchen.de/int/en/events/oktoberfest.html"
+        }
+      ]
+    },
+    {
+      "titre": "La Journée mondiale des enseignants célèbre les profs",
+      "titre_court": "La Journée mondiale des enseignants célèbre les profs",
+      "categorie": "Éducation",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-10-05",
+      "texte": "Le 5 octobre, l’UNESCO a célébré la Journée mondiale des enseignants, alors que la planète fait face à une pénurie de plusieurs millions d’enseignants d’ici 2030.",
+      "image": "/media/actus/journee-enseignants-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UNESCO",
+          "lien": "https://www.unesco.org/en/days/teachers"
+        }
+      ]
+    },
+    {
+      "titre": "Journée mondiale du cœur : les maladies cardiovasculaires en tête",
+      "titre_court": "Journée mondiale du cœur : les maladies cardiovasculaires en tête",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-29",
+      "texte": "Le 29 septembre, la Journée mondiale du cœur a rappelé que les maladies cardiovasculaires restent la première cause de mortalité dans le monde, avec près de 20 millions de décès par an.",
+      "image": "/media/actus/journee-mondiale-coeur-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "World Heart Federation",
+          "lien": "https://world-heart-federation.org/world-heart-day/"
+        }
+      ]
+    }
+  ]
+}

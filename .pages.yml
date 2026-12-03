@@ -1,0 +1,245 @@
+# Configuration de l'espace d'administration (https://app.pagescms.org)
+media:
+  - name: images
+    label: Photos
+    input: media
+    output: /media
+    extensions: [jpg, jpeg, png, webp, gif, avif]
+    rename: safe
+  - name: videos
+    label: Vidéos
+    input: media/videos
+    output: /media/videos
+    extensions: [mp4, webm, mov]
+    rename: safe
+
+components:
+  blocs:
+    type: block
+    label: Contenu
+    description: Ajoutez autant de blocs que nécessaire, dans l'ordre voulu.
+    list: true
+    blocks:
+      - name: texte
+        label: Texte
+        fields:
+          - { name: texte, label: Texte, type: text, required: true, description: Laissez une ligne vide pour changer de paragraphe. }
+      - name: titre
+        label: Intertitre
+        fields:
+          - { name: titre, label: Intertitre, type: string, required: true }
+      - name: image
+        label: Photo
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: legende, label: Légende, type: string }
+          - { name: description, label: Description pour les personnes malvoyantes, type: string }
+      - name: galerie
+        label: Plusieurs photos
+        fields:
+          - { name: photos, label: Photos, type: image, options: { multiple: true } }
+      - name: video
+        label: Vidéo
+        fields: &video
+          - { name: titre, label: Titre, type: string }
+          - { name: lien, label: Lien YouTube ou Vimeo, type: string, description: 'Recommandé, surtout pour les vidéos longues.' }
+          - { name: fichier, label: Ou fichier vidéo, type: file, description: 'MP4 de préférence, 95 Mo maximum.', options: { media: videos } }
+          - { name: legende, label: Légende, type: string }
+      - name: citation
+        label: Citation
+        fields:
+          - { name: texte, label: Citation, type: text, required: true }
+          - { name: auteur, label: Auteur, type: string }
+      - name: bouton
+        label: Bouton
+        fields:
+          - { name: texte, label: Texte du bouton, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true, description: 'https://… ou /actu/ pour une page du site' }
+  actu:
+    type: object
+    label: Actualités
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{index}. {titre}'
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: titre_court, label: Titre court (sommaire), type: string, description: Facultatif. Le titre complet est utilisé si ce champ est vide. }
+      - { name: categorie, label: Catégorie, type: string, required: true, description: 'Culture, Sport, Santé, Art, Musique…' }
+      - { name: lieu, label: Lieu, type: string, required: true, description: 'Exemple : Strasbourg, France' }
+      - { name: lieu_court, label: Lieu court (sommaire), type: string }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: texte, label: Texte, type: text, required: true }
+      - { name: image, label: Image, type: image, required: true }
+      - { name: video, label: Lien vidéo, type: string, description: Facultatif. Lien YouTube ou Vimeo. }
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - { name: media, label: Média, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true }
+
+content:
+  - name: editions
+    label: Éditions de la semaine
+    type: collection
+    path: content/editions
+    format: json
+    filename: 'semaine-{fields.debut}.json'
+    view:
+      fields: [titre, debut, publier]
+      primary: titre
+      sort: [debut]
+      default: { sort: debut, order: desc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true, description: 'Exemple : Semaine du 7 au 13 décembre 2026' }
+      - { name: debut, label: Premier jour de la semaine, type: date, required: true }
+      - { name: resume, label: Résumé, type: string, description: 'Exemple : 5 actualités · Culture, sport & santé' }
+      - { name: introduction, label: Introduction, type: text, required: true }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: actus, component: actu }
+
+  - name: articles
+    label: Articles
+    type: collection
+    path: content/articles
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, date, publier]
+      primary: titre
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: categorie, label: Catégorie, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: auteur, label: Auteur, type: string }
+      - { name: introduction, label: Introduction, type: text, required: true }
+      - { name: image, label: Grande image, type: image, required: true }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: blocs, component: blocs }
+
+  - name: galerie
+    label: Galerie photos et vidéos
+    type: file
+    path: content/galerie.json
+    fields:
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: titre, label: Titre, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - name: photos
+        label: Photos
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {legende}' } }
+        fields:
+          - { name: image, label: Photo, type: image, required: true }
+          - { name: legende, label: Légende, type: string }
+      - name: videos
+        label: Vidéos
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {titre}' } }
+        fields: *video
+
+  - name: pages-libres
+    label: Pages supplémentaires
+    type: collection
+    path: content/pages-libres
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, menu, publier]
+      primary: titre
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: image, label: Grande image, type: image }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: menu, label: Afficher dans le menu, type: boolean, default: true }
+      - { name: nom_menu, label: Nom court dans le menu, type: string }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: blocs, component: blocs }
+
+  - name: hors-edition
+    label: Actualités hors édition
+    type: file
+    path: content/hors-edition.json
+    fields:
+      - { name: actus, component: actu }
+
+  - name: accueil
+    label: Page Accueil
+    type: file
+    path: content/pages/accueil.json
+    fields:
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: titre, label: Titre, type: string }
+      - { name: titre_accent, label: Titre (mot en rose), type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: image, label: Grande image, type: image }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: concept_texte, label: Texte du bloc Travel with culture, type: text }
+      - { name: apercu_titre, label: Titre de l'aperçu, type: string }
+      - { name: themes, label: Thèmes du bandeau défilant, type: string, list: true }
+      - { name: soutien_titre, label: Titre du bloc soutien, type: string }
+      - { name: soutien_texte, label: Texte du bloc soutien, type: text }
+      - { name: soutien_collaboration, label: Phrase collaboration, type: string }
+
+  - name: page-actu
+    label: Page Actu
+    type: file
+    path: content/pages/actu.json
+    fields:
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: titre, label: Titre, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: sommaire_texte, label: Texte du sommaire, type: text }
+
+  - name: qui-je-suis
+    label: Page Qui je suis
+    type: file
+    path: content/pages/qui-je-suis.json
+    fields:
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: titre, label: Titre, type: string }
+      - { name: image, label: Portrait, type: image }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: texte, label: Texte, type: text }
+      - { name: partenariat_titre, label: Titre partenariats, type: string }
+      - { name: partenariat_texte, label: Texte partenariats, type: text }
+
+  - name: a-propos
+    label: Page À propos
+    type: file
+    path: content/pages/a-propos.json
+    fields:
+      - { name: surtitre, label: Surtitre, type: string }
+      - { name: titre, label: Titre, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: texte, label: Texte, type: text }
+      - { name: analyse, label: Pilier Analyse, type: text }
+      - { name: image_pilier, label: Pilier Image, type: text }
+      - { name: voyage, label: Pilier Voyage, type: text }
+      - { name: image, label: Grande image, type: image }
+      - { name: image_description, label: Description de l'image, type: string }
+
+  - name: reglages
+    label: Réglages (réseaux, pied de page)
+    type: file
+    path: content/reglages.json
+    fields:
+      - { name: domaine, label: Adresse du site, type: string }
+      - { name: instagram, label: Lien Instagram, type: string }
+      - { name: instagram_nom, label: Nom Instagram, type: string }
+      - { name: instagram_dm, label: Lien message Instagram, type: string }
+      - { name: linkedin, label: Lien LinkedIn, type: string }
+      - { name: linkedin_nom, label: Nom LinkedIn, type: string }
+      - { name: pied_texte, label: Texte du pied de page, type: text }
+      - { name: pied_copyright, label: Copyright, type: string }
+      - { name: cta_titre, label: Titre du bloc Instagram, type: string }
+      - { name: cta_texte, label: Texte du bloc Instagram, type: text }
+      - { name: cta_texte_edition, label: Texte du bloc Instagram (éditions), type: text }

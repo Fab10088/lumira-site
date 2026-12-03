@@ -1,0 +1,98 @@
+{
+  "titre": "Semaine du 3 au 9 novembre 2026",
+  "debut": "2026-11-03",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "Jaenada décroche le Goncourt, l’OMS lie climat et santé, la Ligue des champions et le rugby battent leur plein, et l’Europe se souvient de la chute du Mur.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Le prix Goncourt à Philippe Jaenada",
+      "titre_court": "Le prix Goncourt à Philippe Jaenada",
+      "categorie": "Littérature",
+      "lieu": "Paris, France",
+      "lieu_court": "Paris",
+      "date": "2026-11-03",
+      "texte": "L’Académie Goncourt a couronné Philippe Jaenada pour « L’Inconnue du quai de Javel », enquête sur un fait divers des années 1940. Le plus prestigieux prix littéraire français récompense une plume singulière.",
+      "image": "/media/actus/prix-goncourt-2026-jaenada.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Euronews",
+          "lien": "https://www.euronews.com/2026/11/03/philippe-jaenada-wins-2026-prix-goncourt-for-novel-linconnue-du-quai-de-javel"
+        },
+        {
+          "media": "ActuaLitté",
+          "lien": "https://actualitte.com/article/135019/prix-litteraires/philippe-jaenada-laureat-du-prix-goncourt-2026-pour-l-inconnue-du-quai-de-javel"
+        }
+      ]
+    },
+    {
+      "titre": "Climat : six mesures qui pourraient sauver 1,6 million de vies",
+      "titre_court": "Climat : six mesures qui pourraient sauver 1,6 million de vies",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-04",
+      "texte": "Selon l’OMS, six actions conjuguant climat et santé — air pur, mobilités douces, alimentation durable — pourraient éviter 1,6 million de décès par an et générer d’immenses bénéfices.",
+      "image": "/media/actus/oms-climat-sante-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/fr/news/item/04-11-2026-six-climate-and-health-actions-could-save-1.6-million-lives-and-deliver-trillions-in-benefits-each-year"
+        }
+      ]
+    },
+    {
+      "titre": "Ligue des champions : la 4e journée resserre le classement",
+      "titre_court": "Ligue des champions : la 4e journée resserre le classement",
+      "categorie": "Football",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-11-04",
+      "texte": "À mi-parcours de la phase de ligue, la quatrième journée a vu les favoris consolider leur place et les outsiders s’accrocher à l’espoir d’une qualification.",
+      "image": "/media/actus/ligue-champions-j4-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UEFA.com",
+          "lien": "https://www.uefa.com/uefachampionsleague/"
+        }
+      ]
+    },
+    {
+      "titre": "Le rugby ouvre ses tournées d’automne",
+      "titre_court": "Le rugby ouvre ses tournées d’automne",
+      "categorie": "Rugby",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-11-07",
+      "texte": "Les grandes nations du Nord accueillent celles de l’hémisphère Sud pour les traditionnels tests de novembre, un avant-goût des grands rendez-vous internationaux.",
+      "image": "/media/actus/rugby-tournees-automne-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "World Rugby",
+          "lien": "https://www.world-rugby.org/"
+        }
+      ]
+    },
+    {
+      "titre": "L’Europe se souvient de la chute du mur de Berlin",
+      "titre_court": "L’Europe se souvient de la chute du mur de Berlin",
+      "categorie": "Histoire",
+      "lieu": "Berlin, Allemagne",
+      "lieu_court": "Berlin",
+      "date": "2026-11-09",
+      "texte": "Le 9 novembre, Berlin a commémoré la chute du Mur, survenue en 1989. Trente-sept ans plus tard, le symbole d’une Europe réunie résonne dans un continent de nouveau traversé par les tensions.",
+      "image": "/media/actus/chute-du-mur-anniversaire-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Britannica",
+          "lien": "https://www.britannica.com/topic/Berlin-Wall"
+        }
+      ]
+    }
+  ]
+}

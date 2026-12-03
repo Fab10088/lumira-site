@@ -1,0 +1,94 @@
+{
+  "titre": "Semaine du 24 au 30 novembre 2026",
+  "debut": "2026-11-24",
+  "resume": "5 actualités · Société, sport & culture",
+  "introduction": "Le monde se mobilise contre les violences faites aux femmes, les lycéens décernent leur Goncourt, la Ligue des champions continue et les marchés de Noël s’illuminent.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Journée contre les violences faites aux femmes",
+      "titre_court": "Journée contre les violences faites aux femmes",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-25",
+      "texte": "Le 25 novembre, la Journée internationale pour l’élimination de la violence à l’égard des femmes a rassemblé partout dans le monde, alors qu’une femme sur trois subit des violences au cours de sa vie.",
+      "image": "/media/actus/journee-violences-femmes-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU",
+          "lien": "https://www.un.org/fr/observances/ending-violence-against-women-day"
+        }
+      ]
+    },
+    {
+      "titre": "Les lycéens décernent leur prix Goncourt",
+      "titre_court": "Les lycéens décernent leur prix Goncourt",
+      "categorie": "Littérature",
+      "lieu": "France",
+      "lieu_court": "France",
+      "date": "2026-11-26",
+      "texte": "Après des semaines de lectures et de débats, des milliers de lycéens ont décerné leur Goncourt, un prix qui réconcilie souvent la jeunesse avec la littérature contemporaine.",
+      "image": "/media/actus/goncourt-lyceens-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Fnac Darty",
+          "lien": "https://www.fnacdarty.com/en/the-39th-edition-of-the-prix-goncourt-des-lyceens-has-officially-launched/"
+        }
+      ]
+    },
+    {
+      "titre": "Ligue des champions : la 5e journée approche du dénouement",
+      "titre_court": "Ligue des champions : la 5e journée approche du dénouement",
+      "categorie": "Football",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-11-25",
+      "texte": "À deux journées de la fin de la phase de ligue, chaque match devient décisif dans la course aux huitièmes de finale directs et aux barrages.",
+      "image": "/media/actus/ligue-champions-j5-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UEFA.com",
+          "lien": "https://www.uefa.com/uefachampionsleague/"
+        }
+      ]
+    },
+    {
+      "titre": "Le Black Friday emballe le commerce mondial",
+      "titre_court": "Le Black Friday emballe le commerce mondial",
+      "categorie": "Société",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-11-27",
+      "texte": "Le 27 novembre, le Black Friday a lancé la saison des achats de fin d’année, entre records de ventes en ligne et critiques croissantes sur la surconsommation et son impact écologique.",
+      "image": "/media/actus/black-friday-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Britannica",
+          "lien": "https://www.britannica.com/topic/Black-Friday-shopping"
+        }
+      ]
+    },
+    {
+      "titre": "Les marchés de Noël s’illuminent en Europe",
+      "titre_court": "Les marchés de Noël s’illuminent en Europe",
+      "categorie": "Culture",
+      "lieu": "Europe",
+      "lieu_court": "Europe",
+      "date": "2026-11-28",
+      "texte": "Fin novembre, Strasbourg et des dizaines de villes européennes ont allumé leurs marchés de Noël. Chalets, lumières et traditions rouvrent l’une des plus belles saisons du continent.",
+      "image": "/media/actus/marches-de-noel-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Noël à Strasbourg",
+          "lien": "https://www.noel.strasbourg.eu/"
+        }
+      ]
+    }
+  ]
+}

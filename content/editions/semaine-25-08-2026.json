@@ -1,0 +1,114 @@
+{
+  "titre": "Semaine du 25 au 31 août 2026",
+  "debut": "2026-08-25",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "Une semaine entre scènes et stades : Rock en Seine et Gamescom clôturent l’été, la Ligue des champions et l’US Open lancent leur saison, pendant qu’Ebola franchit un cap tragique en RD Congo.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "Rock en Seine réunit The Cure, Tyler et Nick Cave",
+      "titre_court": "Rock en Seine réunit The Cure, Tyler et Nick Cave",
+      "categorie": "Musique",
+      "lieu": "Saint-Cloud, France",
+      "lieu_court": "Saint-Cloud",
+      "date": "2026-08-28",
+      "texte": "Du 26 au 30 août, le domaine de Saint-Cloud a refermé la saison des festivals franciliens avec une affiche de légende : The Cure, Tyler, The Creator, Nick Cave & The Bad Seeds ou encore Lorde. Entre rock, rap et pop, cinq jours de concerts devant des dizaines de milliers de spectateurs aux portes de Paris. Un final en beauté avant la rentrée.",
+      "image": "/media/actus/rock-en-seine-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Sortir à Paris",
+          "lien": "https://www.sortiraparis.com/en/what-to-see-in-paris/concerts-music-festival/articles/64022-rock-en-seine-festival-paris"
+        },
+        {
+          "media": "Paris Zigzag",
+          "lien": "https://www.pariszigzag.fr/paris-au-quotidien/rock-en-seine-2026-programmation-artistes-concerts/"
+        }
+      ]
+    },
+    {
+      "titre": "Gamescom bat son record de fréquentation à Cologne",
+      "titre_court": "Gamescom bat son record de fréquentation",
+      "categorie": "Jeu vidéo",
+      "lieu": "Cologne, Allemagne",
+      "lieu_court": "Cologne",
+      "date": "2026-08-27",
+      "texte": "À Cologne, le plus grand salon mondial du jeu vidéo a attiré près de 368 000 visiteurs venus de 131 pays. Annonces de jeux, nouveautés et grand show d’ouverture : Gamescom confirme que le jeu vidéo est devenu l’une des premières industries culturelles de la planète. Un rendez-vous où se dessine le divertissement de demain.",
+      "image": "/media/actus/gamescom-2026-cologne.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "game.de",
+          "lien": "https://www.game.de/en/focus/gamescom-2026/"
+        },
+        {
+          "media": "Deutschland.de",
+          "lien": "https://www.deutschland.de/en/news/start-of-gamescom-2026-in-cologne"
+        }
+      ]
+    },
+    {
+      "titre": "Le tirage de la Ligue des champions fixe les affiches",
+      "titre_court": "Le tirage de la Ligue des champions fixe les affiches",
+      "categorie": "Football",
+      "lieu": "Monaco",
+      "lieu_court": "Monaco",
+      "date": "2026-08-27",
+      "texte": "Au Grimaldi Forum de Monaco, le tirage de la phase de ligue de la Ligue des champions a fixé le parcours des 36 clubs engagés. Nouveau format, 144 matchs et des chocs programmés dès l’automne : l’Europe du football a découvert sa feuille de route vers la finale 2027 à Madrid. Le grand bal continental peut commencer.",
+      "image": "/media/actus/ligue-des-champions-tirage-2026-27.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "UEFA.com",
+          "lien": "https://www.uefa.com/uefachampionsleague/news/02a8-216cd740d41f-fd3b45ac4a0f-1000--champions-league-league-phase-draw-all-36-teams-learn-their-opponents/"
+        },
+        {
+          "media": "ESPN",
+          "lien": "https://africa.espn.com/football/story/_/id/49740823/uefa-champions-league-draw-reaction-analysis-liverpool-barcelona-psg-man-city-arsenal-real-madrid"
+        }
+      ]
+    },
+    {
+      "titre": "L’US Open lance son grand tableau à New York",
+      "titre_court": "L’US Open lance son grand tableau",
+      "categorie": "Tennis",
+      "lieu": "New York, États-Unis",
+      "lieu_court": "New York",
+      "date": "2026-08-30",
+      "texte": "À Flushing Meadows, le dernier Grand Chelem de l’année a lancé son grand tableau le 30 août, après une semaine de qualifications. 128 joueuses et autant de joueurs rêvent du titre à New York, dans l’ambiance électrique de l’Arthur Ashe Stadium. Deux semaines de tennis sous les projecteurs, jusqu’à la finale du 13 septembre.",
+      "image": "/media/actus/us-open-2026-debut.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "WTA Tennis",
+          "lien": "https://www.wtatennis.com/news/4565225/us-open-2026-dates-draws-schedule-prize-money-and-everything-to-know"
+        },
+        {
+          "media": "Tennis Majors",
+          "lien": "https://www.tennismajors.com/us-open-news/us-open-2026-dates-schedule-full-calendar-858738.html"
+        }
+      ]
+    },
+    {
+      "titre": "Ebola : l’épidémie franchit les 3 000 morts en RDC",
+      "titre_court": "Ebola : l’épidémie franchit les 3 000 morts",
+      "categorie": "Santé",
+      "lieu": "RD Congo",
+      "lieu_court": "RDC",
+      "date": "2026-08-29",
+      "texte": "Fin août, l’épidémie d’Ebola qui ravage l’est de la RD Congo a franchi le cap tragique des 3 000 morts, pour plus de 6 000 cas confirmés. L’OMS, qui parle de la deuxième flambée la plus grave de l’histoire, réclame une trêve humanitaire pour soigner dans les zones de conflit. Une crise sanitaire majeure, loin des projecteurs.",
+      "image": "/media/actus/ebola-rdc-3000-morts-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "APA News",
+          "lien": "https://fr.apanews.net/health/rdc-ebola-franchit-le-cap-des-3-000-morts/"
+        },
+        {
+          "media": "AllAfrica",
+          "lien": "https://fr.allafrica.com/stories/202608310500.html"
+        }
+      ]
+    }
+  ]
+}

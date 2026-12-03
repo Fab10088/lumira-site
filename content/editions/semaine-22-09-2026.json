@@ -1,0 +1,114 @@
+{
+  "titre": "Semaine du 22 au 28 septembre 2026",
+  "debut": "2026-09-22",
+  "resume": "5 actualités · Sport, culture & santé",
+  "introduction": "Titres et alertes : McNulty décroche l’arc-en-ciel à Montréal, Russell gagne à Bakou, Mike Leigh triomphe à Saint-Sébastien, et l’OMS parle contraception et cancer.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "McNulty champion du monde, 33 ans après Armstrong",
+      "titre_court": "McNulty champion du monde, 33 ans après Armstrong",
+      "categorie": "Cyclisme",
+      "lieu": "Montréal, Canada",
+      "lieu_court": "Montréal",
+      "date": "2026-09-27",
+      "texte": "Après une course d’anthologie, l’Américain Brandon McNulty s’est offert le maillot arc-en-ciel à Montréal, premier sacre américain sur route depuis Lance Armstrong en 1993. Matthews et Van der Poel complètent le podium.",
+      "image": "/media/actus/mondiaux-cyclisme-2026-mcnulty.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Cyclingnews",
+          "lien": "https://www.cyclingnews.com/pro-cycling/teams-riders/racing-without-earpieces-always-makes-for-the-best-races-mathieu-van-der-poel-nabs-bronze-in-chaotic-worlds-road-race-in-montreal/"
+        },
+        {
+          "media": "CTV News",
+          "lien": "https://www.ctvnews.ca/montreal/article/brandon-mcnulty-wins-mens-uci-road-world-championships-cycling-event-in-montreal/"
+        }
+      ]
+    },
+    {
+      "titre": "Russell résiste à Verstappen en Azerbaïdjan",
+      "titre_court": "Russell résiste à Verstappen en Azerbaïdjan",
+      "categorie": "Formule 1",
+      "lieu": "Bakou, Azerbaïdjan",
+      "lieu_court": "Bakou",
+      "date": "2026-09-26",
+      "texte": "Sur le circuit urbain de Bakou, George Russell a devancé Max Verstappen de deux dixièmes au terme d’un Grand Prix chaotique. Troisième succès de la saison pour Mercedes, alors que la lutte pour le titre se resserre.",
+      "image": "/media/actus/gp-azerbaidjan-2026-russell.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Formula1.com",
+          "lien": "https://www.formula1.com/en/latest/article/russell-narrowly-holds-off-verstappen-to-take-victory-over-the-line-in-chaotic-azerbaijan-gp.5J4lgNh82JDL2GM302irF0"
+        },
+        {
+          "media": "Al Jazeera",
+          "lien": "https://www.aljazeera.com/sports/2026/9/26/russell-edges-out-verstappen-to-win-in-baku-antonelli-settles-for-fifth"
+        }
+      ]
+    },
+    {
+      "titre": "Coquille d’or à « Tender Loving Care » de Mike Leigh",
+      "titre_court": "Coquille d’or à « Tender Loving Care » de Mike Leigh",
+      "categorie": "Cinéma",
+      "lieu": "Saint-Sébastien, Espagne",
+      "lieu_court": "Saint-Sébastien",
+      "date": "2026-09-26",
+      "texte": "Le festival de Saint-Sébastien a sacré « Tender Loving Care » du Britannique Mike Leigh, dans un dernier palmarès signé José Luis Rebordinos. Une consécration pour un cinéma exigeant et social.",
+      "image": "/media/actus/san-sebastian-2026-coquille-or.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "San Sebastián Festival",
+          "lien": "https://www.sansebastianfestival.com/eng"
+        },
+        {
+          "media": "Otros Cines",
+          "lien": "https://otroscines.com/post/festival-de-san-sebastian-2026-tender-loving-care-de-mike-leigh-gano-la-concha-de-oro-a-mejor-pelicula"
+        }
+      ]
+    },
+    {
+      "titre": "L’OMS actualise ses recommandations sur la contraception",
+      "titre_court": "L’OMS actualise ses recommandations sur la contraception",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-23",
+      "texte": "L’OMS a actualisé ses directives sur la contraception, alors que quelque 164 millions de femmes qui veulent éviter une grossesse n’utilisent aucun moyen. Un enjeu de santé et de droits des femmes.",
+      "image": "/media/actus/oms-contraception-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Le Quotidien",
+          "lien": "https://lequotidien.sn/sante-sexuelle-loms-met-a-jour-ses-directives-contraceptives/"
+        },
+        {
+          "media": "OMS",
+          "lien": "https://www.who.int/news-room/fact-sheets/detail/family-planning-contraception"
+        }
+      ]
+    },
+    {
+      "titre": "Cancer : les décès pourraient doubler d’ici 2050",
+      "titre_court": "Cancer : les décès pourraient doubler d’ici 2050",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-26",
+      "texte": "Selon The Lancet et l’OMS, les décès par cancer pourraient atteindre 18,5 millions par an en 2050, contre 10 millions en 2022, sans prévention renforcée. Une bataille aussi faite d’équité et d’accès aux soins.",
+      "image": "/media/actus/cancer-oms-lancet-2050.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Le National",
+          "lien": "https://www.lenational.org/article/societe/2273/loms-appelle-a-agir-durgence-alors-que-le-nombre-de-cas-de-cancer-devrait-presque-doubler-dici-a-2050"
+        },
+        {
+          "media": "Keops",
+          "lien": "https://www.keops-ingenierie.fr/actualites-26-cancer-the-lancet-et-loms-alertent-les-deces-pourraient-doubler-dici-2050-si-rien-ne-change/"
+        }
+      ]
+    }
+  ]
+}

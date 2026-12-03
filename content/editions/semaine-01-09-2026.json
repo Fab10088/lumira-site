@@ -1,0 +1,114 @@
+{
+  "titre": "Semaine du 1er au 7 septembre 2026",
+  "debut": "2026-09-01",
+  "resume": "5 actualités · Culture, sport & santé",
+  "introduction": "La rentrée bat son plein : la Mostra de Venise lève le rideau, Monza sacre Antonelli, la Vuelta bascule, les romans déferlent et l’OMS muscle sa riposte contre la mpox.",
+  "publier": true,
+  "actus": [
+    {
+      "titre": "La Mostra de Venise s’ouvre avec « Ink » de Danny Boyle",
+      "titre_court": "La Mostra s’ouvre avec « Ink » de Danny Boyle",
+      "categorie": "Cinéma",
+      "lieu": "Venise, Italie",
+      "lieu_court": "Venise",
+      "date": "2026-09-02",
+      "texte": "Le plus ancien festival de cinéma du monde a levé le rideau le 2 septembre au Lido, avec « Ink » de Danny Boyle en ouverture et sous la présidence de jury de Maggie Gyllenhaal. Onze jours de compétition pour le Lion d’or, entre grands auteurs et stars, avec des Lions d’honneur pour George Clooney et Ellen Burstyn. Venise, toujours, donne le ton de la saison des prix.",
+      "image": "/media/actus/mostra-venise-2026-ouverture-ink.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "La Biennale",
+          "lien": "https://www.labiennale.org/en/cinema/2026/festival-2026"
+        },
+        {
+          "media": "Euronews",
+          "lien": "https://www.euronews.com/culture/2026/07/23/venice-film-festival-backs-auteurs-herzog-kore-eda-mcdonagh-and-morettis-return"
+        }
+      ]
+    },
+    {
+      "titre": "Antonelli triomphe à Monza depuis la 19e place",
+      "titre_court": "Antonelli triomphe à domicile depuis la 19e place",
+      "categorie": "Formule 1",
+      "lieu": "Monza, Italie",
+      "lieu_court": "Monza",
+      "date": "2026-09-06",
+      "texte": "Dans le temple de la vitesse, l’Italien Kimi Antonelli a offert au public de Monza une victoire pour l’histoire, remontée depuis la 19e place sur la grille. C’est le premier succès d’un pilote italien à domicile depuis 1966. Devant Russell et Verstappen, le jeune prodige de Mercedes a fait vibrer la Tifosi, malgré l’abandon de Leclerc dès le premier tour.",
+      "image": "/media/actus/gp-italie-monza-2026-antonelli.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Formula1.com",
+          "lien": "https://www.formula1.com/en/results.html/2026/races/1293/italy/race-result.html"
+        },
+        {
+          "media": "Orange Sport",
+          "lien": "https://sports.orange.fr/plus-de-sport/auto-moto/article/f1-gp-d-italie-antonelli-vainqueur-a-domicile-apres-une-folle-remontee-exclu-CNT000002rKOeC.html"
+        }
+      ]
+    },
+    {
+      "titre": "Coup de théâtre sur la Vuelta : Pogačar abandonne",
+      "titre_court": "Coup de théâtre sur la Vuelta : Pogačar abandonne",
+      "categorie": "Cyclisme",
+      "lieu": "Espagne",
+      "lieu_court": "Espagne",
+      "date": "2026-09-02",
+      "texte": "La Vuelta a basculé : large leader et triple maillot, Tadej Pogačar a chuté sur une pierre et a dû abandonner, blessé, lors de la 8e étape. L’Espagnol Enric Mas hérite du maillot rouge pour la première fois de sa carrière et aborde la dernière semaine en patron. Un Grand Tour relancé, où tout reste à écrire jusqu’à Grenade.",
+      "image": "/media/actus/vuelta-2026-pogacar-abandon-mas.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Cycling Up To Date",
+          "lien": "https://cyclinguptodate.com/cycling/vuelta-a-espana-2026-classifications-update-stage-8-pogacar-out-of-the-race-enric-mas-the-red-jersey-for-the-first-time-in-his-career"
+        },
+        {
+          "media": "ProCycling UK",
+          "lien": "https://procyclinguk.com/vuelta-a-espana-2026-week-one-review-hail-pogacar-dominance-a-shock-crash-and-a-completely-new-race/"
+        }
+      ]
+    },
+    {
+      "titre": "La rentrée littéraire déferle : 461 romans",
+      "titre_court": "La rentrée littéraire déferle : 461 romans",
+      "categorie": "Littérature",
+      "lieu": "France",
+      "lieu_court": "France",
+      "date": "2026-09-03",
+      "texte": "Comme chaque automne, les librairies françaises croulent sous les nouveautés : 461 romans pour la rentrée littéraire 2026, selon Livres Hebdo, dont 68 premiers romans. En léger recul, le cru n’en reste pas moins un rituel unique au monde, où se jouent déjà les grands prix d’automne. Un phénomène très français, scruté bien au-delà des frontières.",
+      "image": "/media/actus/rentree-litteraire-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "Livres Hebdo",
+          "lien": "https://www.livreshebdo.fr/article/une-rentree-litteraire-2026-en-legere-baisse-avec-461-romans"
+        },
+        {
+          "media": "Franceinfo",
+          "lien": "https://www.franceinfo.fr/culture/livres/la-rentree-litteraire/"
+        }
+      ]
+    },
+    {
+      "titre": "Mpox : un stock mondial de vaccins contre les flambées",
+      "titre_court": "Mpox : un stock mondial de vaccins contre les flambées",
+      "categorie": "Santé",
+      "lieu": "Monde",
+      "lieu_court": "Monde",
+      "date": "2026-09-02",
+      "texte": "Deux ans après l’alerte mondiale, l’OMS et ses partenaires (Gavi, UNICEF, Croix-Rouge, MSF) ont lancé un stock mondial de vaccins contre la mpox pour réagir plus vite aux flambées, dont les deux tiers touchent l’Afrique. L’objectif : ne plus laisser les pays les plus exposés sans doses. Un pas vers une riposte plus équitable face aux épidémies.",
+      "image": "/media/actus/mpox-stock-mondial-vaccins-2026.jpg",
+      "video": "",
+      "sources": [
+        {
+          "media": "ONU Info",
+          "lien": "https://news.un.org/fr/story/2026/09/1159400"
+        },
+        {
+          "media": "Aides",
+          "lien": "https://www.aides.org/actualite/lactu-remaides-mpox-oms-maintient--alerte-recrudescence-virus"
+        }
+      ]
+    }
+  ]
+}
