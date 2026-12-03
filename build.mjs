@@ -81,7 +81,7 @@ const NAV = [['Accueil', '/'], ['Actu culturelle', '/actu/'], ...(articles.lengt
   ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`]),
   ['Qui je suis', '/qui-je-suis/'], ['À propos', '/a-propos/']];
 const JS_ACTIF = "document.documentElement.classList.add('js')";
-const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "base-uri 'none'", "form-action 'none'", 'upgrade-insecure-requests'].join('; ');
+const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "base-uri 'none'", "form-action 'none'"].join('; ');
 const pages = [];
 function page(route, { titre, description, image, corps, noindex }) {
   const canon = esc(domaine + route);
