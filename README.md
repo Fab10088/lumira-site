@@ -1,6 +1,6 @@
 # LUMIRA
 
-Site du média LUMIRA (lumiramedia.eu), indépendant de Framer.
+Site du média LUMIRA, indépendant de Framer : https://lumiramedia.eu (hébergé par GitHub Pages, domaine chez OVH).
 
 ## Administrer le site
 
