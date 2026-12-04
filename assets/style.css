@@ -8,7 +8,7 @@
 :root{--paper:#F5F0E8;--ink:#17130F;--muted:#6E675C;--pink:#FF3C78;--line:rgba(23,19,15,.1);--grad:linear-gradient(120deg,#FF3C78 0%,#B23BC9 58%,#6B3FE0 100%);--clash:"Clash Display",system-ui,sans-serif;--news:Newsreader,Georgia,serif;--inter:Inter,system-ui,sans-serif;--pad:32px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:#FBF6F1;color:var(--ink);font-family:var(--news);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:#E9E1EC;color:var(--ink);font-family:var(--news);-webkit-font-smoothing:antialiased;overflow-x:clip}
 h1,h2,h3,p,ol{margin:0;padding:0}
 h1,h2,h3{overflow-wrap:break-word}
 a{color:inherit;text-decoration:none}
@@ -21,18 +21,18 @@ svg{flex:none}
 section{padding-left:var(--pad);padding-right:var(--pad)}
 
 /* Fond animé : réseau de neurones et halos doux */
-.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#FFFAF6 0%,#FBF4F6 50%,#F5F1FB 100%)}
-.fond i{position:absolute;border-radius:50%;opacity:.3;will-change:transform}
+.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#EFE6EC 0%,#E6DCEA 50%,#DDD5EC 100%)}
+.fond i{position:absolute;border-radius:50%;opacity:.42;will-change:transform}
 .fond i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(255,60,120,.4),rgba(255,60,120,0) 62%);animation:derive1 48s ease-in-out infinite alternate}
 .fond i:nth-child(2){width:60vmax;height:60vmax;right:-25vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(150,90,255,.4),rgba(150,90,255,0) 62%);animation:derive2 60s ease-in-out infinite alternate}
 .fond::before{content:"";position:absolute;right:-6vw;top:50%;width:min(78vw,1050px);aspect-ratio:5/4;transform:translateY(-46%);background:url(neurones.svg) center/contain no-repeat;opacity:.85}
-.fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,246,.88) 0%,rgba(255,250,246,.55) 45%,rgba(255,250,246,0) 75%)}
+.fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(239,230,236,.85) 0%,rgba(239,230,236,.5) 45%,rgba(239,230,236,0) 75%)}
 @keyframes derive1{to{transform:translate(12vw,10vh) scale(1.1)}}
 @keyframes derive2{to{transform:translate(-10vw,-12vh) scale(.92)}}
-@media(max-width:860px){.fond::before{right:50%;transform:translate(50%,-50%);width:150vw;opacity:.45}.fond::after{background:rgba(255,250,246,.35)}}
+@media(max-width:860px){.fond::before{right:50%;transform:translate(50%,-50%);width:150vw;opacity:.45}.fond::after{background:rgba(239,230,236,.35)}}
 
 /* En-tête */
-.top{position:fixed;inset:0 0 auto;z-index:10;padding:22px 40px;background:rgba(255,250,246,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.top{position:fixed;inset:0 0 auto;z-index:10;padding:22px 40px;background:rgba(236,227,236,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
 .logo{display:inline-flex;align-items:center;gap:7px;font:600 26px/1 var(--clash);letter-spacing:.16em}
 .logo i{width:8px;height:8px;border-radius:50%;background:var(--pink);box-shadow:0 0 14px rgba(255,60,120,.7)}
