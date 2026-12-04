@@ -114,6 +114,8 @@ content:
       - { name: resume, label: Résumé, type: string, description: 'Exemple : 5 actualités · Culture, sport & santé' }
       - { name: introduction, label: Introduction, type: text, required: true }
       - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: video_recap, label: Vidéo récap (MP4 vertical), type: file, options: { media: videos } }
+      - { name: video_affiche, label: Image d'aperçu de la vidéo, type: image }
       - { name: actus, component: actu }
       - name: quiz
         label: Quiz « Teste ta mémoire »

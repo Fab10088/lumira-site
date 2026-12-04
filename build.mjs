@@ -125,6 +125,8 @@ copierMedias(path.join(root, 'media'), path.join(out, 'media'));
 fs.writeFileSync(path.join(out, 'assets/neurones.svg'), svgNeurones());
 
 // Accueil
+// Récap vidéo de la semaine (lecteur vertical, chargé seulement au clic sur lecture)
+const recap = (e, titre = 'Le récap en 30 secondes') => (url(e?.video_recap) ? `<section class="recap-s"><div class="wrap"><div class="recap reveal"><div class="recap-t"><p class="kicker">Vidéo</p><h2 class="h2">${t(titre)}</h2><p class="body">Les cinq actus de la semaine, les chiffres clés et une question pour tester ta mémoire. Musique originale LUMIRA.</p>${e.slug ? btn('Lire l’édition', `/actu/${e.slug}/`) : ''}</div><div class="tel"><video controls playsinline preload="none" poster="${url(e.video_affiche)}" src="${url(e.video_recap)}" aria-label="Récap vidéo : ${t(e.titre)}"></video></div></div></div></section>` : '');
 const A = P.accueil;
 const VILLES = [['Paris', 'Europe/Paris'], ['Londres', 'Europe/London'], ['Berlin', 'Europe/Berlin'], ['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['São Paulo', 'America/Sao_Paulo'], ['Le Cap', 'Africa/Johannesburg'], ['Dubai', 'Asia/Dubai'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
 const villes = VILLES.map(([n, z]) => `<span class="city">${n}<time data-tz="${z}">--:--:--</time><i></i></span>`).join('');
@@ -135,6 +137,7 @@ page('/', {
 <section class="hero"><div class="wrap"><p class="kicker">${t(A.surtitre)}</p><h1>${t(A.titre)} <em>${t(A.titre_accent)}</em></h1>${lead(A.introduction)}
 <div class="row">${btn('Voir l’actu de la semaine', '/actu/')}${btn('Qui je suis', '/qui-je-suis/')}</div><div class="photo hero-img">${img(A.image, A.image_description, false)}</div></div></section>
 <section class="clock" aria-label="L’heure dans le monde"><b><i></i>En direct</b><div class="scroll">${defile(villes)}</div></section>
+${recap(editions.find((x) => x.video_recap), 'Le récap vidéo de la semaine')}
 <section class="concept"><div class="wrap"><div class="tint center reveal"><p class="c-logo">LUMIRA ${I.arrow(34)} <em>L’actu qui reste</em></p><p class="body">${t(A.concept_texte)}</p>${btn('Découvrir l’actu', '/actu/')}</div></div></section>
 <section class="methode"><div class="wrap"><p class="kicker">La méthode LUMIRA</p><h2 class="h2">Lire moins. Retenir plus.</h2><p class="body m-t">Chaque édition s’appuie sur des effets d’apprentissage bien connus en sciences cognitives, pour que l’actu de la semaine reste en tête.</p><div class="grid3">${[
   ['01', 'L’essentiel en 3 points', 'Le cerveau retient mieux de petits blocs : chaque actu se résume en trois idées et un chiffre clé.'],
@@ -178,7 +181,7 @@ for (const [ei, e] of editions.entries()) {
   const liste = [...e.actus].sort(byDate).reverse();
   page(`/actu/${e.slug}/`, {
     titre: `${e.titre} · LUMIRA`, description: e.introduction, image: e.actus[0]?.image, corps: `
-${entete('L’édition de la semaine', e.titre, lead(e.introduction, 'muted'))}
+${entete('L’édition de la semaine', e.titre, lead(e.introduction, 'muted'))}${recap(e)}
 ${frise(e, liste)}<section class="list"><div class="wrap">${liste.length ? `<div class="grid2">${liste.map((a, i) => carte(a, i + 1)).join('\n')}</div>` : '<p class="body">Aucune actualité pour cette édition.</p>'}</div></section>${quiz(e, editions[ei + 1])}${cta(R.cta_texte_edition)}`,
   });
 }
