@@ -55,3 +55,49 @@ document.querySelectorAll('.filtres').forEach((f) => f.addEventListener('click',
   f.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   document.querySelectorAll('.fil .news').forEach((c) => { c.hidden = b.dataset.filtre !== 'tout' && c.dataset.famille !== b.dataset.filtre; });
 }));
+
+// Copier le lien d'une actu
+document.querySelectorAll('.copier').forEach((b) => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.lien); b.textContent = 'Lien copié ✓'; } catch { b.textContent = b.dataset.lien; }
+}));
+
+// Barre de lecture
+const barre = document.querySelector('.lecture i');
+if (barre) {
+  const maj = () => { const h = document.documentElement; barre.style.transform = 'scaleX(' + Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + ')'; };
+  addEventListener('scroll', maj, { passive: true }); maj();
+}
+
+// Recherche
+const champ = document.querySelector('#q');
+if (champ) {
+  const liste = document.querySelector('.resultats'), nb = document.querySelector('.recherche .nb');
+  const norm = (x) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let index = [];
+  fetch(champ.dataset.index).then((r) => r.json()).then((d) => { index = d.map((x) => ({ ...x, n: norm(x.t + ' ' + x.c + ' ' + x.x) })); chercher(); });
+  const chercher = () => {
+    const mots = norm(champ.value.trim()).split(/\s+/).filter(Boolean);
+    liste.textContent = '';
+    if (!mots.length) { nb.textContent = ''; return; }
+    const res = index.filter((x) => mots.every((m) => x.n.includes(m))).slice(0, 30);
+    nb.textContent = res.length ? res.length + ' résultat' + (res.length > 1 ? 's' : '') : 'Aucun résultat';
+    for (const x of res) {
+      const li = document.createElement('li'), a = document.createElement('a'), c = document.createElement('small'), h = document.createElement('b'), p = document.createElement('span');
+      a.href = x.u; c.textContent = x.c + (x.d ? ' · ' + x.d : ''); h.textContent = x.t; p.textContent = x.x + '…';
+      a.append(c, h, p); li.append(a); liste.append(li);
+    }
+  };
+  champ.addEventListener('input', chercher);
+  champ.form.addEventListener('submit', (e) => e.preventDefault());
+  const q = new URLSearchParams(location.search).get('q'); if (q) champ.value = q;
+  champ.focus();
+}
+
+// Récap vidéo : gros bouton de lecture, puis commandes classiques
+document.querySelectorAll('.tel').forEach((tel) => {
+  const v = tel.querySelector('video'), b = tel.querySelector('.lancer');
+  if (!v || !b) return;
+  v.controls = false;
+  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.muted = false; v.play(); });
+  v.addEventListener('ended', () => { b.hidden = false; v.controls = false; b.querySelector('b').textContent = 'Revoir le récap'; });
+});

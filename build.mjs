@@ -37,7 +37,16 @@ const dossier = (d) => fs.readdirSync(path.join(root, 'content', d))
   });
 const editions = dossier('editions')
   .sort((a, b) => String(b.debut).localeCompare(String(a.debut)));
-for (const e of editions) e.actus = (e.actus || []).map((a) => ({ ...a, href: `/actu/${e.slug}/` }));
+const slugifier = (x) => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70).replace(/-$/, '') || 'actu';
+for (const e of editions) {
+  const pris = new Set();
+  e.actus = (e.actus || []).map((a) => {
+    let sl = slugifier(a.titre_court || a.titre), k = 2;
+    while (pris.has(sl)) sl = `${slugifier(a.titre)}-${k++}`;
+    pris.add(sl);
+    return { ...a, href: `/actu/${e.slug}/`, slug: sl, page: `/actu/${e.slug}/${sl}/`, edition: e };
+  });
+}
 const toutes = [...editions.flatMap((e) => e.actus), ...(read('hors-edition.json').actus || [])].sort(byDate);
 
 const articles = dossier('articles').sort(byDate);
@@ -74,7 +83,7 @@ const schema = creerSchemas({ t });
 const carte = (a, n) => `<article class="news reveal" data-famille="${famille(a)}"${n ? ` id="actu-${n}"` : ''}>
 <div class="news-img">${img(a.image)}${n ? `<b class="num">${n}</b>` : ''}${a.chiffre?.valeur ? `<p class="chiffre"><b>${t(a.chiffre.valeur)}</b><span>${t(a.chiffre.legende)}</span></p>` : ''}</div>
 <div class="news-body">${meta(a)}
-<h3>${t(a.titre)}</h3>
+<h3>${a.page ? `<a href="${url(a.page)}">${t(a.titre)}</a>` : t(a.titre)}</h3>
 <p class="body">${t(a.texte)}</p>
 ${schema(a.schema)}
 ${a.cles?.filter(Boolean).length ? `<div class="cles"><p>L’essentiel en 3 points</p><ol>${a.cles.filter(Boolean).slice(0, 3).map((c) => `<li>${t(c)}</li>`).join('')}</ol></div>` : ''}
@@ -91,27 +100,27 @@ const NAV = [['Accueil', '/'], ['L’actu', '/actu/'], ...(articles.length ? [['
   ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`]),
   ['Qui je suis', '/qui-je-suis/'], ['À propos', '/a-propos/']];
 const JS_ACTIF = "document.documentElement.classList.add('js')";
-const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "base-uri 'none'", "form-action 'none'"].join('; ');
+const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const pages = [];
-function page(route, { titre, description, image, corps, noindex }) {
+function page(route, { titre, description, image, corps, noindex, type = 'website', jsonld, lecture }) {
   const canon = esc(domaine + route);
   const nav = NAV.map(([n, h]) => `<a href="${url(h)}"${(h === '/' ? route === '/' : route.startsWith(h)) ? ' aria-current="page"' : ''}>${n}</a>`).join('');
   const html = `<!doctype html>
 <html lang="fr"${NAV.length > 5 ? ' class="nav-longue"' : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(titre)}</title><meta name="description" content="${t(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">`}
-<meta property="og:type" content="website"><meta property="og:site_name" content="LUMIRA"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${t(titre)}"><meta property="og:description" content="${t(description)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(domaine + (image || P.accueil.image))}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E0A14"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml">
+<meta property="og:type" content="${type}"><meta property="og:site_name" content="LUMIRA"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${t(titre)}"><meta property="og:description" content="${t(description)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(domaine + (image || P.accueil.image))}"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E0A14"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${url('/assets/icone-180.png')}"><link rel="manifest" href="${url('/manifest.webmanifest')}"><link rel="alternate" type="application/rss+xml" title="LUMIRA" href="${url('/rss.xml')}">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 <link rel="preload" href="${url('/assets/fonts/clash-600.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url('/assets/style.css')}"><script>${JS_ACTIF}</script><script src="${url('/assets/site.js')}" defer></script></head>
-<body><div class="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="skip" href="#contenu">Aller au contenu</a>
+<body>${lecture ? '<div class="lecture" aria-hidden="true"><i></i></div>' : ''}<div class="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="logo" href="${url('/')}" aria-label="LUMIRA, accueil">LUMIRA<i></i></a>
 <nav class="links" aria-label="Navigation principale">${nav}</nav>
-<a class="follow" href="${url(R.instagram)}" ${ext}>${I.insta(17)}Suivre</a>
+<a class="cherche" href="${url('/recherche/')}" aria-label="Rechercher">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 22)}</a><a class="follow" href="${url(R.instagram)}" ${ext}>${I.insta(17)}Suivre</a>
 <details class="menu"><summary aria-label="Menu">${svg('<path d="M4 8h16M4 16h16"/>', 24)}</summary><nav aria-label="Navigation mobile">${nav}</nav></details></div></header>
 <main id="contenu">${corps}</main>
 <footer><div class="wrap"><div class="foot"><div class="foot-a"><p class="logo big">LUMIRA<i></i></p><p class="foot-t">${t(R.pied_texte)}</p><a href="${url(R.instagram)}" ${ext}>${I.insta(26)}${t(R.instagram_nom)}</a><a href="${url(R.linkedin)}" ${ext}>${I.linkedin(26)}${t(R.linkedin_nom)}</a></div>
-<nav class="foot-b" aria-label="Explorer"><p>Explorer</p>${nav}</nav></div>
+<nav class="foot-b" aria-label="Explorer"><p>Explorer</p>${nav}</nav><nav class="foot-b" aria-label="Informations"><p>Infos</p><a href="${url('/contact/')}">Contact</a><a href="${url('/recherche/')}">Rechercher</a><a href="${url('/rss.xml')}">Flux RSS</a><a href="${url('/mentions-legales/')}">Mentions légales</a><a href="${url('/confidentialite/')}">Confidentialité</a></nav></div>
 <div class="foot-c"><span>${t(R.pied_copyright)}</span><a href="${url('/')}">lumiramedia.eu</a></div></div></footer></body></html>`;
   const file = route.endsWith('/') ? path.join(out, route, 'index.html') : path.join(out, route);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -126,14 +135,14 @@ fs.writeFileSync(path.join(out, 'assets/neurones.svg'), svgNeurones());
 
 // Accueil
 // Récap vidéo de la semaine (lecteur vertical, chargé seulement au clic sur lecture)
-const recap = (e, titre = 'Le récap en 30 secondes') => (url(e?.video_recap) ? `<section class="recap-s"><div class="wrap"><div class="recap reveal"><div class="recap-t"><p class="kicker">Vidéo</p><h2 class="h2">${t(titre)}</h2><p class="body">Les cinq actus de la semaine, les chiffres clés et une question pour tester ta mémoire. Musique originale LUMIRA.</p>${e.slug ? btn('Lire l’édition', `/actu/${e.slug}/`) : ''}</div><div class="tel"><video controls playsinline preload="none" poster="${url(e.video_affiche)}" src="${url(e.video_recap)}" aria-label="Récap vidéo : ${t(e.titre)}"></video></div></div></div></section>` : '');
+const recap = (e, titre = 'Le récap en 30 secondes') => (url(e?.video_recap) ? `<section class="recap-s"><div class="wrap"><div class="recap reveal"><div class="recap-t"><p class="kicker">Vidéo</p><h2 class="h2">${t(titre)}</h2><p class="body">Les cinq actus de la semaine, les chiffres clés et une question pour tester ta mémoire. Musique originale LUMIRA.</p>${e.slug ? btn('Lire l’édition', `/actu/${e.slug}/`) : ''}</div><div class="tel"><video controls playsinline preload="metadata" poster="${url(e.video_affiche)}" src="${url(e.video_recap)}" aria-label="Récap vidéo : ${t(e.titre)}"></video><button type="button" class="lancer" aria-label="Lire le récap vidéo avec le son"><span>${svg('<path d="M8 5v14l11-7z" fill="currentColor"/>', 34)}</span><b>Regarder le récap</b><small>Environ 30 secondes · avec le son</small></button></div></div></div></section>` : '');
 const A = P.accueil;
 const VILLES = [['Paris', 'Europe/Paris'], ['Londres', 'Europe/London'], ['Berlin', 'Europe/Berlin'], ['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['São Paulo', 'America/Sao_Paulo'], ['Le Cap', 'Africa/Johannesburg'], ['Dubai', 'Asia/Dubai'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
 const villes = VILLES.map(([n, z]) => `<span class="city">${n}<time data-tz="${z}">--:--:--</time><i></i></span>`).join('');
 const themes = A.themes.map((x) => `<span>${t(x)}</span><i></i>`).join('');
 const defile = (x) => `<div class="track"><div>${x}</div><div aria-hidden="true">${x}</div></div>`;
 page('/', {
-  titre: 'LUMIRA · L’actu sport et musique qui reste', description: A.introduction, corps: `
+  titre: 'LUMIRA · L’actu sport et musique qui reste', description: A.introduction, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'NewsMediaOrganization', name: 'LUMIRA', url: domaine + '/', logo: domaine + '/assets/icone-512.png', sameAs: [R.instagram, R.linkedin] }, { '@type': 'WebSite', name: 'LUMIRA', url: domaine + '/', inLanguage: 'fr' }] }, corps: `
 <section class="hero"><div class="wrap"><p class="kicker">${t(A.surtitre)}</p><h1>${t(A.titre)} <em>${t(A.titre_accent)}</em></h1>${lead(A.introduction)}
 <div class="row">${btn('Voir l’actu de la semaine', '/actu/')}${btn('Qui je suis', '/qui-je-suis/')}</div><div class="photo hero-img">${img(A.image, A.image_description, false)}</div></div></section>
 <section class="clock" aria-label="L’heure dans le monde"><b><i></i>En direct</b><div class="scroll">${defile(villes)}</div></section>
@@ -146,7 +155,7 @@ ${recap(editions.find((x) => x.video_recap), 'Le récap vidéo de la semaine')}
 ].map(([n, h, x]) => `<div class="pilier reveal"><span class="m-n">${n}</span><h3 class="h3">${h}</h3><p class="body">${x}</p></div>`).join('')}</div></div></section>
 ${schemasNeuro()}
 <section class="apercu"><div class="wrap"><div class="bar"><div><p class="kicker">L’actu de la semaine</p><h2 class="h2">${t(A.apercu_titre)}</h2></div>${btn('Toute l’actu', '/actu/')}</div>
-<div class="grid3">${toutes.slice(0, 3).map((a) => carteMini(a, a.href || '/actu/', meta(a))).join('')}</div></div></section>
+<div class="grid3">${toutes.slice(0, 3).map((a) => carteMini(a, a.page || a.href || '/actu/', meta(a))).join('')}</div></div></section>
 <section class="marquee" aria-label="Nos thèmes">${defile(themes)}</section>
 <section class="end home"><div class="wrap"><div class="cta reveal"><p class="cta-k">Soutenez le média</p><h2>${t(A.soutien_titre)}</h2><p class="cta-t wide">${t(A.soutien_texte)}</p><div class="row mid">${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}${pill('Suivre sur LinkedIn', R.linkedin, I.linkedin())}</div>
 <p class="cta-i">${t(A.soutien_collaboration)}</p><div class="row mid"><a class="ghost" href="${url(R.instagram_dm)}" ${ext}>DM sur Instagram</a><a class="ghost" href="${url(R.linkedin)}" ${ext}>DM sur LinkedIn</a></div></div></div></section>`,
@@ -182,7 +191,7 @@ for (const [ei, e] of editions.entries()) {
   page(`/actu/${e.slug}/`, {
     titre: `${e.titre} · LUMIRA`, description: e.introduction, image: e.actus[0]?.image, corps: `
 ${entete('L’édition de la semaine', e.titre, lead(e.introduction, 'muted'))}${recap(e)}
-${frise(e, liste)}<section class="list"><div class="wrap">${liste.length ? `<div class="grid2">${liste.map((a, i) => carte(a, i + 1)).join('\n')}</div>` : '<p class="body">Aucune actualité pour cette édition.</p>'}</div></section>${quiz(e, editions[ei + 1])}${cta(R.cta_texte_edition)}`,
+${frise(e, liste)}<section class="list"><div class="wrap">${liste.length ? `<div class="grid2">${liste.map((a, i) => carte(a, i + 1)).join('\n')}</div>` : '<p class="body">Aucune actualité pour cette édition.</p>'}</div></section>${quiz(e, editions[ei + 1])}${navEditions(editions[ei + 1], editions[ei - 1])}${cta(R.cta_texte_edition)}`,
   });
 }
 
@@ -219,6 +228,77 @@ ${entete(galerie.surtitre, galerie.titre, lead(galerie.introduction, 'muted'))}<
   });
 }
 for (const p of libres) page(`/${p.slug}/`, { titre: `${p.titre} · LUMIRA`, description: p.introduction || p.titre, image: p.image, corps: `${entete(p.surtitre, p.titre, p.introduction ? lead(p.introduction, 'muted') : '')}${contenu(p)}` });
+
+// Pages d'actu
+const partage = (adresse, titre) => {
+  const u = encodeURIComponent(adresse), tt = encodeURIComponent(titre);
+  return `<div class="partage"><p>Partager</p><a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" ${ext}>LinkedIn</a><a href="https://wa.me/?text=${tt}%20${u}" ${ext}>WhatsApp</a><a href="https://x.com/intent/post?url=${u}&amp;text=${tt}" ${ext}>X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${u}" ${ext}>Facebook</a><button type="button" class="copier" data-lien="${esc(adresse)}">Copier le lien</button></div>`;
+};
+const paragraphes = (x) => String(x || '').split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${t(p)}</p>`).join('');
+for (const e of editions) {
+  for (const a of e.actus) {
+    const adresse = domaine + a.page;
+    const autres = e.actus.filter((x) => x !== a);
+    page(a.page, {
+      titre: `${a.titre} · LUMIRA`, description: String(a.texte || '').slice(0, 160), image: a.image, type: 'article', lecture: true,
+      jsonld: { '@context': 'https://schema.org', '@type': 'NewsArticle', headline: a.titre, description: String(a.texte || '').slice(0, 300), image: [domaine + a.image], datePublished: a.date, dateModified: a.date, inLanguage: 'fr', mainEntityOfPage: adresse, author: { '@type': 'Person', name: R.linkedin_nom }, publisher: { '@type': 'Organization', name: 'LUMIRA', logo: { '@type': 'ImageObject', url: domaine + '/assets/icone-512.png' } }, citation: (a.sources || []).map((x) => x.lien) },
+      corps: `<article class="actu-page">${entete(`${a.categorie} · ${a.lieu_court || a.lieu}`, a.titre, `<p class="meta-actu">${t(dateFr(a.date))} · <a href="${url(e.href || `/actu/${e.slug}/`)}">${t(e.titre)}</a></p>`)}
+<section class="libre"><div class="wrap"><div class="photo hero-img">${img(a.image, a.titre, false)}</div>
+<div class="actu-grille"><div class="prose">${paragraphes(a.texte)}${schema(a.schema)}${a.cles?.filter(Boolean).length ? `<div class="cles"><p>L’essentiel en 3 points</p><ol>${a.cles.filter(Boolean).slice(0, 3).map((c) => `<li>${t(c)}</li>`).join('')}</ol></div>` : ''}${url(a.video) ? video({ titre: 'Voir la vidéo', lien: a.video }) : ''}${a.sources?.length ? `<div class="sources"><p>Sources</p>${a.sources.filter((x) => url(x.lien)).map((x) => `<a class="chip" href="${url(x.lien)}" ${ext}>${t(x.media)}</a>`).join('')}</div>` : ''}</div>
+<aside class="actu-cote">${a.chiffre?.valeur ? `<div class="gros-chiffre"><p>Le chiffre</p><b>${t(a.chiffre.valeur)}</b><span>${t(a.chiffre.legende)}</span></div>` : ''}${partage(adresse, a.titre)}<a class="btn" href="${url(`/actu/${e.slug}/`)}">Toute l’édition${I.arrow()}</a></aside></div></div></section></article>
+<section class="list"><div class="wrap"><p class="kicker">Dans la même édition</p><h2 class="h2">À lire aussi</h2><div class="grid3 aussi">${autres.slice(0, 3).map((x) => carteMini(x, x.page, meta(x))).join('')}</div></div></section>${cta(R.cta_texte_edition)}`,
+    });
+  }
+}
+function navEditions(avant, apres) {
+  if (!avant && !apres) return '';
+  const lien = (x, sens) => (x ? `<a class="nav-ed ${sens}" href="${url(`/actu/${x.slug}/`)}"><small>${sens === 'prec' ? '← Semaine précédente' : 'Semaine suivante →'}</small><b>${t(x.titre)}</b></a>` : '<span></span>');
+  return `<section class="nav-eds"><div class="wrap">${lien(avant, 'prec')}${lien(apres, 'suiv')}</div></section>`;
+}
+
+// Recherche (index lu par le navigateur, aucun service externe)
+const indexRecherche = [
+  ...editions.flatMap((e) => e.actus.map((a) => ({ t: a.titre, c: `${a.categorie} · ${a.lieu_court || a.lieu}`, d: dateFr(a.date), x: String(a.texte || '').slice(0, 220), u: base + a.page }))),
+  ...articles.map((a) => ({ t: a.titre, c: `Article · ${a.categorie}`, d: dateFr(a.date), x: String(a.introduction || '').slice(0, 220), u: `${base}/articles/${a.slug}/` })),
+];
+fs.writeFileSync(path.join(out, 'recherche.json'), JSON.stringify(indexRecherche));
+page('/recherche/', {
+  titre: 'Rechercher · LUMIRA', description: 'Rechercher une actualité, un sport, un artiste ou un lieu dans LUMIRA.',
+  corps: `${entete('Rechercher', 'Retrouver une actu.', lead('Un sport, un artiste, une ville, un événement : tapez un mot.', 'muted'))}<section class="list"><div class="wrap"><form class="recherche" role="search"><label for="q" class="sr">Rechercher</label><input id="q" type="search" placeholder="Ex. : Formule 1, danse, Strasbourg…" autocomplete="off" data-index="${url('/recherche.json')}"><span class="nb" aria-live="polite"></span></form><ol class="resultats"></ol></div></section>`,
+});
+
+// Contact
+page('/contact/', {
+  titre: 'Contact · LUMIRA', description: 'Écrire à LUMIRA : partenariats, collaborations, presse.',
+  corps: `${entete('Contact', 'Parlons-en.', lead('Partenariat, collaboration, idée de sujet ou simple retour : la réponse arrive vite par message.', 'muted'))}<section class="list"><div class="wrap"><div class="grid3">
+<a class="pilier contact reveal" href="${url(R.instagram_dm)}" ${ext}><span>${I.insta(22)}</span><h3 class="h3">Message Instagram</h3><p class="body">${t(R.instagram_nom)} : le plus rapide pour échanger.</p></a>
+<a class="pilier contact reveal" href="${url(R.linkedin)}" ${ext}><span>${I.linkedin(22)}</span><h3 class="h3">LinkedIn</h3><p class="body">Pour les partenariats professionnels, écoles et entreprises.</p></a>
+<a class="pilier contact reveal" href="${url('/qui-je-suis/')}"><span>${I.sparkles()}</span><h3 class="h3">Le projet</h3><p class="body">Découvrir le fondateur et la vision de LUMIRA.</p></a>
+</div></div></section>${cta(R.cta_texte)}`,
+});
+
+// Pages légales
+const legal = (route, titre, blocs) => page(route, { titre: `${titre} · LUMIRA`, description: titre, corps: `${entete('Informations', titre)}<section class="libre"><div class="wrap"><div class="prose legal">${blocs.map(([h, p]) => `<h2 class="h3">${h}</h2>${p.map((x) => `<p>${x}</p>`).join('')}`).join('')}</div></div></section>` });
+legal('/mentions-legales/', 'Mentions légales', [
+  ['Éditeur', [`LUMIRA est un média indépendant édité à titre personnel par ${t(R.linkedin_nom)}, directeur de la publication.`, `Contact : par message sur Instagram (<a href="${url(R.instagram)}" ${ext}>${t(R.instagram_nom)}</a>) ou sur <a href="${url(R.linkedin)}" ${ext}>LinkedIn</a>.`]],
+  ['Hébergement', ['Site hébergé par GitHub Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.', 'Nom de domaine enregistré auprès d’OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.']],
+  ['Contenus et propriété intellectuelle', ['Les textes, schémas et vidéos de LUMIRA sont protégés par le droit d’auteur. Toute reprise doit citer LUMIRA et renvoyer vers lumiramedia.eu.', 'Les photographies restent la propriété de leurs auteurs. Les sources de chaque actualité sont indiquées sous l’article et renvoient vers les médias d’origine.']],
+  ['Signaler une erreur', ['Une information vous semble inexacte ? Écrivez-nous : nous corrigeons rapidement et indiquons la correction.']],
+]);
+legal('/confidentialite/', 'Confidentialité', [
+  ['Aucun traceur', ['LUMIRA ne dépose aucun cookie, n’utilise aucun outil de mesure d’audience et ne revend aucune donnée. Les polices et les images sont hébergées sur le site lui-même.']],
+  ['Vidéos YouTube et Vimeo', ['Les vidéos intégrées ne se chargent qu’au clic sur lecture. À ce moment, le service concerné peut collecter des données selon sa propre politique de confidentialité.']],
+  ['Hébergement', ['Comme tout hébergeur, GitHub peut enregistrer l’adresse IP des visiteurs dans ses journaux techniques, selon sa déclaration de confidentialité.']],
+  ['Vos droits', [`Si vous nous écrivez, vos messages servent uniquement à vous répondre. Conformément au RGPD, vous pouvez demander l’accès ou la suppression de ces échanges en nous écrivant sur Instagram (${t(R.instagram_nom)}).`]],
+]);
+
+// Flux RSS
+const flux = editions.flatMap((e) => e.actus).sort(byDate).slice(0, 40);
+fs.writeFileSync(path.join(out, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LUMIRA</title><link>${esc(domaine)}/</link><description>${esc(R.pied_texte)}</description><language>fr</language><atom:link href="${esc(domaine)}/rss.xml" rel="self" type="application/rss+xml"/>
+${flux.map((a) => `<item><title>${esc(a.titre)}</title><link>${esc(domaine + a.page)}</link><guid>${esc(domaine + a.page)}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate><category>${esc(a.categorie)}</category><description>${esc(a.texte)}</description></item>`).join('\n')}
+</channel></rss>`);
+fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({ name: 'LUMIRA', short_name: 'LUMIRA', description: R.pied_texte, start_url: base + '/', scope: base + '/', display: 'standalone', background_color: '#0E0A14', theme_color: '#0E0A14', lang: 'fr', icons: [192, 512].map((n) => ({ src: `${base}/assets/icone-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }));
 
 page('/404.html', {
   titre: 'Page introuvable · LUMIRA', description: 'Cette page n’existe pas.', noindex: true,
