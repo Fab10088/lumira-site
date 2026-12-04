@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 import { copierMedias } from './lib/medias.mjs';
 import { creerBlocs } from './lib/blocs.mjs';
 import { creerSchemas } from './lib/schemas.mjs';
+import { svgNeurones } from './lib/neurones.mjs';
+import { schemasNeuro } from './lib/neuro-schemas.mjs';
 
 const root = import.meta.dirname;
 const out = path.join(root, 'dist');
@@ -120,6 +122,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 fs.rmSync(out, { recursive: true, force: true });
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
 copierMedias(path.join(root, 'media'), path.join(out, 'media'));
+fs.writeFileSync(path.join(out, 'assets/neurones.svg'), svgNeurones());
 
 // Accueil
 const A = P.accueil;
@@ -138,6 +141,7 @@ page('/', {
   ['02', 'Voir pour comprendre', 'Texte et image ensemble se mémorisent mieux : frise de la semaine, visuels, vidéos, et bientôt des schémas 3D.'],
   ['03', 'Teste ta mémoire', 'Se poser une question fixe mieux que relire : chaque édition finit par un quiz, avec un rappel de la semaine d’avant.'],
 ].map(([n, h, x]) => `<div class="pilier reveal"><span class="m-n">${n}</span><h3 class="h3">${h}</h3><p class="body">${x}</p></div>`).join('')}</div></div></section>
+${schemasNeuro()}
 <section class="apercu"><div class="wrap"><div class="bar"><div><p class="kicker">L’actu de la semaine</p><h2 class="h2">${t(A.apercu_titre)}</h2></div>${btn('Toute l’actu', '/actu/')}</div>
 <div class="grid3">${toutes.slice(0, 3).map((a) => carteMini(a, a.href || '/actu/', meta(a))).join('')}</div></div></section>
 <section class="marquee" aria-label="Nos thèmes">${defile(themes)}</section>
@@ -190,7 +194,7 @@ const O = P['a-propos'];
 page('/a-propos/', {
   titre: 'À propos · LUMIRA', description: O.introduction, image: O.image, corps: `
 ${entete(O.surtitre, O.titre, lead(O.introduction))}<section class="piliers"><div class="wrap">${lead(O.texte, 'muted')}<div class="grid3">${[[I.compass, 'L’essentiel', O.analyse], [I.sparkles, 'Voir pour comprendre', O.image_pilier], [I.globe, 'Retenir', O.voyage]].map(([ic, n, x]) => `<div class="pilier reveal"><span>${ic()}</span><h3 class="h3">${n}</h3><p class="body">${t(x)}</p></div>`).join('')}</div></div></section>
-<section class="part"><div class="wrap"><div class="photo wide-img reveal">${img(O.image, O.image_description)}</div></div></section>${cta(R.cta_texte)}`,
+${schemasNeuro('Comment LUMIRA t’aide à retenir')}<section class="part"><div class="wrap"><div class="photo wide-img reveal">${img(O.image, O.image_description)}</div></div></section>${cta(R.cta_texte)}`,
 });
 
 // Articles, galerie et pages ajoutées depuis l'administration

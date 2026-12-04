@@ -20,17 +20,16 @@ svg{flex:none}
 .wrap{max-width:1120px;margin:0 auto}
 section{padding-left:var(--pad);padding-right:var(--pad)}
 
-/* Fond animé */
-.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#FFF8F3 0%,#FBF1F4 45%,#F3EEFB 100%)}
-.fond i{position:absolute;border-radius:50%;opacity:.55;will-change:transform}
-.fond i:nth-child(1){width:70vmax;height:70vmax;left:-20vmax;top:-25vmax;background:radial-gradient(circle,rgba(255,60,120,.45),rgba(255,60,120,0) 62%);animation:derive1 26s ease-in-out infinite alternate}
-.fond i:nth-child(2){width:65vmax;height:65vmax;right:-22vmax;top:10vh;background:radial-gradient(circle,rgba(150,90,255,.42),rgba(150,90,255,0) 62%);animation:derive2 32s ease-in-out infinite alternate}
-.fond i:nth-child(3){width:55vmax;height:55vmax;left:15vw;bottom:-28vmax;background:radial-gradient(circle,rgba(47,123,255,.3),rgba(47,123,255,0) 62%);animation:derive3 38s ease-in-out infinite alternate}
-.fond i:nth-child(4){width:40vmax;height:40vmax;right:10vw;bottom:-10vmax;background:radial-gradient(circle,rgba(255,184,74,.28),rgba(255,184,74,0) 62%);animation:derive1 30s ease-in-out infinite alternate-reverse}
-.fond::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(23,19,15,.06) 1px,transparent 1px);background-size:22px 22px;mask:linear-gradient(180deg,#000,transparent 70%);-webkit-mask:linear-gradient(180deg,#000,transparent 70%)}
-@keyframes derive1{to{transform:translate(18vw,14vh) scale(1.15)}}
-@keyframes derive2{to{transform:translate(-16vw,20vh) scale(.9)}}
-@keyframes derive3{to{transform:translate(12vw,-18vh) scale(1.2)}}
+/* Fond animé : réseau de neurones et halos doux */
+.fond{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#FFFAF6 0%,#FBF4F6 50%,#F5F1FB 100%)}
+.fond i{position:absolute;border-radius:50%;opacity:.3;will-change:transform}
+.fond i:nth-child(1){width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;background:radial-gradient(circle,rgba(255,60,120,.4),rgba(255,60,120,0) 62%);animation:derive1 48s ease-in-out infinite alternate}
+.fond i:nth-child(2){width:60vmax;height:60vmax;right:-25vmax;bottom:-25vmax;background:radial-gradient(circle,rgba(150,90,255,.4),rgba(150,90,255,0) 62%);animation:derive2 60s ease-in-out infinite alternate}
+.fond::before{content:"";position:absolute;right:-6vw;top:50%;width:min(78vw,1050px);aspect-ratio:5/4;transform:translateY(-46%);background:url(neurones.svg) center/contain no-repeat;opacity:.85}
+.fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,250,246,.88) 0%,rgba(255,250,246,.55) 45%,rgba(255,250,246,0) 75%)}
+@keyframes derive1{to{transform:translate(12vw,10vh) scale(1.1)}}
+@keyframes derive2{to{transform:translate(-10vw,-12vh) scale(.92)}}
+@media(max-width:860px){.fond::before{right:50%;transform:translate(50%,-50%);width:150vw;opacity:.45}.fond::after{background:rgba(255,250,246,.35)}}
 
 /* En-tête */
 .top{position:fixed;inset:0 0 auto;z-index:10;padding:22px 40px;background:rgba(255,250,246,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
@@ -273,6 +272,45 @@ video,iframe,.video{display:block;width:100%;aspect-ratio:16/9;border:0;border-r
 @keyframes course{0%{transform:translateX(0)}45%{transform:translateX(520px)}100%{transform:translateX(520px)}}
 @keyframes ecart{0%,44%{opacity:0}47%,96%{opacity:1}100%{opacity:0}}
 
+/* Schémas neurologiques */
+.neuro-s{padding-bottom:84px}
+.neuro-s .h2{margin-top:10px}
+.neuro{margin:0;padding:22px;border-radius:24px;background:linear-gradient(165deg,#17130F 0%,#24152F 100%);color:#F5F0E8;box-shadow:0 18px 44px rgba(23,19,15,.18)}
+.neuro svg{display:block;width:100%;height:auto;overflow:visible}
+.neuro figcaption{display:grid;gap:6px;margin-top:12px}
+.neuro figcaption b{font:600 20px/1.2 var(--clash)}
+.neuro figcaption span{font-size:16px;line-height:1.45;color:rgba(245,240,232,.78)}
+.neuro .tx{fill:rgba(245,240,232,.7);font:500 12px var(--clash)}
+.neuro .tx.b{fill:#fff;font-size:14px;font-weight:600}
+.neuro .gris{fill:rgba(245,240,232,.5)}
+.neuro .rose{fill:#FF8DB2}
+.neuro .ax{stroke:rgba(245,240,232,.3);stroke-width:1.5}
+.neuro .c-sans{fill:none;stroke:rgba(245,240,232,.45);stroke-width:2.5;stroke-dasharray:6 6}
+.neuro .c-avec{fill:none;stroke:#FF3C78;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:trace 7s ease-in-out infinite}
+.neuro .rep circle{fill:#FFB84A;stroke:#17130F;stroke-width:2}
+.neuro .rep{opacity:0;animation:apparait 7s ease-in-out infinite;animation-delay:.8s}
+.neuro .rep.r2{animation-delay:1.9s}
+.neuro .src rect{fill:rgba(245,240,232,.08);stroke:rgba(245,240,232,.35)}
+.neuro .voie{fill:none;stroke:rgba(245,240,232,.18);stroke-width:8;stroke-linecap:round}
+.neuro .flux{fill:none;stroke:#FF3C78;stroke-width:4;stroke-linecap:round;stroke-dasharray:12 100;stroke-dashoffset:112;animation:flux 3.2s linear infinite}
+.neuro .flux.f2{stroke:#9D7BFF;animation-delay:-1.6s}
+.neuro .mem{fill:rgba(255,60,120,.2);stroke:#FF3C78;stroke-width:2.5}
+.neuro .onde{fill:none;stroke:#FF8DB2;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:onde 3.2s ease-out infinite}
+.neuro .neur circle{fill:rgba(157,92,230,.25);stroke:#B98CFF;stroke-width:2.5}
+.neuro .neur path{stroke:#B98CFF;stroke-width:2;fill:none;stroke-linecap:round}
+.neuro .axe{stroke:rgba(245,240,232,.15);stroke-width:10;stroke-linecap:round}
+.neuro .liaison{stroke:#FF3C78;stroke-linecap:round;animation:renforce 9s ease-in-out infinite}
+.neuro .influx{stroke:#FFE3EC;stroke-width:5;stroke-linecap:round;stroke-dasharray:8 100;stroke-dashoffset:108;animation:influx 3s linear infinite}
+.neuro .etapes text{opacity:0;animation:etape 9s infinite}
+.neuro .etapes .e2{animation-delay:3s}.neuro .etapes .e3{animation-delay:6s}
+@keyframes trace{0%{stroke-dashoffset:100}55%,90%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes apparait{0%,10%{opacity:0}20%,90%{opacity:1}100%{opacity:0}}
+@keyframes flux{to{stroke-dashoffset:0}}
+@keyframes onde{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+@keyframes influx{to{stroke-dashoffset:0}}
+@keyframes renforce{0%,30%{stroke-width:2;opacity:.45}33%,63%{stroke-width:5;opacity:.75}66%,100%{stroke-width:9;opacity:1}}
+@keyframes etape{0%,2%{opacity:0}5%,30%{opacity:1}33%,100%{opacity:0}}
+
 /* Pied de page */
 footer{border-top:1px solid var(--line);padding:84px 40px 48px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px;padding-bottom:40px}
@@ -308,4 +346,4 @@ footer{border-top:1px solid var(--line);padding:84px 40px 48px}
 .end,.part,.list{padding-bottom:72px}
 footer{padding:56px 22px 36px}.logo.big{font-size:38px}
 }
-@media(prefers-reduced-motion:reduce){.schema .a{transform:translateX(520px)}.schema .b{transform:translateX(468px)}.schema .ecart{opacity:1}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scroll,.marquee{overflow-x:auto}.js .reveal:not(.in){opacity:1;translate:none}}
+@media(prefers-reduced-motion:reduce){.neuro .c-avec{stroke-dashoffset:0}.neuro .rep,.neuro .etapes .e3{opacity:1}.neuro .liaison{stroke-width:9}.neuro .flux,.neuro .influx,.neuro .onde{display:none}.schema .a{transform:translateX(520px)}.schema .b{transform:translateX(468px)}.schema .ecart{opacity:1}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scroll,.marquee{overflow-x:auto}.js .reveal:not(.in){opacity:1;translate:none}}
