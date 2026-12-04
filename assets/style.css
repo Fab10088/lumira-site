@@ -347,3 +347,29 @@ footer{border-top:1px solid var(--line);padding:84px 40px 48px}
 footer{padding:56px 22px 36px}.logo.big{font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){.neuro .c-avec{stroke-dashoffset:0}.neuro .rep,.neuro .etapes .e3{opacity:1}.neuro .liaison{stroke-width:9}.neuro .flux,.neuro .influx,.neuro .onde{display:none}.schema .a{transform:translateX(520px)}.schema .b{transform:translateX(468px)}.schema .ecart{opacity:1}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scroll,.marquee{overflow-x:auto}.js .reveal:not(.in){opacity:1;translate:none}}
+
+/* Thème sombre : nuit violette, réseau de neurones lumineux, cartes claires */
+:root{--muted:#B8ADC6;--line:rgba(255,255,255,.12)}
+body{background:#0E0A14;color:#F4EEF8}
+::selection{background:#FF3C78;color:#fff}
+.top{background:rgba(16,11,22,.72);border-bottom-color:rgba(255,255,255,.08)}
+.menu summary{color:#fff}
+.menu nav{color:var(--ink)}
+.links a:hover,.foot-b a:hover{color:#FF8DB2}
+.news,.mini,.pilier,.frise,.cover,.menu nav{color:var(--ink);--muted:#6E675C}
+.news,.mini,.pilier,.frise,.cover{box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.filtres button{border-color:rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#F4EEF8}
+.filtres button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+.tint{background:linear-gradient(140deg,rgba(255,60,120,.12),rgba(123,92,255,.1));border-color:rgba(255,60,120,.32);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.clock,.marquee{border-block:1px solid rgba(255,255,255,.08);background:#07050B}
+.neuro,.quiz{border:1px solid rgba(255,255,255,.1);background:linear-gradient(165deg,#1B1226 0%,#24143A 100%)}
+.photo{box-shadow:0 24px 60px rgba(0,0,0,.5)}
+footer,.foot-c{border-color:rgba(255,255,255,.1)}
+.foot-c{color:#D9CFE4}
+.fond{background:radial-gradient(110% 70% at 85% 0%,#2E1446 0%,rgba(46,20,70,0) 60%),radial-gradient(90% 60% at 0% 100%,#2A0F2C 0%,rgba(42,15,44,0) 60%),linear-gradient(180deg,#130C1C 0%,#0E0A14 55%,#120B1B 100%)}
+.fond i{opacity:.35}
+.fond::before{opacity:1}
+.fond::after{background:linear-gradient(90deg,rgba(14,10,20,.84) 0%,rgba(14,10,20,.55) 45%,rgba(14,10,20,.3) 100%)}
+@media(max-width:860px){.fond::before{opacity:.55}.fond::after{background:rgba(14,10,20,.4)}}
+.li-in{fill:#fff}
+footer .li-in{fill:#0E0A14}

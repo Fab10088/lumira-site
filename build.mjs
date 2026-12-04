@@ -50,7 +50,7 @@ const svg = (inner, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="
 const I = {
   arrow: (s = 20) => svg('<path d="M5 12h14M12 5l7 7-7 7"/>', s, 2.2),
   insta: (s = 20) => svg('<rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.4 6.6h.01"/>', s, 2.1),
-  linkedin: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="1.5" fill="currentColor"/><path d="M3.600 9h3.500v11.400H3.600ZM9.300 9h3.350v1.550c.5-.9 1.650-1.800 3.400-1.800 3.550 0 4.250 2.350 4.250 5.400v6.250h-3.500v-5.550c0-1.350 0-3.050-1.850-3.050s-2.150 1.450-2.150 2.950v5.650H9.300Z" fill="#fff"/><circle cx="5.350" cy="5.450" r="2.050" fill="#fff"/></svg>`,
+  linkedin: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="1.5" fill="currentColor"/><path d="M3.600 9h3.500v11.400H3.600ZM9.300 9h3.350v1.550c.5-.9 1.650-1.800 3.400-1.800 3.550 0 4.250 2.350 4.250 5.400v6.250h-3.500v-5.550c0-1.350 0-3.050-1.850-3.050s-2.150 1.450-2.150 2.950v5.650H9.300Z" class="li-in"/><circle cx="5.350" cy="5.450" r="2.050" class="li-in"/></svg>`,
   compass: () => svg('<circle cx="12" cy="12" r="10"/><path d="m16.200 7.800-2.100 6.300-6.300 2.100 2.100-6.300Z"/>', 22),
   sparkles: () => svg('<path d="m12 4 1.900 5.100L19 11l-5.100 1.900L12 18l-1.900-5.100L5 11l5.100-1.900ZM20 2v4M22 4h-4"/><circle cx="4" cy="20" r="2"/>', 22),
   globe: () => svg('<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c5.300 5.800 5.300 14.200 0 20M12 2c-5.300 5.800-5.300 14.200 0 20"/>', 22),
@@ -101,7 +101,7 @@ function page(route, { titre, description, image, corps, noindex }) {
 <title>${t(titre)}</title><meta name="description" content="${t(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">`}
 <meta property="og:type" content="website"><meta property="og:site_name" content="LUMIRA"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${t(titre)}"><meta property="og:description" content="${t(description)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(domaine + (image || P.accueil.image))}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#F5F0E8"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml">
+<meta name="theme-color" content="#0E0A14"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${url('/assets/fonts/clash-600.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url('/assets/style.css')}"><script>${JS_ACTIF}</script><script src="${url('/assets/site.js')}" defer></script></head>
 <body><div class="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="skip" href="#contenu">Aller au contenu</a>
