@@ -1,11 +1,11 @@
 {
   "surtitre": "Le média",
-  "titre": "La culture du monde, un lieu à la fois.",
-  "introduction": "LUMIRA est un média culturel international indépendant.",
-  "texte": "Chaque semaine, nous racontons l’actualité culturelle du monde comme un voyage, en croisant l’analyse et l’image : des notes de synthèse pour comprendre, des vidéos et des photos pour ressentir. Informer sur la culture et la diversité, tout en donnant l’impression d’y être.",
-  "analyse": "Le contexte et l’analyse pour comprendre ce qui se passe et pourquoi ça compte.",
-  "image_pilier": "Des vidéos et des photos travaillées pour ressentir, pas seulement lire.",
-  "voyage": "Un parcours à travers le monde : la culture racontée d’un lieu à l’autre.",
+  "titre": "L’actu qu’on retient.",
+  "introduction": "LUMIRA est un média d’actualité sport et musique qui fait aussi apprendre.",
+  "texte": "On fait défiler des dizaines d’informations chaque jour, et on en retient presque rien. LUMIRA choisit l’essentiel de la semaine, surtout dans le sport, la musique et la danse, et le raconte avec des méthodes inspirées des sciences cognitives et du numérique : capter l’attention, puis aider la mémoire.",
+  "analyse": "Peu d’infos, bien choisies : chaque actu tient en trois idées et un chiffre clé.",
+  "image_pilier": "Visuels, frise de la semaine, vidéos et bientôt schémas 3D : l’image aide le cerveau à comprendre.",
+  "voyage": "Un quiz à chaque édition, avec un rappel de la semaine précédente : se tester, c’est mieux retenir.",
   "image": "/media/voyage.jpg",
   "image_description": "Carte du monde, appareils photo, passeport et lunettes de soleil"
 }

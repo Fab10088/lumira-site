@@ -70,6 +70,13 @@ components:
       - { name: lieu_court, label: Lieu court (sommaire), type: string }
       - { name: date, label: Date, type: date, required: true }
       - { name: texte, label: Texte, type: text, required: true }
+      - { name: cles, label: L'essentiel en 3 points, type: string, list: { max: 3 }, description: Trois idées courtes à retenir. }
+      - name: chiffre
+        label: Le chiffre clé
+        type: object
+        fields:
+          - { name: valeur, label: Chiffre, type: string, description: 'Exemple : 300 km/h' }
+          - { name: legende, label: Ce qu'il signifie, type: string }
       - { name: image, label: Image, type: image, required: true }
       - { name: video, label: Lien vidéo, type: string, description: Facultatif. Lien YouTube ou Vimeo. }
       - name: sources
@@ -99,6 +106,15 @@ content:
       - { name: introduction, label: Introduction, type: text, required: true }
       - { name: publier, label: Visible sur le site, type: boolean, default: true }
       - { name: actus, component: actu }
+      - name: quiz
+        label: Quiz « Teste ta mémoire »
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {question}' } }
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: choix, label: Réponses proposées, type: string, list: { min: 2, max: 4 }, required: true }
+          - { name: reponse, label: Bonne réponse (copiez-la exactement), type: string, required: true }
+          - { name: explication, label: Explication, type: text }
 
   - name: articles
     label: Articles

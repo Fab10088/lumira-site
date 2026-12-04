@@ -56,6 +56,10 @@ const I = {
 const ext = 'target="_blank" rel="noopener"';
 const btn = (txt, href, attrs = '') => `<a class="btn" href="${url(href)}" ${attrs}>${t(txt)}${I.arrow()}</a>`;
 const pill = (txt, href, icon) => `<a class="pill" href="${url(href)}" ${ext}>${icon}${t(txt)}</a>`;
+const SPORTS = /sport|football|tennis|formule|cyclisme|rugby|athl|ski|basket|natation|jo |olymp|boxe|golf|handball|voile|gym|calisth|escalade|surf|judo/i;
+const MUSIQUES = /musique|danse|chant|concert|opéra|opera|festival|hip-hop|ballet|cirque/i;
+const famille = (a) => (SPORTS.test(a.categorie) ? 'sport' : MUSIQUES.test(a.categorie) ? 'musique' : 'autre');
+const FAMILLES = [['tout', 'Tout'], ['sport', 'Sport'], ['musique', 'Musique & danse'], ['autre', 'Culture & société']];
 const carteMini = (a, href, m) => `<a class="mini reveal" href="${url(href)}"><div class="mini-i">${img(a.image)}</div><div class="mini-b">${m}<h3 class="h3">${t(a.titre)}</h3></div></a>`;
 const dateFr = (d) => { const x = new Date(d); return Number.isNaN(+x) ? '' : x.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
 const meta = (a) => `<p class="meta"><b>${t(a.categorie)}</b><i></i><span>${t(a.lieu)}</span></p>`;
@@ -63,11 +67,12 @@ const img = (src, alt = '', lazy = true) => (url(src) ? `<img src="${url(src)}" 
 
 const { blocs, video, galerie: grillePhotos } = creerBlocs({ t, url, img, btn, ext });
 
-const carte = (a) => `<article class="news reveal">
-<div class="news-img">${img(a.image)}</div>
+const carte = (a, n) => `<article class="news reveal" data-famille="${famille(a)}"${n ? ` id="actu-${n}"` : ''}>
+<div class="news-img">${img(a.image)}${n ? `<b class="num">${n}</b>` : ''}${a.chiffre?.valeur ? `<p class="chiffre"><b>${t(a.chiffre.valeur)}</b><span>${t(a.chiffre.legende)}</span></p>` : ''}</div>
 <div class="news-body">${meta(a)}
 <h3>${t(a.titre)}</h3>
 <p class="body">${t(a.texte)}</p>
+${a.cles?.filter(Boolean).length ? `<div class="cles"><p>L’essentiel en 3 points</p><ol>${a.cles.filter(Boolean).slice(0, 3).map((c) => `<li>${t(c)}</li>`).join('')}</ol></div>` : ''}
 ${url(a.video) ? `<a class="chip" href="${url(a.video)}" ${ext}>Voir la vidéo</a>` : ''}
 ${a.sources?.length ? `<div class="sources"><p>Sources</p>${a.sources.filter((s) => url(s.lien)).map((s) => `<a class="chip" href="${url(s.lien)}" ${ext}>${t(s.media)}</a>`).join('')}</div>` : ''}
 </div></article>`;
@@ -76,7 +81,7 @@ const lead = (s, cls = '') => `<p class="lead ${cls}">${t(s)}</p>`;
 const entete = (surtitre, titre, suite = '', cls = '') => `<section class="head ${cls}"><div class="wrap"><p class="kicker">${t(surtitre)}</p><h1 class="display">${t(titre)}</h1>${suite}</div></section>`;
 const cta = (txt) => `<section class="end"><div class="wrap"><div class="cta reveal"><p class="cta-k">Suis le voyage</p><h2>${t(R.cta_titre)}</h2><p class="cta-t">${t(txt)}</p>${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}</div></div></section>`;
 
-const NAV = [['Accueil', '/'], ['Actu culturelle', '/actu/'], ...(articles.length ? [['Articles', '/articles/']] : []),
+const NAV = [['Accueil', '/'], ['L’actu', '/actu/'], ...(articles.length ? [['Articles', '/articles/']] : []),
   ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : []),
   ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`]),
   ['Qui je suis', '/qui-je-suis/'], ['À propos', '/a-propos/']];
@@ -120,11 +125,16 @@ const villes = VILLES.map(([n, z]) => `<span class="city">${n}<time data-tz="${z
 const themes = A.themes.map((x) => `<span>${t(x)}</span><i></i>`).join('');
 const defile = (x) => `<div class="track"><div>${x}</div><div aria-hidden="true">${x}</div></div>`;
 page('/', {
-  titre: 'LUMIRA · Travel culture', description: A.introduction, corps: `
+  titre: 'LUMIRA · L’actu sport et musique qui reste', description: A.introduction, corps: `
 <section class="hero"><div class="wrap"><p class="kicker">${t(A.surtitre)}</p><h1>${t(A.titre)} <em>${t(A.titre_accent)}</em></h1>${lead(A.introduction)}
-<div class="row">${btn('Voir l’actu culturelle', '/actu/')}${btn('Qui je suis', '/qui-je-suis/')}</div><div class="photo hero-img">${img(A.image, A.image_description, false)}</div></div></section>
+<div class="row">${btn('Voir l’actu de la semaine', '/actu/')}${btn('Qui je suis', '/qui-je-suis/')}</div><div class="photo hero-img">${img(A.image, A.image_description, false)}</div></div></section>
 <section class="clock" aria-label="L’heure dans le monde"><b><i></i>En direct</b><div class="scroll">${defile(villes)}</div></section>
-<section class="concept"><div class="wrap"><div class="tint center reveal"><p class="c-logo">LUMIRA ${I.arrow(34)} <em>Travel with culture</em></p><p class="body">${t(A.concept_texte)}</p>${btn('Découvrir l’actu', '/actu/')}</div></div></section>
+<section class="concept"><div class="wrap"><div class="tint center reveal"><p class="c-logo">LUMIRA ${I.arrow(34)} <em>L’actu qui reste</em></p><p class="body">${t(A.concept_texte)}</p>${btn('Découvrir l’actu', '/actu/')}</div></div></section>
+<section class="methode"><div class="wrap"><p class="kicker">La méthode LUMIRA</p><h2 class="h2">Lire moins. Retenir plus.</h2><p class="body m-t">Chaque édition s’appuie sur des effets d’apprentissage bien connus en sciences cognitives, pour que l’actu de la semaine reste en tête.</p><div class="grid3">${[
+  ['01', 'L’essentiel en 3 points', 'Le cerveau retient mieux de petits blocs : chaque actu se résume en trois idées et un chiffre clé.'],
+  ['02', 'Voir pour comprendre', 'Texte et image ensemble se mémorisent mieux : frise de la semaine, visuels, vidéos, et bientôt des schémas 3D.'],
+  ['03', 'Teste ta mémoire', 'Se poser une question fixe mieux que relire : chaque édition finit par un quiz, avec un rappel de la semaine d’avant.'],
+].map(([n, h, x]) => `<div class="pilier reveal"><span class="m-n">${n}</span><h3 class="h3">${h}</h3><p class="body">${x}</p></div>`).join('')}</div></div></section>
 <section class="apercu"><div class="wrap"><div class="bar"><div><p class="kicker">L’actu de la semaine</p><h2 class="h2">${t(A.apercu_titre)}</h2></div>${btn('Toute l’actu', '/actu/')}</div>
 <div class="grid3">${toutes.slice(0, 3).map((a) => carteMini(a, a.href || '/actu/', meta(a))).join('')}</div></div></section>
 <section class="marquee" aria-label="Nos thèmes">${defile(themes)}</section>
@@ -135,19 +145,34 @@ page('/', {
 // Sommaire des éditions
 const num = (i) => String(i + 1).padStart(2, '0');
 page('/actu/', {
-  titre: 'Actu culturelle · LUMIRA', description: P.actu.introduction, corps: `
+  titre: 'L’actu de la semaine · LUMIRA', description: P.actu.introduction, corps: `
 ${entete(P.actu.surtitre, P.actu.titre, lead(P.actu.introduction, 'muted'))}
 <section class="sommaire"><div class="wrap"><p class="kicker">Le sommaire</p><h2 class="h2">Les éditions</h2><p class="body s-t">${t(P.actu.sommaire_texte)}</p>
 ${editions.map((e) => `<a class="cover reveal" href="${url(`/actu/${e.slug}/`)}"><div class="cover-a"><p class="cover-k">Édition de la semaine</p><h3>${t(e.titre)}</h3><p class="cover-r">${t(e.resume)}</p><span class="read">Lire l’édition</span></div><ol>${e.actus.map((a, i) => `<li><small>${[num(i), t(a.categorie), t(a.lieu_court || a.lieu)].join(' · ')}</small><b>${t(a.titre_court || a.titre)}</b></li>`).join('')}</ol></a>`).join('\n')}</div></section>
-<section class="list"><div class="wrap"><p class="kicker">Le fil complet</p><h2 class="h2">Toutes les actualités</h2><div class="grid2">${toutes.map(carte).join('\n')}</div></div></section>${cta(R.cta_texte)}`,
+<section class="list"><div class="wrap"><p class="kicker">Le fil complet</p><h2 class="h2">Toutes les actualités</h2><div class="filtres" role="group" aria-label="Trier par univers">${FAMILLES.map(([k, n], i) => `<button type="button" data-filtre="${k}" aria-pressed="${i ? 'false' : 'true'}">${n}</button>`).join('')}</div><div class="grid2 fil">${toutes.map((a) => carte(a)).join('\n')}</div></div></section>${cta(R.cta_texte)}`,
 });
 
 // Une page par édition
-for (const e of editions) {
+const JOURS = ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'];
+function frise(e, liste) {
+  const d0 = Date.parse(e.debut);
+  if (Number.isNaN(d0)) return '';
+  const jours = JOURS.map((j, i) => { const d = new Date(d0 + i * 864e5); return { j, n: d.getUTCDate(), actus: [] }; });
+  liste.forEach((a, i) => { const k = Math.round((Date.parse(a.date) - d0) / 864e5); if (k >= 0 && k < 7) jours[k].actus.push([i + 1, a]); });
+  return `<section class="frise-s"><div class="wrap"><div class="frise reveal"><p class="kicker">La semaine en un coup d’œil</p><ol>${jours.map((x) => `<li><span class="jour">${x.j} <b>${x.n}</b></span><div class="points">${x.actus.map(([n, a]) => `<a href="#actu-${n}" class="pt ${famille(a)}" title="${t(a.titre)}"><b>${n}</b><span>${t(a.titre_court || a.titre)}</span></a>`).join('')}</div></li>`).join('')}</ol><p class="legende"><i class="sport"></i>Sport <i class="musique"></i>Musique &#38; danse <i class="autre"></i>Culture &#38; société</p></div></div></section>`;
+}
+function quiz(e, precedente) {
+  const prep = (q, tag) => { const ok = (q.choix || []).indexOf(q.reponse); return q.question && ok >= 0 ? { ...q, ok, tag } : null; };
+  const qs = [...(e.quiz || []).map((q) => prep(q)), ...((precedente?.quiz || []).slice(0, 2).map((q) => prep(q, 'Rappel · semaine précédente')))].filter(Boolean);
+  if (!qs.length) return '';
+  return `<section class="quiz-s"><div class="wrap"><div class="quiz reveal" data-total="${qs.length}"><p class="kicker">Teste ta mémoire</p><h2 class="h2">${qs.length} questions pour tout retenir.</h2><p class="body">Répondre de mémoire fixe mieux une info que la relire : c’est l’effet test. Pas de note, juste ton cerveau qui travaille.</p><ol>${qs.map((q) => `<li class="q" data-ok="${q.ok}">${q.tag ? `<span class="tag">${q.tag}</span>` : ''}<p class="q-t">${t(q.question)}</p><div class="choix">${q.choix.map((c, i) => `<button type="button" data-i="${i}">${t(c)}</button>`).join('')}</div><p class="expl" hidden>${t(q.explication || '')}</p><details class="sol"><summary>Voir la réponse</summary><p><b>${t(q.reponse)}</b>. ${t(q.explication || '')}</p></details></li>`).join('')}</ol><p class="score" aria-live="polite"></p></div></div></section>`;
+}
+for (const [ei, e] of editions.entries()) {
+  const liste = [...e.actus].sort(byDate).reverse();
   page(`/actu/${e.slug}/`, {
     titre: `${e.titre} · LUMIRA`, description: e.introduction, image: e.actus[0]?.image, corps: `
 ${entete('L’édition de la semaine', e.titre, lead(e.introduction, 'muted'))}
-<section class="list"><div class="wrap">${e.actus.length ? `<div class="grid2">${[...e.actus].sort(byDate).map(carte).join('\n')}</div>` : '<p class="body">Aucune actualité pour cette édition.</p>'}</div></section>${cta(R.cta_texte_edition)}`,
+${frise(e, liste)}<section class="list"><div class="wrap">${liste.length ? `<div class="grid2">${liste.map((a, i) => carte(a, i + 1)).join('\n')}</div>` : '<p class="body">Aucune actualité pour cette édition.</p>'}</div></section>${quiz(e, editions[ei + 1])}${cta(R.cta_texte_edition)}`,
   });
 }
 
@@ -161,7 +186,7 @@ ${entete(Q.surtitre, Q.titre, '', 'short')}<section class="bio"><div class="wrap
 const O = P['a-propos'];
 page('/a-propos/', {
   titre: 'À propos · LUMIRA', description: O.introduction, image: O.image, corps: `
-${entete(O.surtitre, O.titre, lead(O.introduction))}<section class="piliers"><div class="wrap">${lead(O.texte, 'muted')}<div class="grid3">${[[I.compass, 'Analyse', O.analyse], [I.sparkles, 'Image', O.image_pilier], [I.globe, 'Voyage', O.voyage]].map(([ic, n, x]) => `<div class="pilier reveal"><span>${ic()}</span><h3 class="h3">${n}</h3><p class="body">${t(x)}</p></div>`).join('')}</div></div></section>
+${entete(O.surtitre, O.titre, lead(O.introduction))}<section class="piliers"><div class="wrap">${lead(O.texte, 'muted')}<div class="grid3">${[[I.compass, 'L’essentiel', O.analyse], [I.sparkles, 'Voir pour comprendre', O.image_pilier], [I.globe, 'Retenir', O.voyage]].map(([ic, n, x]) => `<div class="pilier reveal"><span>${ic()}</span><h3 class="h3">${n}</h3><p class="body">${t(x)}</p></div>`).join('')}</div></div></section>
 <section class="part"><div class="wrap"><div class="photo wide-img reveal">${img(O.image, O.image_description)}</div></div></section>${cta(R.cta_texte)}`,
 });
 

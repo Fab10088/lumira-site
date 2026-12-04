@@ -24,6 +24,11 @@
           "media": "OMS",
           "lien": "https://www.who.int/campaigns/world-aids-day"
         }
+      ],
+      "cles": [
+        "Le 1er décembre est la Journée mondiale de lutte contre le sida.",
+        "Les traitements en ont fait une maladie chronique dans de nombreux pays.",
+        "L’accès aux soins reste inégal et la stigmatisation persiste."
       ]
     },
     {
@@ -41,7 +46,16 @@
           "media": "Noël à Strasbourg",
           "lien": "https://www.noel.strasbourg.eu/"
         }
-      ]
+      ],
+      "cles": [
+        "L’un des plus anciens marchés de Noël d’Europe.",
+        "Des millions de visiteurs autour du sapin de la place Kléber.",
+        "Une tradition régionale devenue symbole européen."
+      ],
+      "chiffre": {
+        "valeur": "1570",
+        "legende": "année de création du marché de Noël"
+      }
     },
     {
       "titre": "Val d’Isère ouvre l’hiver de la Coupe du monde de ski",
@@ -58,7 +72,16 @@
           "media": "FIS Ski",
           "lien": "https://www.fis-ski.com/"
         }
-      ]
+      ],
+      "cles": [
+        "La Coupe du monde de ski alpin lance son hiver.",
+        "Descente, géant et slalom s’enchaînent jusqu’au printemps.",
+        "Les courses se jouent parfois à quelques centièmes."
+      ],
+      "chiffre": {
+        "valeur": "1/100 s",
+        "legende": "l’écart qui peut décider d’une course"
+      }
     },
     {
       "titre": "Abou Dabi referme la saison de Formule 1 sous les projecteurs",
@@ -75,7 +98,16 @@
           "media": "Formula1.com",
           "lien": "https://www.formula1.com/en/racing/2026/abu-dhabi"
         }
-      ]
+      ],
+      "cles": [
+        "Dernière manche de la saison, sur le circuit de Yas Marina.",
+        "Titre, adieux de pilotes et nouvelle génération se jouent ensemble.",
+        "Un spectacle mondial mêlant technologie, nations et argent."
+      ],
+      "chiffre": {
+        "valeur": "+300 km/h",
+        "legende": "la vitesse des monoplaces à Yas Marina"
+      }
     },
     {
       "titre": "Art Basel Miami Beach, le marché de l’art prend ses quartiers d’hiver",
@@ -92,7 +124,54 @@
           "media": "Art Basel",
           "lien": "https://www.artbasel.com/miami-beach"
         }
+      ],
+      "cles": [
+        "La foire d’art la plus influente des Amériques.",
+        "Miami devient le thermomètre du marché de l’art contemporain.",
+        "Création et argent y avancent main dans la main."
       ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Depuis quelle année Strasbourg tient-elle son marché de Noël ?",
+      "choix": [
+        "1570",
+        "1870",
+        "1970"
+      ],
+      "reponse": "1570",
+      "explication": "C’est l’un des plus anciens marchés de Noël d’Europe."
+    },
+    {
+      "question": "Sur quel circuit se termine la saison de Formule 1 ?",
+      "choix": [
+        "Monza",
+        "Yas Marina",
+        "Interlagos"
+      ],
+      "reponse": "Yas Marina",
+      "explication": "La dernière manche se court à Abou Dabi, au coucher du soleil."
+    },
+    {
+      "question": "En ski alpin, une course peut se jouer à…",
+      "choix": [
+        "la minute",
+        "la seconde",
+        "au centième de seconde"
+      ],
+      "reponse": "au centième de seconde",
+      "explication": "Descente, géant ou slalom : quelques centièmes suffisent à départager les meilleurs."
+    },
+    {
+      "question": "Dans quelle ville se tient Art Basel début décembre ?",
+      "choix": [
+        "Miami Beach",
+        "Paris",
+        "New York"
+      ],
+      "reponse": "Miami Beach",
+      "explication": "Pendant quelques jours, Miami devient le thermomètre du marché de l’art contemporain."
     }
   ]
 }
