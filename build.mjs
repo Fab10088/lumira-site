@@ -5,6 +5,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { copierMedias } from './lib/medias.mjs';
 import { creerBlocs } from './lib/blocs.mjs';
+import { creerSchemas } from './lib/schemas.mjs';
 
 const root = import.meta.dirname;
 const out = path.join(root, 'dist');
@@ -66,12 +67,14 @@ const meta = (a) => `<p class="meta"><b>${t(a.categorie)}</b><i></i><span>${t(a.
 const img = (src, alt = '', lazy = true) => (url(src) ? `<img src="${url(src)}" alt="${t(alt)}"${lazy ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async">` : '');
 
 const { blocs, video, galerie: grillePhotos } = creerBlocs({ t, url, img, btn, ext });
+const schema = creerSchemas({ t });
 
 const carte = (a, n) => `<article class="news reveal" data-famille="${famille(a)}"${n ? ` id="actu-${n}"` : ''}>
 <div class="news-img">${img(a.image)}${n ? `<b class="num">${n}</b>` : ''}${a.chiffre?.valeur ? `<p class="chiffre"><b>${t(a.chiffre.valeur)}</b><span>${t(a.chiffre.legende)}</span></p>` : ''}</div>
 <div class="news-body">${meta(a)}
 <h3>${t(a.titre)}</h3>
 <p class="body">${t(a.texte)}</p>
+${schema(a.schema)}
 ${a.cles?.filter(Boolean).length ? `<div class="cles"><p>L’essentiel en 3 points</p><ol>${a.cles.filter(Boolean).slice(0, 3).map((c) => `<li>${t(c)}</li>`).join('')}</ol></div>` : ''}
 ${url(a.video) ? `<a class="chip" href="${url(a.video)}" ${ext}>Voir la vidéo</a>` : ''}
 ${a.sources?.length ? `<div class="sources"><p>Sources</p>${a.sources.filter((s) => url(s.lien)).map((s) => `<a class="chip" href="${url(s.lien)}" ${ext}>${t(s.media)}</a>`).join('')}</div>` : ''}
@@ -99,7 +102,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta name="theme-color" content="#F5F0E8"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="preload" href="${url('/assets/fonts/clash-600.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url('/assets/style.css')}"><script>${JS_ACTIF}</script><script src="${url('/assets/site.js')}" defer></script></head>
-<body><a class="skip" href="#contenu">Aller au contenu</a>
+<body><div class="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="logo" href="${url('/')}" aria-label="LUMIRA, accueil">LUMIRA<i></i></a>
 <nav class="links" aria-label="Navigation principale">${nav}</nav>
 <a class="follow" href="${url(R.instagram)}" ${ext}>${I.insta(17)}Suivre</a>

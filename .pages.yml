@@ -77,6 +77,15 @@ components:
         fields:
           - { name: valeur, label: Chiffre, type: string, description: 'Exemple : 300 km/h' }
           - { name: legende, label: Ce qu'il signifie, type: string }
+      - name: schema
+        label: Schéma animé « vitesse » (facultatif)
+        description: 'Montre la distance parcourue en un temps donné. Exemple : 100 km/h et 0.01 s = 28 cm.'
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string, description: 'Exemple : Un centième de seconde, c’est combien ?' }
+          - { name: vitesse, label: Vitesse (km/h), type: number }
+          - { name: temps, label: Durée (secondes), type: number, description: '0.01 = un centième, 1 = une seconde' }
+          - { name: legende, label: Phrase d'explication, type: string }
       - { name: image, label: Image, type: image, required: true }
       - { name: video, label: Lien vidéo, type: string, description: Facultatif. Lien YouTube ou Vimeo. }
       - name: sources

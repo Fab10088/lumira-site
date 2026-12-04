@@ -81,6 +81,12 @@
       "chiffre": {
         "valeur": "1/100 s",
         "legende": "l’écart qui peut décider d’une course"
+      },
+      "schema": {
+        "titre": "Un centième de seconde, c’est combien ?",
+        "vitesse": 100,
+        "temps": 0.01,
+        "legende": "Si une skieuse file à 100 km/h, un centième de seconde d’avance représente à peine la longueur d’une règle d’écolier."
       }
     },
     {
@@ -107,6 +113,12 @@
       "chiffre": {
         "valeur": "+300 km/h",
         "legende": "la vitesse des monoplaces à Yas Marina"
+      },
+      "schema": {
+        "titre": "À 300 km/h, une seconde, c’est quoi ?",
+        "vitesse": 300,
+        "temps": 1,
+        "legende": "En un clin d’œil un peu long, une monoplace à 300 km/h avale plus de 80 mètres."
       }
     },
     {
