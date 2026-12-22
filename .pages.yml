@@ -115,6 +115,19 @@ content:
       - { name: ordre, label: Ordre d'affichage, type: number }
       - { name: publier, label: Visible sur le site, type: boolean, default: true }
       - { name: accroche, label: Accroche, type: text, required: true }
+      - { name: nom_court, label: Nom court, type: string, description: 'Affiché sur l’accueil. Exemple : Hip-hop' }
+      - name: ecouter
+        label: À écouter ou à regarder
+        description: Le premier lien devient le gros bouton de la page. Lien officiel seulement.
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {nom}' } }
+        fields:
+          - { name: nom, label: Nom, type: string, required: true }
+          - { name: media, label: Plateforme, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true }
+          - { name: texte, label: Une phrase, type: string }
+      - { name: style_carte, label: Style sur la carte (musique), type: select, options: { values: ["Pop, rock", "Soul, RnB, funk", "Rap", "Électro", "Jazz, blues", "Classique, opéra", "Chanson"] } }
+      - { name: mots_agenda, label: Mots à repérer dans les titres des dates, type: string, list: true }
       - name: chapitres
         label: Moments
         type: object
@@ -230,6 +243,7 @@ content:
       - { name: video_affiche, label: Image d'aperçu, type: image }
       - { name: texte, label: Version à lire, type: text }
       - { name: mouvement, label: Mouvement lié, type: string, description: 'Fin de son adresse. Exemple : pas-indien' }
+      - { name: histoire, label: Histoire liée, type: string, description: 'Fin de son adresse. Exemple : hip-hop' }
       - name: sources
         label: Sources
         type: object
@@ -519,8 +533,9 @@ content:
     fields:
       - { name: surtitre, label: Surtitre, type: string }
       - { name: titre, label: Titre, type: string }
-      - { name: titre_accent, label: Titre (deuxième ligne), type: string }
+      - { name: titre_accent, label: Slogan, type: string }
       - { name: introduction, label: Introduction, type: text }
+      - { name: une, label: Les trois choix à la une, type: string, list: { min: 1, max: 3 }, description: 'Fin de l’adresse de l’histoire. Exemple : pop-rock' }
       - { name: image, label: Image de partage (réseaux), type: image }
       - { name: image_description, label: Description de l'image, type: string }
 

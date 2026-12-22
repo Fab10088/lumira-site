@@ -147,12 +147,15 @@ if (blocCarte) {
   })().catch((e) => { pret = null; dit.textContent = 'La carte ne se charge pas. Vérifie ta connexion et réessaie.'; throw e; }));
   const refaire = () => demarrer().then(placer).catch(() => {});
   new IntersectionObserver((v, o) => { if (v.some((x) => x.isIntersecting)) { o.disconnect(); demarrer().catch(() => {}); } }, { rootMargin: '500px' }).observe(blocCarte);
+  if (location.hash === '#carte') demarrer().catch(() => {});
   blocCarte.addEventListener('click', (e) => {
     const f = e.target.closest('[data-filtre],[data-voir]'); if (!f) return;
     f.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
     if ('voir' in f.dataset) { couche = f.dataset.voir; $$('.pour-dates').forEach((x) => { x.hidden = couche === 'lieux'; }); } else { disc = f.dataset.filtre; if (style && disc && disc !== 'musique') style.value = ''; }
     refaire();
   });
+  // Boutons « Pratiquer » et « Y aller » des histoires : ils ouvrent la carte sur la bonne couche
+  document.querySelectorAll('[data-carte]').forEach((x) => x.addEventListener('click', () => { if (couche !== x.dataset.carte) $(`[data-voir=${x.dataset.carte}]`).click(); }));
   quand.addEventListener('change', refaire); style?.addEventListener('change', refaire);
   plus.addEventListener('click', () => { montres += 20; lister(); });
   $('form').addEventListener('submit', (e) => {
@@ -300,4 +303,11 @@ document.querySelectorAll('.tel').forEach((tel) => {
   v.controls = false;
   b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.muted = false; v.play(); });
   v.addEventListener('ended', () => { b.hidden = false; v.controls = false; b.querySelector('b').textContent = 'Revoir le récap'; });
+});
+
+// Arrivée sur une ancre (« Pratiquer », « Y aller ») : on y va d'un coup, le défilement doux ne sert qu'ensuite
+addEventListener('load', () => {
+  const cible = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (cible && scrollY < 10) cible.scrollIntoView();
+  requestAnimationFrame(() => document.documentElement.classList.add('doux'));
 });

@@ -138,5 +138,6 @@
       "explication": "Le veau grandit un peu chaque jour, et Milon avec lui."
     }
   ],
-  "parent": "cirque"
+  "parent": "cirque",
+  "nom_court": "Calisthénie"
 }

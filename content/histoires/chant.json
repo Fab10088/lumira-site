@@ -168,5 +168,6 @@
       "explication": "C’était à Wembley, le 13 juillet 1985."
     }
   ],
-  "parent": "musique"
+  "parent": "musique",
+  "nom_court": "Chant"
 }

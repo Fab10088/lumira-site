@@ -138,5 +138,26 @@
       "reponse": "Aux danses hip-hop debout",
       "explication": "D’où son nom."
     }
+  ],
+  "nom_court": "Hip-hop",
+  "ecouter": [
+    {
+      "nom": "Lee contre Victor, finale 2022",
+      "media": "YouTube, Red Bull BC One",
+      "lien": "https://www.youtube.com/watch?v=9CWzXWW1Q-s",
+      "texte": "Un seul battle, pour voir le breaking à son plus haut niveau."
+    },
+    {
+      "nom": "La finale mondiale 2018 en entier",
+      "media": "YouTube, Red Bull BC One",
+      "lien": "https://www.youtube.com/watch?v=N3jwdh-6Bi0",
+      "texte": "Toute une soirée de battles, quand tu as plus de temps."
+    }
+  ],
+  "mots_agenda": [
+    "hip-hop",
+    "battle",
+    "krump",
+    "open-breaking"
   ]
 }

@@ -1,8 +1,13 @@
 {
   "surtitre": "Musique · Danse · Cirque",
-  "titre": "Apprends-le.",
-  "titre_accent": "Vis-le.",
-  "introduction": "Musique, danse, cirque. D’où ça vient, comment t’y mettre, et où le vivre près de chez toi.",
+  "titre": "Qu’est-ce que tu veux découvrir ?",
+  "titre_accent": "Apprends-le. Vis-le.",
+  "introduction": "L’histoire en deux minutes. Puis où l’écouter, le voir ou le pratiquer.",
   "image": "/media/partage.png",
-  "image_description": "LUMIRA : apprends-le, vis-le"
+  "image_description": "LUMIRA : apprends-le, vis-le",
+  "une": [
+    "pop-rock",
+    "hip-hop",
+    "cirque"
+  ]
 }

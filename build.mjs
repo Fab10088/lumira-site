@@ -95,12 +95,12 @@ const lead = (s, cls = '') => `<p class="lead ${cls}">${t(s)}</p>`;
 const entete = (surtitre, titre, suite = '', cls = '') => `<section class="head ${cls}"><div class="wrap">${surtitre ? `<p class="kicker">${t(surtitre)}</p>` : ''}<h1 class="display">${t(titre)}</h1>${suite}</div></section>`;
 const cta = (txt) => `<section class="end"><div class="wrap"><div class="cta reveal"><h2>${t(R.cta_titre)}</h2><p class="cta-t">${t(txt)}</p>${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}</div></div></section>`;
 
-// Trois thèmes et Business en haut ; le reste est rangé dessous et rappelé en bas de page
-const NAV = [['Musique', '/musique/'], ['Danse', '/danse/'], ['Cirque', '/cirque/'], ['Carte', '/carte/'], ['Business', '/business/'],
+// Trois thèmes et la carte en haut ; le reste est rangé dessous et rappelé en bas de page
+const NAV = [['Musique', '/musique/'], ['Danse', '/danse/'], ['Cirque', '/cirque/'], ['Carte', '/carte/'],
   ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`])];
 const DANS = { '/carte/': ['/agenda/', '/lieux/'] };
 for (const f of fs.readdirSync(path.join(root, 'content/histoires'))) { const h = JSON.parse(fs.readFileSync(path.join(root, 'content/histoires', f), 'utf8')); (DANS[`/${h.discipline.toLowerCase()}/`] ||= []).push(`/histoire/${f.slice(0, -5)}/`); }
-const NAV_BAS = [...NAV, ['Histoire', '/histoire/'], ['Mouvements', '/mouvements/'], ['Lieux', '/lieux/'], ['Agenda', '/agenda/'], ['Vidéos', '/videos/'], ...(articles.length ? [['Articles', '/articles/']] : []), ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : [])];
+const NAV_BAS = [...NAV, ['Histoire', '/histoire/'], ['Mouvements', '/mouvements/'], ['Lieux', '/lieux/'], ['Agenda', '/agenda/'], ['Vidéos', '/videos/'], ['Business', '/business/'], ...(articles.length ? [['Articles', '/articles/']] : []), ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : [])];
 const JS_ACTIF = "document.documentElement.classList.add('js')";
 const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self' data: https://data.geopf.fr", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const pages = [];

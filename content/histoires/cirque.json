@@ -138,5 +138,20 @@
       "reponse": "Une école de cirque ouvre à tous",
       "explication": "Elle est créée par Annie Fratellini et Pierre Étaix."
     }
+  ],
+  "nom_court": "Cirque",
+  "ecouter": [
+    {
+      "nom": "Le trapèze d’Arthur Morel Van Hyfte",
+      "media": "YouTube, Festival Mondial du Cirque de Demain",
+      "lien": "https://www.youtube.com/watch?v=dNtwQB6-Q9I",
+      "texte": "Un numéro médaillé d’or au 40e festival, à Paris."
+    },
+    {
+      "nom": "Une heure de Cirque du Soleil",
+      "media": "YouTube, Cirque du Soleil",
+      "lien": "https://www.youtube.com/watch?v=qeX0t3K5gt0",
+      "texte": "Des extraits de plusieurs spectacles, à la suite."
+    }
   ]
 }

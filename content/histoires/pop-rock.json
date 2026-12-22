@@ -147,5 +147,21 @@
       "reponse": "Plus de 470",
       "explication": "Entre 1976 et 1986."
     }
-  ]
+  ],
+  "nom_court": "Pop rock",
+  "ecouter": [
+    {
+      "nom": "Rock Classics",
+      "media": "Spotify",
+      "lien": "https://open.spotify.com/playlist/37i9dQZF1DWXRqgorJj26U",
+      "texte": "Les grands titres du rock, choisis par Spotify."
+    },
+    {
+      "nom": "Essentiels pop rock français",
+      "media": "Deezer",
+      "lien": "https://www.deezer.com/playlist/9128596442",
+      "texte": "50 titres français, choisis par l’éditeur rock de Deezer."
+    }
+  ],
+  "style_carte": "Pop, rock"
 }
