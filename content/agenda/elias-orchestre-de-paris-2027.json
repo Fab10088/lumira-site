@@ -1,0 +1,20 @@
+{
+  "publier": true,
+  "horaires": "20 h",
+  "tarif": "",
+  "partenaire": false,
+  "verifie_le": "2026-12-22",
+  "titre": "Elias, de Mendelssohn",
+  "discipline": "Musique",
+  "debut": "2027-02-25",
+  "fin": "2027-02-26",
+  "lieu": "Philharmonie de Paris",
+  "adresse": "221 avenue Jean-Jaurès, 75019 Paris",
+  "ville": "Paris",
+  "latitude": 48.889,
+  "longitude": 2.394,
+  "description": "Un grand chœur, des solistes et un orchestre : une bonne façon de sentir ce que peut le souffle de dizaines de voix ensemble. Par le Chœur et l’Orchestre de Paris.",
+  "lien_billets": "https://philharmoniedeparis.fr/fr/activite/concert-vocal/29690-felix-mendelssohn-elias",
+  "lien_nom": "Philharmonie de Paris",
+  "style": "Classique, opéra"
+}

@@ -1,0 +1,70 @@
+{
+  "titre": "21 minutes pour faire chanter un stade",
+  "discipline": "Musique",
+  "histoire": "pop-rock",
+  "categorie": "Pop rock",
+  "date": "2026-12-21",
+  "auteur": "Fabio Bedek",
+  "introduction": "Le 13 juillet 1985, Queen monte sur la scène de Wembley. Ce que Freddie Mercury y fait avec sa voix, tu peux t’en inspirer.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "J’adore chanter, et le pop rock est ma musique. Alors, s’il faut choisir un moment pour parler de voix, je prends celui-là.\n\nLe 13 juillet 1985, le Live Aid réunit des dizaines d’artistes à Londres et à Philadelphie, au profit des victimes de la famine en Éthiopie. À 18 h 41, Queen entre en scène à Wembley. Le groupe a 21 minutes."
+    },
+    {
+      "_block": "titre",
+      "titre": "Un groupe qu’on n’attendait plus"
+    },
+    {
+      "_block": "texte",
+      "texte": "Queen n’était pas prévu au départ. Bob Geldof, l’organisateur, pensait que leur grande époque était passée. C’est le promoteur Harvey Goldsmith qui l’a poussé à les appeler.\n\nVingt ans plus tard, en 2005, un vote désignera ce passage comme le meilleur concert rock de tous les temps."
+    },
+    {
+      "_block": "titre",
+      "titre": "Le moment où tout bascule"
+    },
+    {
+      "_block": "texte",
+      "texte": "Sur « Radio Ga Ga », le public frappe dans ses mains en même temps que Mercury. Puis la musique s’arrête. Il lance une phrase, sans instrument, et le stade la lui renvoie. Une de ses notes tenues a même gagné un surnom : la note entendue dans le monde entier.\n\nIl ne montre pas seulement qu’il chante bien. Il fait chanter les autres."
+    },
+    {
+      "_block": "titre",
+      "titre": "Trois idées à lui emprunter"
+    },
+    {
+      "_block": "texte",
+      "texte": "Laisse de la place. Une phrase courte, puis un silence. C’est ce vide qui donne envie de répondre.\n\nTiens une note, pas dix. Une seule note stable, portée par le souffle, marque plus qu’une démonstration.\n\nChante avec ton corps. Le bras, l’appui des pieds, le regard : la voix part de là."
+    },
+    {
+      "_block": "texte",
+      "texte": "Pour tenir une note, tout commence par l’air. L’exercice prend cinq minutes, et il se fait sans déranger les voisins."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Essayer le souffle",
+      "lien": "/mouvements/souffle/"
+    },
+    {
+      "_block": "texte",
+      "texte": "Ensuite, va écouter une voix en vrai. Un petit concert à côté de chez toi t’en apprendra plus qu’une vidéo."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Voir les concerts près de chez toi",
+      "lien": "/musique/#vois"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Wikipedia, Queen at Live Aid",
+      "lien": "https://en.wikipedia.org/wiki/Queen_at_Live_Aid"
+    },
+    {
+      "media": "Wikipedia, Live Aid",
+      "lien": "https://en.wikipedia.org/wiki/Live_Aid"
+    }
+  ]
+}

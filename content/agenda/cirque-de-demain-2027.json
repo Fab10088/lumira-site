@@ -1,0 +1,19 @@
+{
+  "publier": true,
+  "horaires": "",
+  "tarif": "",
+  "partenaire": false,
+  "verifie_le": "2026-12-22",
+  "titre": "Festival mondial du cirque de demain",
+  "discipline": "Cirque",
+  "debut": "2027-01-21",
+  "fin": "2027-01-24",
+  "lieu": "Cirque Phénix",
+  "adresse": "1 place du Cardinal-Lavigerie, 75012 Paris",
+  "ville": "Paris",
+  "latitude": 48.832,
+  "longitude": 2.401,
+  "description": "La 46e édition réunit de jeunes artistes de cirque venus du monde entier. Plusieurs spectacles différents, puis celui des lauréats.",
+  "lien_billets": "https://www.cirquededemain.paris/",
+  "lien_nom": "Site du festival"
+}

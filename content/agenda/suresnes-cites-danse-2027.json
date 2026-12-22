@@ -1,0 +1,19 @@
+{
+  "publier": true,
+  "horaires": "",
+  "tarif": "",
+  "partenaire": false,
+  "verifie_le": "2026-12-22",
+  "titre": "Suresnes Cités Danse",
+  "discipline": "Danse",
+  "debut": "2027-01-08",
+  "fin": "2027-02-04",
+  "lieu": "Théâtre de Suresnes Jean Vilar",
+  "adresse": "16 place Stalingrad, 92150 Suresnes",
+  "ville": "Suresnes",
+  "latitude": 48.872,
+  "longitude": 2.221,
+  "description": "Le festival où le hip-hop rencontre la danse contemporaine fête sa 35e édition. Ouverture avec « Lullaby Shot » de Leïla Ka, du 8 au 10 janvier. Des ateliers ouverts sont aussi annoncés, dont un de locking.",
+  "lien_billets": "https://www.theatre-suresnes.fr/",
+  "lien_nom": "Théâtre de Suresnes"
+}

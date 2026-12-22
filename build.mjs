@@ -6,8 +6,7 @@ import crypto from 'node:crypto';
 import { copierMedias } from './lib/medias.mjs';
 import { creerBlocs } from './lib/blocs.mjs';
 import { creerSchemas } from './lib/schemas.mjs';
-import { svgNeurones } from './lib/neurones.mjs';
-import { schemasNeuro } from './lib/neuro-schemas.mjs';
+import { creerRubriques } from './lib/rubriques.mjs';
 
 const root = import.meta.dirname;
 const out = path.join(root, 'dist');
@@ -24,13 +23,14 @@ const url = (u) => {
 
 const R = read('reglages.json');
 const domaine = R.domaine.replace(/\/$/, '');
-const P = Object.fromEntries(['accueil', 'actu', 'qui-je-suis', 'a-propos'].map((n) => [n, read(`pages/${n}.json`)]));
+const P = Object.fromEntries(['accueil', 'actu', 'qui-je-suis', 'a-propos', 'business'].map((n) => [n, read(`pages/${n}.json`)]));
 const byDate = (a, b) => String(b.date).localeCompare(String(a.date));
 // Lit un dossier de contenus publiés. Le nom du fichier devient l'adresse de la page.
-const dossier = (d) => fs.readdirSync(path.join(root, 'content', d))
+// BROUILLONS=1 : affiche aussi les contenus masqués, pour les relire en local.
+const dossier = (d) => (fs.existsSync(path.join(root, 'content', d)) ? fs.readdirSync(path.join(root, 'content', d)) : [])
   .filter((f) => f.endsWith('.json'))
   .map((f) => ({ ...read(`${d}/${f}`), slug: f.slice(0, -5) }))
-  .filter((e) => e.publier !== false)
+  .filter((e) => e.publier !== false || process.env.BROUILLONS)
   .map((e) => {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(e.slug)) throw new Error(`Nom de fichier invalide : content/${d}/${e.slug}.json (minuscules, chiffres et tirets seulement)`);
     return e;
@@ -51,7 +51,7 @@ const toutes = [...editions.flatMap((e) => e.actus), ...(read('hors-edition.json
 
 const articles = dossier('articles').sort(byDate);
 const galerie = read('galerie.json');
-const RESERVES = new Set(['actu', 'articles', 'galerie', 'qui-je-suis', 'a-propos', 'assets', 'media', '404', 'index']);
+const RESERVES = new Set(['musique', 'danse', 'cirque', 'histoire', 'lieux', 'mouvements', 'videos', 'agenda', 'portraits', 'business', 'studio', 'recherche', 'contact', 'mentions-legales', 'confidentialite', 'actu', 'articles', 'galerie', 'qui-je-suis', 'a-propos', 'assets', 'media', '404', 'index']);
 const libres = dossier('pages-libres');
 for (const p of libres) if (RESERVES.has(p.slug)) throw new Error(`L'adresse /${p.slug}/ est déjà utilisée par le site : renommez cette page.`);
 
@@ -92,35 +92,37 @@ ${a.sources?.length ? `<div class="sources"><p>Sources</p>${a.sources.filter((s)
 </div></article>`;
 
 const lead = (s, cls = '') => `<p class="lead ${cls}">${t(s)}</p>`;
-const entete = (surtitre, titre, suite = '', cls = '') => `<section class="head ${cls}"><div class="wrap"><p class="kicker">${t(surtitre)}</p><h1 class="display">${t(titre)}</h1>${suite}</div></section>`;
-const cta = (txt) => `<section class="end"><div class="wrap"><div class="cta reveal"><p class="cta-k">Suis le voyage</p><h2>${t(R.cta_titre)}</h2><p class="cta-t">${t(txt)}</p>${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}</div></div></section>`;
+const entete = (surtitre, titre, suite = '', cls = '') => `<section class="head ${cls}"><div class="wrap">${surtitre ? `<p class="kicker">${t(surtitre)}</p>` : ''}<h1 class="display">${t(titre)}</h1>${suite}</div></section>`;
+const cta = (txt) => `<section class="end"><div class="wrap"><div class="cta reveal"><h2>${t(R.cta_titre)}</h2><p class="cta-t">${t(txt)}</p>${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}</div></div></section>`;
 
-const NAV = [['Accueil', '/'], ['L’actu', '/actu/'], ...(articles.length ? [['Articles', '/articles/']] : []),
-  ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : []),
-  ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`]),
-  ['Qui je suis', '/qui-je-suis/'], ['À propos', '/a-propos/']];
+// Trois thèmes et Business en haut ; le reste est rangé dessous et rappelé en bas de page
+const NAV = [['Musique', '/musique/'], ['Danse', '/danse/'], ['Cirque', '/cirque/'], ['Business', '/business/'],
+  ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`])];
+const DANS = { '/musique/': ['/histoire/musique/', '/histoire/chant/', '/histoire/pop-rock/'], '/danse/': ['/histoire/danse/', '/histoire/hip-hop/'], '/cirque/': ['/histoire/cirque/', '/histoire/calisthenie/'], '/business/': ['/agenda/', '/lieux/'] };
+const NAV_BAS = [...NAV, ['Histoire', '/histoire/'], ['Mouvements', '/mouvements/'], ['Lieux', '/lieux/'], ['Agenda', '/agenda/'], ['Vidéos', '/videos/'], ...(articles.length ? [['Articles', '/articles/']] : []), ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : [])];
 const JS_ACTIF = "document.documentElement.classList.add('js')";
 const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const pages = [];
 function page(route, { titre, description, image, corps, noindex, type = 'website', jsonld, lecture }) {
   const canon = esc(domaine + route);
-  const nav = NAV.map(([n, h]) => `<a href="${url(h)}"${(h === '/' ? route === '/' : route.startsWith(h)) ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const nav = NAV.map(([n, h]) => `<a href="${url(h)}"${(h === '/' ? route === '/' : [h, ...(DANS[h] || [])].some((x) => route.startsWith(x))) ? ' aria-current="page"' : ''}>${n}</a>`).join('');
+  const navBas = NAV_BAS.map(([n, h]) => `<a href="${url(h)}">${n}</a>`).join('');
   const html = `<!doctype html>
-<html lang="fr"${NAV.length > 5 ? ' class="nav-longue"' : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="fr"${NAV.length > 6 ? ' class="nav-longue"' : ''}><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${t(titre)}</title><meta name="description" content="${t(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canon}">`}
 <meta property="og:type" content="${type}"><meta property="og:site_name" content="LUMIRA"><meta property="og:locale" content="fr_FR"><meta property="og:title" content="${t(titre)}"><meta property="og:description" content="${t(description)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${esc(domaine + (image || P.accueil.image))}"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E0A14"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${url('/assets/icone-180.png')}"><link rel="manifest" href="${url('/manifest.webmanifest')}"><link rel="alternate" type="application/rss+xml" title="LUMIRA" href="${url('/rss.xml')}">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
+<meta name="theme-color" content="#E6E9ED"><link rel="icon" href="${url('/assets/favicon.svg')}" type="image/svg+xml"><link rel="apple-touch-icon" href="${url('/assets/icone-180.png')}"><link rel="manifest" href="${url('/manifest.webmanifest')}"><link rel="alternate" type="application/rss+xml" title="LUMIRA" href="${url('/rss.xml')}">${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}
 <link rel="preload" href="${url('/assets/fonts/clash-600.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${url('/assets/style.css')}"><script>${JS_ACTIF}</script><script src="${url('/assets/site.js')}" defer></script></head>
-<body>${lecture ? '<div class="lecture" aria-hidden="true"><i></i></div>' : ''}<div class="fond" aria-hidden="true"><i></i><i></i><i></i><i></i></div><a class="skip" href="#contenu">Aller au contenu</a>
+<body>${lecture ? '<div class="lecture" aria-hidden="true"><i></i></div>' : ''}<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top"><div class="wrap"><a class="logo" href="${url('/')}" aria-label="LUMIRA, accueil">LUMIRA<i></i></a>
 <nav class="links" aria-label="Navigation principale">${nav}</nav>
 <a class="cherche" href="${url('/recherche/')}" aria-label="Rechercher">${svg('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', 22)}</a><a class="follow" href="${url(R.instagram)}" ${ext}>${I.insta(17)}Suivre</a>
 <details class="menu"><summary aria-label="Menu">${svg('<path d="M4 8h16M4 16h16"/>', 24)}</summary><nav aria-label="Navigation mobile">${nav}</nav></details></div></header>
 <main id="contenu">${corps}</main>
 <footer><div class="wrap"><div class="foot"><div class="foot-a"><p class="logo big">LUMIRA<i></i></p><p class="foot-t">${t(R.pied_texte)}</p><a href="${url(R.instagram)}" ${ext}>${I.insta(26)}${t(R.instagram_nom)}</a><a href="${url(R.linkedin)}" ${ext}>${I.linkedin(26)}${t(R.linkedin_nom)}</a></div>
-<nav class="foot-b" aria-label="Explorer"><p>Explorer</p>${nav}</nav><nav class="foot-b" aria-label="Informations"><p>Infos</p><a href="${url('/contact/')}">Contact</a><a href="${url('/recherche/')}">Rechercher</a><a href="${url('/rss.xml')}">Flux RSS</a><a href="${url('/mentions-legales/')}">Mentions légales</a><a href="${url('/confidentialite/')}">Confidentialité</a></nav></div>
+<nav class="foot-b" aria-label="Explorer"><p>Explorer</p>${navBas}</nav><nav class="foot-b" aria-label="Informations"><p>Infos</p><a href="${url('/a-propos/')}">À propos</a><a href="${url('/qui-je-suis/')}">Qui je suis</a><a href="${url('/actu/')}">Archives actu</a><a href="${url('/contact/')}">Contact</a><a href="${url('/recherche/')}">Rechercher</a><a href="${url('/rss.xml')}">Flux RSS</a><a href="${url('/mentions-legales/')}">Mentions légales</a><a href="${url('/confidentialite/')}">Confidentialité</a></nav></div>
 <div class="foot-c"><span>${t(R.pied_copyright)}</span><a href="${url('/')}">lumiramedia.eu</a></div></div></footer></body></html>`;
   const file = route.endsWith('/') ? path.join(out, route, 'index.html') : path.join(out, route);
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -128,39 +130,14 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
   if (!noindex) pages.push(canon);
 }
 
-fs.rmSync(out, { recursive: true, force: true });
+// On vide le dossier sans le supprimer : il peut être ouvert par le serveur local.
+fs.mkdirSync(out, { recursive: true });
+for (const f of fs.readdirSync(out)) fs.rmSync(path.join(out, f), { recursive: true, force: true });
 fs.cpSync(path.join(root, 'assets'), path.join(out, 'assets'), { recursive: true });
 copierMedias(path.join(root, 'media'), path.join(out, 'media'));
-fs.writeFileSync(path.join(out, 'assets/neurones.svg'), svgNeurones());
 
-// Accueil
 // Récap vidéo de la semaine (lecteur vertical, chargé seulement au clic sur lecture)
 const recap = (e, titre = 'Le récap en 30 secondes') => (url(e?.video_recap) ? `<section class="recap-s"><div class="wrap"><div class="recap reveal"><div class="recap-t"><p class="kicker">Vidéo</p><h2 class="h2">${t(titre)}</h2><p class="body">Les cinq actus de la semaine, les chiffres clés et une question pour tester ta mémoire. Musique originale LUMIRA.</p>${e.slug ? btn('Lire l’édition', `/actu/${e.slug}/`) : ''}</div><div class="tel"><video controls playsinline preload="metadata" poster="${url(e.video_affiche)}" src="${url(e.video_recap)}" aria-label="Récap vidéo : ${t(e.titre)}"></video><button type="button" class="lancer" aria-label="Lire le récap vidéo avec le son"><span>${svg('<path d="M8 5v14l11-7z" fill="currentColor"/>', 34)}</span><b>Regarder le récap</b><small>Environ 30 secondes · avec le son</small></button></div></div></div></section>` : '');
-const A = P.accueil;
-const VILLES = [['Paris', 'Europe/Paris'], ['Londres', 'Europe/London'], ['Berlin', 'Europe/Berlin'], ['New York', 'America/New_York'], ['Los Angeles', 'America/Los_Angeles'], ['São Paulo', 'America/Sao_Paulo'], ['Le Cap', 'Africa/Johannesburg'], ['Dubai', 'Asia/Dubai'], ['Tokyo', 'Asia/Tokyo'], ['Sydney', 'Australia/Sydney']];
-const villes = VILLES.map(([n, z]) => `<span class="city">${n}<time data-tz="${z}">--:--:--</time><i></i></span>`).join('');
-const themes = A.themes.map((x) => `<span>${t(x)}</span><i></i>`).join('');
-const defile = (x) => `<div class="track"><div>${x}</div><div aria-hidden="true">${x}</div></div>`;
-page('/', {
-  titre: 'LUMIRA · L’actu sport et musique qui reste', description: A.introduction, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'NewsMediaOrganization', name: 'LUMIRA', url: domaine + '/', logo: domaine + '/assets/icone-512.png', sameAs: [R.instagram, R.linkedin] }, { '@type': 'WebSite', name: 'LUMIRA', url: domaine + '/', inLanguage: 'fr' }] }, corps: `
-<section class="hero"><div class="wrap"><p class="kicker">${t(A.surtitre)}</p><h1>${t(A.titre)} <em>${t(A.titre_accent)}</em></h1>${lead(A.introduction)}
-<div class="row">${btn('Voir l’actu de la semaine', '/actu/')}${btn('Qui je suis', '/qui-je-suis/')}</div><div class="photo hero-img">${img(A.image, A.image_description, false)}</div></div></section>
-<section class="clock" aria-label="L’heure dans le monde"><b><i></i>En direct</b><div class="scroll">${defile(villes)}</div></section>
-${recap(editions.find((x) => x.video_recap), 'Le récap vidéo de la semaine')}
-<section class="concept"><div class="wrap"><div class="tint center reveal"><p class="c-logo">LUMIRA ${I.arrow(34)} <em>L’actu qui reste</em></p><p class="body">${t(A.concept_texte)}</p>${btn('Découvrir l’actu', '/actu/')}</div></div></section>
-<section class="methode"><div class="wrap"><p class="kicker">La méthode LUMIRA</p><h2 class="h2">Lire moins. Retenir plus.</h2><p class="body m-t">Chaque édition s’appuie sur des effets d’apprentissage bien connus en sciences cognitives, pour que l’actu de la semaine reste en tête.</p><div class="grid3">${[
-  ['01', 'L’essentiel en 3 points', 'Le cerveau retient mieux de petits blocs : chaque actu se résume en trois idées et un chiffre clé.'],
-  ['02', 'Voir pour comprendre', 'Texte et image ensemble se mémorisent mieux : frise de la semaine, visuels, vidéos, et bientôt des schémas 3D.'],
-  ['03', 'Teste ta mémoire', 'Se poser une question fixe mieux que relire : chaque édition finit par un quiz, avec un rappel de la semaine d’avant.'],
-].map(([n, h, x]) => `<div class="pilier reveal"><span class="m-n">${n}</span><h3 class="h3">${h}</h3><p class="body">${x}</p></div>`).join('')}</div></div></section>
-${schemasNeuro()}
-<section class="apercu"><div class="wrap"><div class="bar"><div><p class="kicker">L’actu de la semaine</p><h2 class="h2">${t(A.apercu_titre)}</h2></div>${btn('Toute l’actu', '/actu/')}</div>
-<div class="grid3">${toutes.slice(0, 3).map((a) => carteMini(a, a.page || a.href || '/actu/', meta(a))).join('')}</div></div></section>
-<section class="marquee" aria-label="Nos thèmes">${defile(themes)}</section>
-<section class="end home"><div class="wrap"><div class="cta reveal"><p class="cta-k">Soutenez le média</p><h2>${t(A.soutien_titre)}</h2><p class="cta-t wide">${t(A.soutien_texte)}</p><div class="row mid">${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}${pill('Suivre sur LinkedIn', R.linkedin, I.linkedin())}</div>
-<p class="cta-i">${t(A.soutien_collaboration)}</p><div class="row mid"><a class="ghost" href="${url(R.instagram_dm)}" ${ext}>DM sur Instagram</a><a class="ghost" href="${url(R.linkedin)}" ${ext}>DM sur LinkedIn</a></div></div></div></section>`,
-});
-
 // Sommaire des éditions
 const num = (i) => String(i + 1).padStart(2, '0');
 page('/actu/', {
@@ -184,7 +161,7 @@ function quiz(e, precedente) {
   const prep = (q, tag) => { const ok = (q.choix || []).indexOf(q.reponse); return q.question && ok >= 0 ? { ...q, ok, tag } : null; };
   const qs = [...(e.quiz || []).map((q) => prep(q)), ...((precedente?.quiz || []).slice(0, 2).map((q) => prep(q, 'Rappel · semaine précédente')))].filter(Boolean);
   if (!qs.length) return '';
-  return `<section class="quiz-s"><div class="wrap"><div class="quiz reveal" data-total="${qs.length}"><p class="kicker">Teste ta mémoire</p><h2 class="h2">${qs.length} questions pour tout retenir.</h2><p class="body">Répondre de mémoire fixe mieux une info que la relire : c’est l’effet test. Pas de note, juste ton cerveau qui travaille.</p><ol>${qs.map((q) => `<li class="q" data-ok="${q.ok}">${q.tag ? `<span class="tag">${q.tag}</span>` : ''}<p class="q-t">${t(q.question)}</p><div class="choix">${q.choix.map((c, i) => `<button type="button" data-i="${i}">${t(c)}</button>`).join('')}</div><p class="expl" hidden>${t(q.explication || '')}</p><details class="sol"><summary>Voir la réponse</summary><p><b>${t(q.reponse)}</b>. ${t(q.explication || '')}</p></details></li>`).join('')}</ol><p class="score" aria-live="polite"></p></div></div></section>`;
+  return `<section class="quiz-s"><div class="wrap"><div class="quiz reveal" data-total="${qs.length}"><p class="kicker">Teste ta mémoire</p><h2 class="h2">${qs.length} questions pour tout retenir.</h2><p class="body">Répondre de mémoire fixe mieux une info que la relire : c’est l’effet test. Pas de note, juste ta mémoire qui travaille.</p><ol>${qs.map((q) => `<li class="q" data-ok="${q.ok}">${q.tag ? `<span class="tag">${q.tag}</span>` : ''}<p class="q-t">${t(q.question)}</p><div class="choix">${q.choix.map((c, i) => `<button type="button" data-i="${i}">${t(c)}</button>`).join('')}</div><p class="expl" hidden>${t(q.explication || '')}</p><details class="sol"><summary>Voir la réponse</summary><p><b>${t(q.reponse)}</b>. ${t(q.explication || '')}</p></details></li>`).join('')}</ol><p class="score" aria-live="polite"></p></div></div></section>`;
 }
 for (const [ei, e] of editions.entries()) {
   const liste = [...e.actus].sort(byDate).reverse();
@@ -205,21 +182,29 @@ ${entete(Q.surtitre, Q.titre, '', 'short')}<section class="bio"><div class="wrap
 const O = P['a-propos'];
 page('/a-propos/', {
   titre: 'À propos · LUMIRA', description: O.introduction, image: O.image, corps: `
-${entete(O.surtitre, O.titre, lead(O.introduction))}<section class="piliers"><div class="wrap">${lead(O.texte, 'muted')}<div class="grid3">${[[I.compass, 'L’essentiel', O.analyse], [I.sparkles, 'Voir pour comprendre', O.image_pilier], [I.globe, 'Retenir', O.voyage]].map(([ic, n, x]) => `<div class="pilier reveal"><span>${ic()}</span><h3 class="h3">${n}</h3><p class="body">${t(x)}</p></div>`).join('')}</div></div></section>
-${schemasNeuro('Comment LUMIRA t’aide à retenir')}<section class="part"><div class="wrap"><div class="photo wide-img reveal">${img(O.image, O.image_description)}</div></div></section>${cta(R.cta_texte)}`,
+${entete(O.surtitre, O.titre, lead(O.introduction))}<section class="piliers"><div class="wrap">${lead(O.texte, 'muted')}<div class="grid3">${[[I.compass, 'Comprendre', O.analyse], [I.sparkles, 'Essayer', O.image_pilier], [I.globe, 'Aller voir', O.voyage]].map(([ic, n, x]) => `<div class="pilier reveal"><span>${ic()}</span><h3 class="h3">${n}</h3><p class="body">${t(x)}</p></div>`).join('')}</div></div></section>
+<section class="part"><div class="wrap"><div class="photo wide-img reveal">${img(O.image, O.image_description)}</div></div></section>${cta(R.cta_texte)}`,
 });
 
+const partage = (adresse, titre) => {
+  const u = encodeURIComponent(adresse), tt = encodeURIComponent(titre);
+  return `<div class="partage"><p>Partager</p><a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" ${ext}>LinkedIn</a><a href="https://wa.me/?text=${tt}%20${u}" ${ext}>WhatsApp</a><a href="https://x.com/intent/post?url=${u}&amp;text=${tt}" ${ext}>X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${u}" ${ext}>Facebook</a><button type="button" class="copier" data-lien="${esc(adresse)}">Copier le lien</button></div>`;
+};
+const paragraphes = (x) => String(x || '').split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${t(p)}</p>`).join('');
 // Articles, galerie et pages ajoutées depuis l'administration
 const contenu = (x) => `<section class="libre"><div class="wrap">${url(x.image) ? `<div class="photo hero-img">${img(x.image, x.image_description, false)}</div>` : ''}<div class="prose">${blocs(x.blocs)}</div></div></section>`;
+const rubriques = creerRubriques({ t, esc, url, ext, btn, img, page, entete, lead, cta, blocs, video, dateFr, dossier, domaine, R, P, out, slugifier, partage, paragraphes, articles, svg, contenu, quiz });
+rubriques.ecrire();
 if (articles.length) {
   page('/articles/', {
     titre: 'Articles · LUMIRA', description: 'Les articles et récits de LUMIRA.', corps: `
-${entete('À lire', 'Les articles.')}<section class="list"><div class="wrap"><div class="grid3">${articles.map((a) => carteMini(a, `/articles/${a.slug}/`, `<p class="meta"><b>${t(a.categorie)}</b><i></i><span>${dateFr(a.date)}</span></p>`)).join('')}</div></div></section>${cta(R.cta_texte)}`,
+${entete('', 'Les articles.', lead('Musique, danse, cirque : ce qui se passe, et d’où ça vient.', 'muted'))}<section class="list"><div class="wrap"><div class="papiers">${articles.map((a) => rubriques.carteTexte({ ...a, page: `/articles/${a.slug}/` }, [a.discipline, dateFr(a.date)].filter(Boolean).join(', '))).join('')}</div></div></section>${cta(R.cta_texte)}`,
   });
 }
+const lienHistoire = (s) => { const f = s && path.join(root, 'content/histoires', `${path.basename(s)}.json`); if (!f || !fs.existsSync(f)) return ''; const h = JSON.parse(fs.readFileSync(f, 'utf8')); return h.publier === false ? '' : `<section><div class="wrap"><div class="appel"><h2>${t(h.titre)}</h2><p>${t(h.accroche)}</p>${btn('Lire l’histoire', `/histoire/${s}/`)}</div></div></section>`; };
 for (const a of articles) {
   const infos = [a.auteur, dateFr(a.date)].filter(Boolean).map(t).join(' · ');
-  page(`/articles/${a.slug}/`, { titre: `${a.titre} · LUMIRA`, description: a.introduction, image: a.image, corps: `<article>${entete(a.categorie, a.titre, `${lead(a.introduction, 'muted')}<p class="meta">${infos}</p>`)}${contenu(a)}</article>${cta(R.cta_texte)}` });
+  page(`/articles/${a.slug}/`, { titre: `${a.titre} · LUMIRA`, description: a.introduction, image: a.image, corps: `<article>${entete(a.categorie, a.titre, `${lead(a.introduction, 'muted')}<p class="meta">${infos}</p>`)}${contenu(a)}${a.sources?.length ? `<section class="src-a"><div class="wrap"><p class="src">Sources : ${a.sources.filter((x) => url(x.lien)).map((x) => `<a href="${url(x.lien)}" ${ext}>${t(x.media)}</a>`).join(', ')}</p></div></section>` : ''}${lienHistoire(a.histoire)}<section><div class="wrap">${partage(`${domaine}/articles/${a.slug}/`, a.titre)}</div></section></article>${cta(R.cta_texte)}` });
 }
 if (galerie.photos?.length || galerie.videos?.length) {
   page('/galerie/', {
@@ -230,11 +215,6 @@ ${entete(galerie.surtitre, galerie.titre, lead(galerie.introduction, 'muted'))}<
 for (const p of libres) page(`/${p.slug}/`, { titre: `${p.titre} · LUMIRA`, description: p.introduction || p.titre, image: p.image, corps: `${entete(p.surtitre, p.titre, p.introduction ? lead(p.introduction, 'muted') : '')}${contenu(p)}` });
 
 // Pages d'actu
-const partage = (adresse, titre) => {
-  const u = encodeURIComponent(adresse), tt = encodeURIComponent(titre);
-  return `<div class="partage"><p>Partager</p><a href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" ${ext}>LinkedIn</a><a href="https://wa.me/?text=${tt}%20${u}" ${ext}>WhatsApp</a><a href="https://x.com/intent/post?url=${u}&amp;text=${tt}" ${ext}>X</a><a href="https://www.facebook.com/sharer/sharer.php?u=${u}" ${ext}>Facebook</a><button type="button" class="copier" data-lien="${esc(adresse)}">Copier le lien</button></div>`;
-};
-const paragraphes = (x) => String(x || '').split(/\n\s*\n/).filter(Boolean).map((p) => `<p>${t(p)}</p>`).join('');
 for (const e of editions) {
   for (const a of e.actus) {
     const adresse = domaine + a.page;
@@ -258,13 +238,14 @@ function navEditions(avant, apres) {
 
 // Recherche (index lu par le navigateur, aucun service externe)
 const indexRecherche = [
+  ...rubriques.recherche.map((x) => ({ ...x, u: base + x.u })),
   ...editions.flatMap((e) => e.actus.map((a) => ({ t: a.titre, c: `${a.categorie} · ${a.lieu_court || a.lieu}`, d: dateFr(a.date), x: String(a.texte || '').slice(0, 220), u: base + a.page }))),
   ...articles.map((a) => ({ t: a.titre, c: `Article · ${a.categorie}`, d: dateFr(a.date), x: String(a.introduction || '').slice(0, 220), u: `${base}/articles/${a.slug}/` })),
 ];
 fs.writeFileSync(path.join(out, 'recherche.json'), JSON.stringify(indexRecherche));
 page('/recherche/', {
-  titre: 'Rechercher · LUMIRA', description: 'Rechercher une actualité, un sport, un artiste ou un lieu dans LUMIRA.',
-  corps: `${entete('Rechercher', 'Retrouver une actu.', lead('Un sport, un artiste, une ville, un événement : tapez un mot.', 'muted'))}<section class="list"><div class="wrap"><form class="recherche" role="search"><label for="q" class="sr">Rechercher</label><input id="q" type="search" placeholder="Ex. : Formule 1, danse, Strasbourg…" autocomplete="off" data-index="${url('/recherche.json')}"><span class="nb" aria-live="polite"></span></form><ol class="resultats"></ol></div></section>`,
+  titre: 'Rechercher · LUMIRA', description: 'Rechercher un mouvement, un spectacle, un guide ou un lieu dans LUMIRA.',
+  corps: `${entete('', 'Rechercher.', lead('Un geste, une ville, un spectacle : tape un mot.', 'muted'))}<section class="list"><div class="wrap"><form class="recherche" role="search"><label for="q" class="sr">Rechercher</label><input id="q" type="search" placeholder="Ex. : plié, souffle, Lille…" autocomplete="off" data-index="${url('/recherche.json')}"><span class="nb" aria-live="polite"></span></form><ol class="resultats"></ol></div></section>`,
 });
 
 // Contact
@@ -293,12 +274,12 @@ legal('/confidentialite/', 'Confidentialité', [
 ]);
 
 // Flux RSS
-const flux = editions.flatMap((e) => e.actus).sort(byDate).slice(0, 40);
+const flux = [...rubriques.flux, ...editions.flatMap((e) => e.actus)].sort(byDate).slice(0, 40);
 fs.writeFileSync(path.join(out, 'rss.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>LUMIRA</title><link>${esc(domaine)}/</link><description>${esc(R.pied_texte)}</description><language>fr</language><atom:link href="${esc(domaine)}/rss.xml" rel="self" type="application/rss+xml"/>
 ${flux.map((a) => `<item><title>${esc(a.titre)}</title><link>${esc(domaine + a.page)}</link><guid>${esc(domaine + a.page)}</guid><pubDate>${new Date(a.date).toUTCString()}</pubDate><category>${esc(a.categorie)}</category><description>${esc(a.texte)}</description></item>`).join('\n')}
 </channel></rss>`);
-fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({ name: 'LUMIRA', short_name: 'LUMIRA', description: R.pied_texte, start_url: base + '/', scope: base + '/', display: 'standalone', background_color: '#0E0A14', theme_color: '#0E0A14', lang: 'fr', icons: [192, 512].map((n) => ({ src: `${base}/assets/icone-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }));
+fs.writeFileSync(path.join(out, 'manifest.webmanifest'), JSON.stringify({ name: 'LUMIRA', short_name: 'LUMIRA', description: R.pied_texte, start_url: base + '/', scope: base + '/', display: 'standalone', background_color: '#E6E9ED', theme_color: '#E6E9ED', lang: 'fr', icons: [192, 512].map((n) => ({ src: `${base}/assets/icone-${n}.png`, sizes: `${n}x${n}`, type: 'image/png' })) }));
 
 page('/404.html', {
   titre: 'Page introuvable · LUMIRA', description: 'Cette page n’existe pas.', noindex: true,
@@ -306,4 +287,4 @@ page('/404.html', {
 });
 fs.writeFileSync(path.join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${pages.map((u) => `<url><loc>${u}</loc></url>`).join('')}</urlset>\n`);
 fs.writeFileSync(path.join(out, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${domaine}/sitemap.xml\n`);
-console.log(`Site généré : ${pages.length} pages, ${toutes.length} actualités.`);
+console.log(`Site généré : ${pages.length} pages, ${rubriques.mouvements.length} mouvements, ${toutes.length} actualités.`);

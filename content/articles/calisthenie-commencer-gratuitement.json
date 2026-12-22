@@ -1,0 +1,70 @@
+{
+  "titre": "La salle de sport gratuite est peut-être au bout de ta rue",
+  "discipline": "Cirque",
+  "histoire": "calisthenie",
+  "categorie": "Pour commencer",
+  "date": "2026-12-20",
+  "auteur": "Fabio Bedek",
+  "introduction": "La France compte des centaines d’aires de fitness et de street workout en accès libre. Voici comment t’en servir la première fois.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "Quand on travaille ou qu’on étudie, deux excuses reviennent : pas le temps, pas l’argent. La calisthénie répond assez bien aux deux. Ton corps fait le poids, et le matériel est souvent dehors, gratuit."
+    },
+    {
+      "_block": "titre",
+      "titre": "737 aires en accès libre"
+    },
+    {
+      "_block": "texte",
+      "texte": "C’est ce que j’ai compté dans le recensement du ministère des Sports, réparties dans plus de 500 communes. Toulouse arrive loin devant, avec une cinquantaine de lieux. Le recensement n’est pas complet : s’il n’y a rien près de chez toi sur la carte, regarde quand même dans le parc du coin."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Trouver une aire près de chez toi",
+      "lien": "/cirque/#vis"
+    },
+    {
+      "_block": "titre",
+      "titre": "Combien de fois par semaine ?"
+    },
+    {
+      "_block": "texte",
+      "texte": "L’Organisation mondiale de la santé conseille aux adultes du renforcement musculaire au moins deux jours par semaine, en plus d’une activité d’endurance. Deux séances courtes suffisent donc pour démarrer."
+    },
+    {
+      "_block": "titre",
+      "titre": "Ta première séance"
+    },
+    {
+      "_block": "texte",
+      "texte": "Commence par marcher vite ou trottiner cinq minutes. Puis fais trois tours, sans te presser :\n\n1. Hollow body, dix secondes, genoux pliés si besoin.\n\n2. Pompes, les mains sur un banc si le sol est trop dur. Arrête-toi avant de perdre la forme.\n\n3. Squats, huit à dix fois, les talons au sol.\n\n4. Suspension à la barre, dix secondes. Pas de traction pour l’instant.\n\nRepose-toi une minute entre les tours."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Apprendre le hollow body",
+      "lien": "/mouvements/hollow-body/"
+    },
+    {
+      "_block": "titre",
+      "titre": "Trois règles pour durer"
+    },
+    {
+      "_block": "texte",
+      "texte": "Vérifie que la barre est sèche et bien fixée. Garde toujours une ou deux répétitions en réserve. Et si une douleur apparaît, arrête.\n\nTu as un problème de santé, ou tu n’as pas bougé depuis longtemps ? Demande d’abord l’avis d’un médecin."
+    }
+  ],
+  "sources": [
+    {
+      "media": "Ministère des Sports, Data ES",
+      "lien": "https://equipements.sports.gouv.fr/"
+    },
+    {
+      "media": "OMS, activité physique et sédentarité",
+      "lien": "https://www.who.int/europe/fr/publications/i/item/9789240014886"
+    }
+  ]
+}

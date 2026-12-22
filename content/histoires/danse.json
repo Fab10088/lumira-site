@@ -1,0 +1,213 @@
+{
+  "titre": "L’histoire de la danse",
+  "discipline": "Danse",
+  "ordre": 2,
+  "publier": true,
+  "accroche": "Des parois peintes aux Jeux olympiques : dix moments pour comprendre pourquoi on bouge comme on bouge.",
+  "note": "Cette histoire suit surtout l’Europe et l’Amérique. Les autres traditions méritent leurs propres chapitres.",
+  "chapitres": [
+    {
+      "annee": "Préhistoire",
+      "titre": "On danse avant d’écrire",
+      "texte": "À Bhimbetka, au centre de l’Inde, des abris sous roche portent des silhouettes peintes. Certaines chassent. D’autres dansent, en groupe, côte à côte.\n\nPersonne ne sait quelle musique les accompagnait. Mais le geste, lui, est là.",
+      "retenir": "La danse laisse des traces bien avant les livres.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Bhimbetka rock shelters",
+          "lien": "https://en.wikipedia.org/wiki/Bhimbetka_rock_shelters"
+        }
+      ]
+    },
+    {
+      "annee": "Antiquité",
+      "titre": "Danser pour les morts, danser pour les dieux",
+      "texte": "Dans l’Égypte ancienne, des danseurs et des danseuses sont représentés sur les murs des tombes. Les hommes et les femmes n’y dansent jamais ensemble.\n\nEn Grèce, le chœur du théâtre chante, parle et danse, souvent d’une seule voix. Il viendrait des hymnes dansés en l’honneur du dieu Dionysos.",
+      "retenir": "Au théâtre grec, on ne sépare pas encore le texte, le chant et la danse.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Dance in ancient Egypt",
+          "lien": "https://en.wikipedia.org/wiki/Dance_in_ancient_Egypt"
+        },
+        {
+          "media": "Wikipedia, Greek chorus",
+          "lien": "https://en.wikipedia.org/wiki/Greek_chorus"
+        }
+      ]
+    },
+    {
+      "annee": "XIIe au XVe siècle",
+      "titre": "La ronde et la cour",
+      "texte": "Au Moyen Âge, on danse la carole : une ronde où l’on chante en même temps.\n\nAu XVe siècle, les cours princières préfèrent la basse danse, lente et glissée, sans grands sauts. En Italie, des maîtres commencent à décrire les pas dans des traités.",
+      "retenir": "Quand on écrit les pas, la danse peut voyager.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Carol",
+          "lien": "https://en.wikipedia.org/wiki/Carol_(music)"
+        },
+        {
+          "media": "Wikipedia, Basse danse",
+          "lien": "https://en.wikipedia.org/wiki/Basse_danse"
+        }
+      ]
+    },
+    {
+      "annee": "1581",
+      "titre": "Le spectacle entre au palais",
+      "texte": "Le 15 octobre 1581, à Paris, la cour d’Henri III assiste au Ballet comique de la reine. Danse, musique, texte et décors racontent une seule histoire.\n\nLe ballet de cour devient un outil de prestige.",
+      "retenir": "La danse ne sert plus seulement à se réunir : elle se regarde.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Ballet Comique de la Reine",
+          "lien": "https://en.wikipedia.org/wiki/Ballet_Comique_de_la_Reine"
+        }
+      ]
+    },
+    {
+      "annee": "1653 à 1713",
+      "titre": "Un roi danseur fixe les règles",
+      "texte": "En 1653, le jeune Louis XIV danse le rôle du Soleil dans le Ballet de la nuit. En 1661, il fonde l’Académie royale de danse. L’école de danse de l’Opéra de Paris suit en 1713.\n\nLa danse devient un métier, avec des maîtres, des positions et un vocabulaire. En français, encore aujourd’hui.",
+      "retenir": "Plié, jeté, pirouette : la langue du ballet est restée le français.",
+      "mouvement": "plie",
+      "sources": [
+        {
+          "media": "Wikipedia, Ballet Royal de la Nuit",
+          "lien": "https://en.wikipedia.org/wiki/Ballet_Royal_de_la_Nuit"
+        },
+        {
+          "media": "Wikipedia, Académie Royale de Danse",
+          "lien": "https://en.wikipedia.org/wiki/Acad%C3%A9mie_Royale_de_Danse"
+        },
+        {
+          "media": "Wikipedia, Paris Opera Ballet School",
+          "lien": "https://en.wikipedia.org/wiki/Paris_Opera_Ballet_School"
+        }
+      ]
+    },
+    {
+      "annee": "1832",
+      "titre": "Monter sur les pointes",
+      "texte": "Le 12 mars 1832, à l’Opéra de Paris, Marie Taglioni danse La Sylphide, réglée par son père Filippo. D’autres étaient montées sur pointes avant elle, surtout pour l’exploit.\n\nIci, la pointe sert l’histoire : elle donne l’illusion d’un être qui ne pèse rien.",
+      "retenir": "Une prouesse devient de l’art quand elle raconte quelque chose.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, La Sylphide",
+          "lien": "https://en.wikipedia.org/wiki/La_Sylphide"
+        }
+      ]
+    },
+    {
+      "annee": "1877 à 1895",
+      "titre": "Le Lac des cygnes rate son entrée… puis reste",
+      "texte": "Le Lac des cygnes est créé à Moscou en 1877. Mais la plupart des compagnies s’appuient aujourd’hui sur une autre version : celle de Marius Petipa et Lev Ivanov, montée à Saint-Pétersbourg en 1895.",
+      "retenir": "Un classique est souvent une deuxième version.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Swan Lake",
+          "lien": "https://en.wikipedia.org/wiki/Swan_Lake"
+        }
+      ]
+    },
+    {
+      "annee": "1909 à 1926",
+      "titre": "Tout casser pour recommencer",
+      "texte": "À partir de 1909, les Ballets russes de Diaghilev bousculent Paris. Le 29 mai 1913, Le Sacre du printemps, chorégraphié par Nijinski, fait sensation dans la salle.\n\nIsadora Duncan ouvre la voie d’une danse plus libre. En 1926, Martha Graham fonde sa compagnie à New York. La danse moderne a sa maison.",
+      "retenir": "On passe du corps qui s’envole au corps qui assume son poids.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, The Rite of Spring",
+          "lien": "https://en.wikipedia.org/wiki/The_Rite_of_Spring"
+        },
+        {
+          "media": "Wikipedia, Ballets Russes",
+          "lien": "https://en.wikipedia.org/wiki/Ballets_Russes"
+        },
+        {
+          "media": "Wikipedia, Isadora Duncan",
+          "lien": "https://en.wikipedia.org/wiki/Isadora_Duncan"
+        },
+        {
+          "media": "Wikipedia, Martha Graham",
+          "lien": "https://en.wikipedia.org/wiki/Martha_Graham"
+        }
+      ]
+    },
+    {
+      "annee": "Années 1920",
+      "titre": "La piste appartient à tout le monde",
+      "texte": "En 1926, le Savoy Ballroom ouvre à Harlem. Deux ans plus tard, le quartier danse le lindy hop, né dans les communautés afro-américaines de New York.\n\nAu sud du continent, le tango a déjà grandi entre l’Argentine et l’Uruguay. L’Unesco l’inscrit au patrimoine immatériel en 2009.",
+      "retenir": "Les grandes danses du XXe siècle naissent dans les bals et les quartiers, pas dans les académies.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Savoy Ballroom",
+          "lien": "https://en.wikipedia.org/wiki/Savoy_Ballroom"
+        },
+        {
+          "media": "Wikipedia, Lindy Hop",
+          "lien": "https://en.wikipedia.org/wiki/Lindy_Hop"
+        },
+        {
+          "media": "Wikipedia, Tango",
+          "lien": "https://en.wikipedia.org/wiki/Tango"
+        }
+      ]
+    },
+    {
+      "annee": "1973 à 2024",
+      "titre": "Du Bronx à la place de la Concorde",
+      "texte": "Le 11 août 1973, DJ Kool Herc et sa sœur Cindy organisent une fête dans leur immeuble du Bronx. Il prolonge les breaks des disques, et les danseurs s’en emparent.\n\nLes 9 et 10 août 2024, le breaking est aux Jeux olympiques, à Paris, place de la Concorde.",
+      "retenir": "Cinquante et un ans séparent une salle commune d’immeuble et les Jeux.",
+      "mouvement": "pas-indien",
+      "sources": [
+        {
+          "media": "Wikipedia, DJ Kool Herc",
+          "lien": "https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+        },
+        {
+          "media": "Wikipedia, Breaking at the 2024 Summer Olympics",
+          "lien": "https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qui fonde l’Académie royale de danse en 1661 ?",
+      "choix": [
+        "Louis XIV",
+        "Henri III",
+        "Marius Petipa"
+      ],
+      "reponse": "Louis XIV",
+      "explication": "Il dansait lui-même : en 1653, il jouait le Soleil."
+    },
+    {
+      "question": "Pourquoi La Sylphide compte-t-elle dans l’histoire des pointes ?",
+      "choix": [
+        "La pointe y sert l’histoire",
+        "C’est la première fois qu’on monte sur pointes",
+        "Tous les danseurs y sont sur pointes"
+      ],
+      "reponse": "La pointe y sert l’histoire",
+      "explication": "D’autres l’avaient fait avant, surtout pour l’exploit."
+    },
+    {
+      "question": "Où naît le lindy hop ?",
+      "choix": [
+        "À Harlem",
+        "À Buenos Aires",
+        "À Moscou"
+      ],
+      "reponse": "À Harlem",
+      "explication": "Dans les communautés afro-américaines, à la fin des années 1920."
+    }
+  ],
+  "parent": ""
+}

@@ -97,8 +97,304 @@ components:
           - { name: lien, label: Lien, type: string, required: true }
 
 content:
+  - name: histoires
+    label: Histoires (thèmes et styles)
+    type: collection
+    path: content/histoires
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, ordre, publier]
+      primary: titre
+      sort: [ordre]
+      default: { sort: ordre, order: asc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: discipline, label: Discipline, type: select, required: true, options: { values: [Musique, Danse, Cirque] } }
+      - { name: parent, label: Rattachée à, type: select, description: 'Vide pour une grande histoire.', options: { values: [musique, danse, cirque] } }
+      - { name: ordre, label: Ordre d'affichage, type: number }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: accroche, label: Accroche, type: text, required: true }
+      - name: chapitres
+        label: Moments
+        type: object
+        list: { min: 1, collapsible: { collapsed: true, summary: '{index}. {titre}' } }
+        fields:
+          - { name: annee, label: Date ou période, type: string, required: true }
+          - { name: titre, label: Titre, type: string, required: true }
+          - { name: texte, label: Texte, type: text, required: true }
+          - { name: retenir, label: À retenir, type: text }
+          - { name: mouvement, label: Mouvement lié, type: string, description: 'Fin de son adresse. Exemple : plie' }
+          - name: sources
+            label: Sources
+            type: object
+            list: true
+            fields:
+              - { name: media, label: Média, type: string, required: true }
+              - { name: lien, label: Lien, type: string, required: true }
+      - name: quiz
+        label: Quiz
+        type: object
+        list: { collapsible: { collapsed: true, summary: '{index}. {question}' } }
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: choix, label: Réponses proposées, type: string, list: { min: 2, max: 4 }, required: true }
+          - { name: reponse, label: Bonne réponse (copiez-la exactement), type: string, required: true }
+          - { name: explication, label: Explication, type: text }
+      - { name: note, label: Note de fin, type: text }
+
+  - name: mouvements
+    label: Mouvements
+    type: collection
+    path: content/mouvements
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, date, publier]
+      primary: titre
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titre, label: Nom du mouvement, type: string, required: true }
+      - { name: discipline, label: Discipline, type: select, required: true, options: { values: [Musique, Danse, Cirque] } }
+      - { name: style, label: Style, type: string, description: 'Exemple : Breaking, danse classique' }
+      - { name: date, label: Date, type: date, required: true, description: Le plus récent est le geste de la semaine. }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: accroche, label: Accroche, type: text, required: true }
+      - { name: niveau, label: Niveau, type: select, options: { values: [Débutant, Intermédiaire, Avancé] } }
+      - { name: duree, label: Durée, type: string, description: 'Exemple : 5 min' }
+      - { name: figure, label: Silhouette animée, type: select, description: Laisse vide si tu ajoutes une vidéo., options: { values: [souffle, rythme, plie, toprock, hollow, atr] } }
+      - { name: video_fichier, label: Vidéo (MP4), type: file, options: { media: videos } }
+      - { name: video_lien, label: Ou lien YouTube ou Vimeo, type: string }
+      - { name: video_affiche, label: Image d'aperçu, type: image }
+      - { name: origine, label: Lieu et époque, type: string }
+      - { name: comprendre, label: L'histoire du geste, type: text }
+      - name: reperes
+        label: Dates repères
+        type: object
+        list: true
+        fields:
+          - { name: annee, label: Année, type: string }
+          - { name: texte, label: Texte, type: string }
+      - name: etapes
+        label: Étapes
+        type: object
+        list: { min: 1, max: 6 }
+        fields:
+          - { name: titre, label: Titre, type: string, required: true }
+          - { name: texte, label: Explication, type: text, required: true }
+      - { name: erreur, label: L'erreur fréquente, type: text }
+      - { name: conseil, label: L'astuce, type: text }
+      - { name: conseil_auteur, label: Astuce donnée par, type: string, description: Seulement si cette personne l'a vraiment dite et accepte d'être citée. }
+      - { name: securite, label: Précautions, type: text }
+      - { name: metier, label: Côté métier, type: text }
+      - { name: metier_lien, label: Lien vers un guide, type: string, description: 'Exemple : /business/donner-des-cours-de-danse/' }
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - { name: media, label: Média, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true }
+      - name: legendes
+        label: Textes pour les réseaux (facultatif)
+        description: 'Vide = texte préparé automatiquement dans le Studio (lumiramedia.eu/studio/).'
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: text }
+          - { name: tiktok, label: TikTok, type: text }
+          - { name: linkedin, label: LinkedIn, type: text }
+          - { name: facebook, label: Facebook, type: text }
+          - { name: x, label: X, type: text }
+
+  - name: videos
+    label: Vidéos face caméra
+    type: collection
+    path: content/videos
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, date, publier]
+      primary: titre
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: format, label: Format, type: select, required: true, options: { values: ["L’actu", "L’histoire", "Le portrait"] } }
+      - { name: discipline, label: Discipline, type: select, required: true, options: { values: [Musique, Danse, Cirque] } }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true, description: Il faut aussi une vidéo ou un lien pour que la page apparaisse. }
+      - { name: accroche, label: Accroche, type: text, required: true }
+      - { name: video_fichier, label: Vidéo verticale (MP4), type: file, options: { media: videos } }
+      - { name: video_lien, label: Ou lien YouTube ou Vimeo, type: string }
+      - { name: video_affiche, label: Image d'aperçu, type: image }
+      - { name: texte, label: Version à lire, type: text }
+      - { name: mouvement, label: Mouvement lié, type: string, description: 'Fin de son adresse. Exemple : pas-indien' }
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - { name: media, label: Média, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true }
+      - name: legendes
+        label: Textes pour les réseaux (facultatif)
+        description: 'Vide = texte préparé automatiquement dans le Studio (lumiramedia.eu/studio/).'
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: text }
+          - { name: tiktok, label: TikTok, type: text }
+          - { name: linkedin, label: LinkedIn, type: text }
+          - { name: facebook, label: Facebook, type: text }
+          - { name: x, label: X, type: text }
+
+  - name: lieux
+    label: Lieux ajoutés à la main
+    type: collection
+    path: content/lieux
+    format: json
+    filename: '{primary}.json'
+    view: { fields: [titre, ville, partenaire], primary: titre, sort: [titre] }
+    fields:
+      - { name: titre, label: Nom, type: string, required: true }
+      - { name: discipline, label: Discipline, type: select, required: true, options: { values: [Musique, Danse, Cirque] } }
+      - { name: type, label: Type, type: string, description: 'Exemple : École de musique' }
+      - { name: adresse, label: Adresse, type: string }
+      - { name: code_postal, label: Code postal, type: string }
+      - { name: ville, label: Ville, type: string, required: true }
+      - { name: latitude, label: Latitude, type: number, required: true }
+      - { name: longitude, label: Longitude, type: number, required: true }
+      - { name: site, label: Site internet, type: string }
+      - { name: description, label: Une phrase, type: text }
+      - { name: partenaire, label: Fiche payée, type: boolean, default: false, description: Elle passe en tête dans un rayon de 30 km et porte la mention « Sponsorisé ». }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+
+  - name: agenda
+    label: Agenda
+    type: collection
+    path: content/agenda
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, debut, publier]
+      primary: titre
+      sort: [debut]
+      default: { sort: debut, order: asc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: discipline, label: Discipline, type: select, required: true, options: { values: [Musique, Danse, Cirque] } }
+      - { name: style, label: Style de musique, type: select, options: { values: ['Pop, rock', 'Soul, RnB, funk', Rap, Électro, 'Jazz, blues', 'Classique, opéra', Chanson] } }
+      - { name: debut, label: Premier jour, type: date, required: true }
+      - { name: fin, label: Dernier jour, type: date }
+      - { name: horaires, label: Horaires, type: string }
+      - { name: lieu, label: Salle, type: string, required: true }
+      - { name: adresse, label: Adresse complète, type: string, required: true }
+      - { name: ville, label: Ville, type: string, required: true }
+      - { name: latitude, label: Latitude, type: number, description: 'Pour le tri par distance. Clic droit sur le lieu dans Google Maps.' }
+      - { name: longitude, label: Longitude, type: number }
+      - { name: description, label: Description, type: text, required: true }
+      - { name: tarif, label: Tarif, type: string }
+      - { name: lien_billets, label: Lien billetterie, type: string, required: true }
+      - { name: lien_nom, label: Nom de la billetterie, type: string }
+      - { name: partenaire, label: Lien rémunéré (affiché aux lecteurs), type: boolean, default: false }
+      - { name: verifie_le, label: Vérifié le, type: date }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - name: legendes
+        label: Textes pour les réseaux (facultatif)
+        description: 'Vide = texte préparé automatiquement dans le Studio (lumiramedia.eu/studio/).'
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: text }
+          - { name: tiktok, label: TikTok, type: text }
+          - { name: linkedin, label: LinkedIn, type: text }
+          - { name: facebook, label: Facebook, type: text }
+          - { name: x, label: X, type: text }
+
+  - name: portraits
+    label: Portraits d'invités
+    type: collection
+    path: content/portraits
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [nom, date, publier]
+      primary: nom
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: nom, label: Nom, type: string, required: true }
+      - { name: accord, label: "J'ai son accord écrit (image, vidéo, réseaux)", type: boolean, default: false, description: Sans cet accord, le site refuse de se publier. }
+      - { name: publier, label: Visible sur le site, type: boolean, default: false }
+      - { name: role, label: Activité, type: string, required: true }
+      - { name: discipline, label: Discipline, type: select, required: true, options: { values: [Musique, Danse, Cirque] } }
+      - { name: ville, label: Ville, type: string }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: geste, label: Le geste montré, type: string, required: true }
+      - { name: phrase, label: Citation, type: text }
+      - { name: video_fichier, label: Vidéo verticale (MP4), type: file, options: { media: videos } }
+      - { name: video_lien, label: Ou lien YouTube ou Vimeo, type: string }
+      - { name: video_affiche, label: Image d'aperçu, type: image }
+      - { name: image, label: Photo, type: image }
+      - name: questions
+        label: Questions et réponses
+        type: object
+        list: true
+        fields:
+          - { name: question, label: Question, type: string, required: true }
+          - { name: reponse, label: Réponse, type: text, required: true }
+      - { name: mouvement, label: Mouvement lié, type: string, description: 'Fin de son adresse. Exemple : pas-indien' }
+      - name: liens
+        label: Ses liens (dates, cours, boutique, réseaux)
+        type: object
+        list: true
+        fields:
+          - { name: nom, label: Nom, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true }
+      - name: legendes
+        label: Textes pour les réseaux (facultatif)
+        description: 'Vide = texte préparé automatiquement dans le Studio (lumiramedia.eu/studio/).'
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: text }
+          - { name: tiktok, label: TikTok, type: text }
+          - { name: linkedin, label: LinkedIn, type: text }
+          - { name: facebook, label: Facebook, type: text }
+          - { name: x, label: X, type: text }
+
+  - name: business
+    label: Business (guides)
+    type: collection
+    path: content/business
+    format: json
+    filename: '{primary}.json'
+    view:
+      fields: [titre, date, publier]
+      primary: titre
+      sort: [date]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: titre, label: Titre, type: string, required: true }
+      - { name: categorie, label: Catégorie, type: string, required: true, description: 'Exemple : Enseigner, Publier, Se produire' }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: auteur, label: Auteur, type: string }
+      - { name: introduction, label: Introduction, type: text, required: true }
+      - { name: image, label: Grande image, type: image }
+      - { name: image_description, label: Description de l'image, type: string }
+      - { name: publier, label: Visible sur le site, type: boolean, default: true }
+      - { name: blocs, component: blocs }
+      - name: legendes
+        label: Textes pour les réseaux (facultatif)
+        description: 'Vide = texte préparé automatiquement dans le Studio (lumiramedia.eu/studio/).'
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: text }
+          - { name: tiktok, label: TikTok, type: text }
+          - { name: linkedin, label: LinkedIn, type: text }
+          - { name: facebook, label: Facebook, type: text }
+          - { name: x, label: X, type: text }
+
   - name: editions
-    label: Éditions de la semaine
+    label: Archives · Éditions de la semaine
     type: collection
     path: content/editions
     format: json
@@ -140,14 +436,33 @@ content:
       default: { sort: date, order: desc }
     fields:
       - { name: titre, label: Titre, type: string, required: true }
+      - { name: discipline, label: Discipline, type: select, options: { values: [Musique, Danse, Cirque] } }
+      - { name: histoire, label: Histoire liée, type: select, description: L'article apparaît alors au bas de cette histoire., options: { values: [musique, chant, pop-rock, danse, hip-hop, cirque, calisthenie] } }
       - { name: categorie, label: Catégorie, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: auteur, label: Auteur, type: string }
       - { name: introduction, label: Introduction, type: text, required: true }
-      - { name: image, label: Grande image, type: image, required: true }
+      - { name: image, label: Grande image, type: image }
       - { name: image_description, label: Description de l'image, type: string }
       - { name: publier, label: Visible sur le site, type: boolean, default: true }
       - { name: blocs, component: blocs }
+      - name: sources
+        label: Sources
+        type: object
+        list: true
+        fields:
+          - { name: media, label: Média, type: string, required: true }
+          - { name: lien, label: Lien, type: string, required: true }
+      - name: legendes
+        label: Textes pour les réseaux (facultatif)
+        description: 'Vide = texte préparé automatiquement dans le Studio (lumiramedia.eu/studio/).'
+        type: object
+        fields:
+          - { name: instagram, label: Instagram, type: text }
+          - { name: tiktok, label: TikTok, type: text }
+          - { name: linkedin, label: LinkedIn, type: text }
+          - { name: facebook, label: Facebook, type: text }
+          - { name: x, label: X, type: text }
 
   - name: galerie
     label: Galerie photos et vidéos
@@ -204,16 +519,27 @@ content:
     fields:
       - { name: surtitre, label: Surtitre, type: string }
       - { name: titre, label: Titre, type: string }
-      - { name: titre_accent, label: Titre (mot en rose), type: string }
+      - { name: titre_accent, label: Titre (deuxième ligne), type: string }
       - { name: introduction, label: Introduction, type: text }
-      - { name: image, label: Grande image, type: image }
+      - { name: image, label: Image de partage (réseaux), type: image }
       - { name: image_description, label: Description de l'image, type: string }
-      - { name: concept_texte, label: Texte du bloc Travel with culture, type: text }
-      - { name: apercu_titre, label: Titre de l'aperçu, type: string }
-      - { name: themes, label: Thèmes du bandeau défilant, type: string, list: true }
-      - { name: soutien_titre, label: Titre du bloc soutien, type: string }
-      - { name: soutien_texte, label: Texte du bloc soutien, type: text }
-      - { name: soutien_collaboration, label: Phrase collaboration, type: string }
+
+  - name: page-business
+    label: Page Business
+    type: file
+    path: content/pages/business.json
+    fields:
+      - { name: titre, label: Titre, type: string }
+      - { name: introduction, label: Introduction, type: text }
+      - { name: offres_titre, label: Titre des offres, type: string }
+      - { name: offres_texte, label: Texte des offres, type: text }
+      - name: offres
+        label: Offres
+        type: object
+        list: true
+        fields:
+          - { name: titre, label: Pour qui, type: string }
+          - { name: texte, label: Offre, type: text }
 
   - name: page-actu
     label: Page Actu
@@ -248,9 +574,9 @@ content:
       - { name: titre, label: Titre, type: string }
       - { name: introduction, label: Introduction, type: text }
       - { name: texte, label: Texte, type: text }
-      - { name: analyse, label: Pilier Analyse, type: text }
-      - { name: image_pilier, label: Pilier Image, type: text }
-      - { name: voyage, label: Pilier Voyage, type: text }
+      - { name: analyse, label: Bloc Comprendre, type: text }
+      - { name: image_pilier, label: Bloc Essayer, type: text }
+      - { name: voyage, label: Bloc Aller voir, type: text }
       - { name: image, label: Grande image, type: image }
       - { name: image_description, label: Description de l'image, type: string }
 

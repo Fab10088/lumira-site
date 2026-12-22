@@ -8,12 +8,24 @@ Ouvrir https://app.pagescms.org et se connecter avec GitHub. Chaque enregistreme
 
 | Je veux… | Rubrique |
 |---|---|
-| Publier les actus de la semaine | Éditions de la semaine |
-| Écrire un article long | Articles (le menu « Articles » apparaît dès le premier) |
-| Ajouter des photos ou des vidéos | Galerie photos et vidéos (même principe) |
-| Créer une page | Pages supplémentaires, en cochant « Afficher dans le menu » si besoin |
-| Changer un texte du site | Page Accueil, Actu, Qui je suis, À propos, Réglages |
+| Compléter une histoire ou ajouter un style (champ « Rattachée à ») | Histoires (thèmes et styles) |
+| Ajouter une école ou une salle à la carte | Lieux ajoutés à la main |
+| Publier le geste de la semaine | Mouvements (le plus récent passe en ouverture du site) |
+| Ajouter un spectacle, un battle, un festival | Agenda (la date disparaît seule une fois passée) |
+| Publier une vidéo face caméra | Vidéos face caméra (actu, histoire ou portrait ; trois brouillons prêts) |
+| Publier la vidéo d'un invité | Portraits d'invités (accord écrit obligatoire, sinon le site refuse de se publier) |
+| Écrire un guide métier | Business (guides) |
+| Écrire un article | Articles (le menu apparaît dès le premier ; « Histoire liée » le place au bas d'une histoire) |
+| Publier sur les réseaux | Ouvrir https://lumiramedia.eu/studio/ : visuel, textes et liens prêts pour chaque contenu |
+| Créer une page | Pages supplémentaires |
+| Changer un texte du site | Page Accueil, Business, Qui je suis, À propos, Réglages |
 
+- `/studio/` n'est pas indexé par Google, mais il est public : il ne contient que des contenus déjà en ligne.
+- `donnees/evenements.json` : dates de musique, de danse et de cirque (OpenAgenda), relevées chaque nuit par GitHub avant la publication.
+- `donnees/lieux-publics.json` : lieux issus des bases de l'État. Mise à jour : `node outils/importer-lieux.mjs`, une ou deux fois par an.
+- `content/en-reserve/` : contenus mis de côté (histoire de la musique, festival de cirque). Ils n'apparaissent pas sur le site.
+- Silhouettes animées : elles sont décrites par des angles dans `lib/figure.mjs`. Sans silhouette, mettre une vidéo.
+- Relire un contenu masqué en local : `BROUILLONS=1 node build.mjs`. Ne pas publier ce résultat.
 - Articles et pages se composent de blocs : texte, intertitre, photo, plusieurs photos, vidéo, citation, bouton.
 - Décocher « Visible sur le site » masque un contenu du site, mais il reste lisible dans le dépôt public.
 - Vidéos longues : les mettre sur YouTube ou Vimeo et coller le lien. Fichiers : 95 Mo maximum.

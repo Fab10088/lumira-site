@@ -1,0 +1,23 @@
+{
+  "titre": "Une fête de rentrée a changé la danse",
+  "format": "L’histoire",
+  "discipline": "Danse",
+  "date": "2026-12-24",
+  "publier": false,
+  "accroche": "Août 1973, une salle commune d’immeuble dans le Bronx. La suite, tu la danses peut-être déjà.",
+  "video_fichier": "",
+  "video_lien": "",
+  "video_affiche": "",
+  "texte": "Août 1973, dans le Bronx. Une fille organise sa fête de rentrée dans la salle commune de son immeuble. Aux platines, son frère, DJ Kool Herc.\n\nIl remarque que tout le monde attend le même moment du disque : le break, quand il ne reste que le rythme. Alors il le prolonge. Ceux qui dansent dessus deviendront les breakers.",
+  "mouvement": "pas-indien",
+  "sources": [
+    {
+      "media": "Red Bull, History of breaking",
+      "lien": "https://www.redbull.com/int-en/history-of-breaking"
+    },
+    {
+      "media": "NPR, 50 ans de hip-hop",
+      "lien": "https://www.npr.org/2023/07/11/1186407223/50-years-ago-teenagers-partied-in-the-bronx-and-gave-rise-to-hip-hop"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "publier": true,
+  "horaires": "15 h ou 20 h 30 selon les jours",
+  "tarif": "",
+  "partenaire": false,
+  "verifie_le": "2026-12-22",
+  "titre": "Grand Finale, Hofesh Shechter",
+  "discipline": "Danse",
+  "debut": "2027-01-02",
+  "fin": "2027-01-17",
+  "lieu": "Théâtre de la Ville, Sarah Bernhardt",
+  "adresse": "2 place du Châtelet, 75004 Paris",
+  "ville": "Paris",
+  "latitude": 48.857,
+  "longitude": 2.348,
+  "description": "Douze danseurs et cinq musiciens sur le même plateau. Une reprise du chorégraphe Hofesh Shechter.",
+  "lien_billets": "https://www.theatredelaville-paris.com/en/spectacles/saison-26-27/danse",
+  "lien_nom": "Théâtre de la Ville"
+}

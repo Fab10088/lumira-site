@@ -1,0 +1,68 @@
+{
+  "titre": "Le souffle",
+  "discipline": "Musique",
+  "style": "Chant",
+  "date": "2026-12-18",
+  "publier": true,
+  "accroche": "Chanter commence avant le son. Voici comment sentir l’air descendre, puis le laisser sortir sans forcer.",
+  "niveau": "Débutant",
+  "duree": "5 min",
+  "figure": "souffle",
+  "video_lien": "",
+  "video_fichier": "",
+  "video_affiche": "",
+  "origine": "Le geste de base du chant",
+  "comprendre": "En 1854, un professeur de chant, Manuel García, réussit à observer sa propre gorge en train de fonctionner, avec deux miroirs et la lumière du soleil. Il publie ses observations l’année suivante.\n\nD’autres avaient déjà essayé des miroirs avant lui. Mais sa démarche dit bien ce qu’est la voix : un geste du corps, qu’on peut observer et entraîner. Et ce geste commence par le souffle.",
+  "reperes": [
+    {
+      "annee": "1842",
+      "texte": "Manuel García enseigne le chant au Conservatoire de Paris."
+    },
+    {
+      "annee": "1854",
+      "texte": "Il observe son larynx avec un jeu de miroirs."
+    },
+    {
+      "annee": "1855",
+      "texte": "Il publie ses observations sur la voix humaine."
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Pose les mains sur le ventre",
+      "texte": "Debout, pieds écartés à la largeur des hanches, genoux souples. Relâche la mâchoire."
+    },
+    {
+      "titre": "Inspire par le bas",
+      "texte": "Laisse le ventre et les côtes s’ouvrir. Tes mains s’écartent, sans à-coup."
+    },
+    {
+      "titre": "Souffle sur un « sss »",
+      "texte": "Le plus régulier possible. Le ventre rentre peu à peu, pas d’un seul coup."
+    },
+    {
+      "titre": "Reviens, puis ajoute une note",
+      "texte": "Repose-toi un instant. Refais-le trois fois, puis remplace le « sss » par un « ou » tout doux."
+    }
+  ],
+  "erreur": "Vider tout l’air dès le début. Garde un filet fin et constant : c’est la régularité qui compte, pas la force.",
+  "conseil": "Chronomètre ton « sss ». Dix à quinze secondes, c’est déjà bien pour commencer.",
+  "conseil_auteur": "",
+  "securite": "Si la tête tourne, arrête et respire normalement. Chanter ne doit jamais faire mal à la gorge.",
+  "metier": "Tu veux publier ta voix en vidéo ? La chanson, elle aussi, a ses droits.",
+  "metier_lien": "/business/filmer-et-publier-de-la-danse/",
+  "sources": [
+    {
+      "media": "LITFL, Manuel García",
+      "lien": "https://litfl.com/manuel-garcia/"
+    },
+    {
+      "media": "Wikipedia, Manuel García",
+      "lien": "https://en.wikipedia.org/wiki/Manuel_Garc%C3%ADa_(baritone)"
+    },
+    {
+      "media": "Cours et fiches, respiration abdominale",
+      "lien": "https://cours-et-fiches.com/chanter/respiration-abdominale/"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "titre": "Le Lac des cygnes est partout cet hiver. Voici quoi regarder.",
+  "discipline": "Danse",
+  "histoire": "danse",
+  "categorie": "Actu danse",
+  "date": "2026-12-22",
+  "auteur": "Fabio Bedek",
+  "introduction": "Une soixantaine de villes en France le programment d’ici avril. Trois repères pour y aller sans rien connaître au ballet.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "J’ai cherché « Lac des cygnes » dans l’agenda de LUMIRA. Je m’attendais à quelques grandes salles. J’ai trouvé une soixantaine de villes, de Lille à Biarritz, en passant par Dole, Péronne et Aurillac.\n\nSi tu n’as jamais vu de ballet, c’est une bonne porte d’entrée. À condition de savoir où poser les yeux."
+    },
+    {
+      "_block": "titre",
+      "titre": "L’histoire en quatre phrases"
+    },
+    {
+      "_block": "texte",
+      "texte": "Un sorcier a changé la princesse Odette en cygne. Le prince Siegfried tombe amoureux d’elle. Au bal, on lui présente Odile, qui lui ressemble, et il se trompe. Selon les versions, la fin est tragique ou heureuse."
+    },
+    {
+      "_block": "titre",
+      "titre": "1. Cherche les deux cygnes"
+    },
+    {
+      "_block": "texte",
+      "texte": "Odette, le cygne blanc, et Odile, le cygne noir, sont le plus souvent dansées par la même personne. Regarde ce qui change entre les deux : les bras, le regard, la vitesse. C’est là que se joue le rôle."
+    },
+    {
+      "_block": "titre",
+      "titre": "2. Regarde le groupe, pas seulement les solistes"
+    },
+    {
+      "_block": "texte",
+      "texte": "Dans les scènes au bord du lac, des danseuses bougent ensemble comme un seul corps. Choisis-en une et suis-la une minute. Tu verras tout le travail caché derrière cette impression de calme."
+    },
+    {
+      "_block": "titre",
+      "titre": "3. Repère le plié"
+    },
+    {
+      "_block": "texte",
+      "texte": "Avant chaque saut, et à chaque réception, les genoux plient. C’est le premier geste qu’on apprend en danse classique, et tu peux l’essayer chez toi en trois minutes."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Essayer le plié",
+      "lien": "/mouvements/plie/"
+    },
+    {
+      "_block": "titre",
+      "titre": "Toutes les versions ne se ressemblent pas"
+    },
+    {
+      "_block": "texte",
+      "texte": "Le ballet est créé à Moscou en 1877. La plupart des compagnies suivent aujourd’hui la version de Marius Petipa et Lev Ivanov, montée à Saint-Pétersbourg en 1895. D’autres la réinventent, comme le Ballet Preljocaj, à l’affiche en région parisienne en ce moment.\n\nAvant de prendre ta place, vérifie deux choses : le nom de la compagnie, et si la musique est jouée par un orchestre ou enregistrée."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Trouver une date près de chez toi",
+      "lien": "/danse/#vois"
+    }
+  ],
+  "sources": [
+    {
+      "media": "OpenAgenda, relevé du 22 décembre 2026",
+      "lien": "https://openagenda.com/"
+    },
+    {
+      "media": "Wikipedia, Swan Lake",
+      "lien": "https://en.wikipedia.org/wiki/Swan_Lake"
+    }
+  ]
+}

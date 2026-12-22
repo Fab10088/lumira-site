@@ -1,0 +1,60 @@
+{
+  "titre": "L’équilibre sur les mains",
+  "discipline": "Cirque",
+  "style": "Calisthénie",
+  "date": "2026-12-19",
+  "publier": true,
+  "accroche": "Le monde à l’envers, face au mur. La façon la plus progressive d’apprivoiser l’équilibre.",
+  "niveau": "Intermédiaire",
+  "duree": "10 min",
+  "figure": "atr",
+  "video_lien": "",
+  "video_fichier": "",
+  "video_affiche": "",
+  "origine": "Gymnastique",
+  "comprendre": "On retrouve l’équilibre sur les mains en gymnastique, en breaking et en calisthénie. La forme cherchée est souvent la même : un corps d’un seul bloc, des mains jusqu’aux orteils.\n\nC’est le hollow body, mais debout sur les mains. Travaille l’un, et l’autre devient plus facile.",
+  "reperes": [
+    {
+      "annee": "1811",
+      "texte": "Jahn ouvre à Berlin un terrain de gymnastique en plein air."
+    },
+    {
+      "annee": "1896",
+      "texte": "La gymnastique est aux premiers Jeux olympiques modernes."
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Planche, pieds au mur",
+      "texte": "Mains au sol sous les épaules, doigts bien écartés, pieds contre le mur."
+    },
+    {
+      "titre": "Marche sur le mur",
+      "texte": "Monte un pied, puis l’autre. Repousse le sol avec les bras tendus."
+    },
+    {
+      "titre": "Rapproche les mains",
+      "texte": "Petits pas de mains vers le mur. Arrête-toi dès que tu ne te sens plus stable."
+    },
+    {
+      "titre": "Aligne-toi",
+      "texte": "Ventre serré, jambes jointes, orteils qui effleurent le mur. Redescends par le même chemin."
+    }
+  ],
+  "erreur": "S’écraser contre le mur. Garde le poids dans les mains : le mur ne sert que de repère.",
+  "conseil": "Garde de la force pour redescendre. La série s’arrête avant la fatigue, pas après.",
+  "conseil_auteur": "",
+  "securite": "Espace dégagé, sol non glissant, quelqu’un à côté pour les premières fois. À éviter en cas de douleur au poignet ou à l’épaule, ou si un médecin te déconseille la tête en bas.",
+  "metier": "Tu veux filmer tes figures et en vivre ? Regarde d’abord ce que tu as le droit de publier.",
+  "metier_lien": "/business/filmer-et-publier-de-la-danse/",
+  "sources": [
+    {
+      "media": "Wikipedia, Friedrich Ludwig Jahn",
+      "lien": "https://en.wikipedia.org/wiki/Friedrich_Ludwig_Jahn"
+    },
+    {
+      "media": "Breaking Muscle, Handstand against the wall",
+      "lien": "https://breakingmuscle.com/learn/how-to-work-up-to-a-handstand-against-the-wall"
+    }
+  ]
+}

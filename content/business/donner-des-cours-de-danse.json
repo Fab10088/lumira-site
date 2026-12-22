@@ -1,0 +1,41 @@
+{
+  "titre": "Donner des cours de danse : quand faut-il un diplôme ?",
+  "categorie": "Enseigner",
+  "date": "2026-12-22",
+  "auteur": "Fabio Bedek",
+  "introduction": "Classique, contemporain, jazz : pour ces trois danses, la loi impose un diplôme. Pour les autres, non. Voici la règle en deux minutes.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "titre",
+      "titre": "Trois danses sont réglementées"
+    },
+    {
+      "_block": "texte",
+      "texte": "Depuis la loi du 10 juillet 1989, le diplôme d’État de professeur de danse est obligatoire pour enseigner la danse classique, contemporaine ou jazz contre rémunération.\n\nDes équivalences et des dispenses existent, par exemple pour une expérience confirmée. Elles se demandent au ministère de la Culture."
+    },
+    {
+      "_block": "titre",
+      "titre": "Et le hip-hop, la salsa, le breaking ?"
+    },
+    {
+      "_block": "texte",
+      "texte": "Le diplôme d’État n’existe que pour ces trois disciplines. Les autres danses ne sont donc pas soumises à cette obligation.\n\nUn projet de diplôme pour le hip-hop revient régulièrement dans le débat public. Vérifie où il en est avant de te lancer."
+    },
+    {
+      "_block": "titre",
+      "titre": "Avant ton premier cours payé"
+    },
+    {
+      "_block": "texte",
+      "texte": "Vérifie trois choses : ton statut (salarié d’une école ou indépendant), ton assurance, et les règles du lieu où tu donnes cours.\n\nLa règle peut changer, et cet article ne remplace pas un conseil juridique. La DRAC de ta région répond aux questions sur le diplôme."
+    },
+    {
+      "_block": "bouton",
+      "texte": "La règle, sur le site du ministère de la Culture",
+      "lien": "https://www.culture.gouv.fr/regions/drac-normandie/aides-et-demarches/aide-et-demarche-pour-l-examen-d-aptitude-technique-au-diplome-d-etat-de-professeur-de-danse/enseignement-de-la-danse-reglementation2"
+    }
+  ]
+}

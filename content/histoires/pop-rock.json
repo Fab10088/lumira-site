@@ -1,0 +1,151 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire du pop rock",
+  "discipline": "Musique",
+  "parent": "musique",
+  "ordre": 1,
+  "accroche": "Une guitare branchée, un refrain qu’on retient : huit moments d’une musique faite pour être reprise en chœur.",
+  "chapitres": [
+    {
+      "annee": "1945",
+      "titre": "Une femme, une guitare électrique",
+      "texte": "Sister Rosetta Tharpe chante du gospel et joue de la guitare électrique. En 1945, « Strange Things Happening Every Day » entre dans les classements.\n\nOn oublie souvent son nom. Beaucoup la considèrent pourtant comme une pionnière du rock.",
+      "retenir": "Le rock commence aussi à l’église, et avec une femme.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Sister Rosetta Tharpe",
+          "lien": "https://en.wikipedia.org/wiki/Sister_Rosetta_Tharpe"
+        }
+      ]
+    },
+    {
+      "annee": "1954 à 1958",
+      "titre": "Le rock trouve son visage",
+      "texte": "En 1954, Elvis Presley enregistre « That’s All Right », un blues d’Arthur Crudup. En 1958, Chuck Berry écrit et chante « Johnny B. Goode », l’histoire d’un garçon qui joue de la guitare.",
+      "retenir": "Le rock vient du blues : garde ces deux noms en tête, Crudup et Berry.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, That's All Right",
+          "lien": "https://en.wikipedia.org/wiki/That's_All_Right"
+        },
+        {
+          "media": "Wikipedia, Johnny B. Goode",
+          "lien": "https://en.wikipedia.org/wiki/Johnny_B._Goode"
+        }
+      ]
+    },
+    {
+      "annee": "1964",
+      "titre": "La pop devient un raz-de-marée",
+      "texte": "Le 9 février 1964, les Beatles passent à la télévision américaine. Plus de 73 millions de personnes regardent. Beaucoup de jeunes voudront ensuite monter un groupe.",
+      "retenir": "Un passage télé peut changer une génération.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, The Beatles on The Ed Sullivan Show",
+          "lien": "https://en.wikipedia.org/wiki/The_Beatles_on_The_Ed_Sullivan_Show"
+        }
+      ]
+    },
+    {
+      "annee": "1967",
+      "titre": "Le studio devient un instrument",
+      "texte": "Avec « Sgt. Pepper’s Lonely Hearts Club Band », les Beatles pensent l’album comme une œuvre entière, et plus comme une suite de chansons.",
+      "retenir": "On ne capte plus seulement un concert : on construit un son.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Sgt. Pepper's Lonely Hearts Club Band",
+          "lien": "https://en.wikipedia.org/wiki/Sgt._Pepper's_Lonely_Hearts_Club_Band"
+        }
+      ]
+    },
+    {
+      "annee": "1976 à 1986",
+      "titre": "En France, Téléphone décroche",
+      "texte": "Le groupe naît à Paris le 12 novembre 1976. En dix ans, il donne plus de 470 concerts et sort cinq albums, avant de se séparer en 1986.",
+      "retenir": "Le rock chanté en français peut remplir les salles.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Téléphone",
+          "lien": "https://fr.wikipedia.org/wiki/T%C3%A9l%C3%A9phone_(groupe)"
+        }
+      ]
+    },
+    {
+      "annee": "1981",
+      "titre": "On regarde la musique",
+      "texte": "Le 1er août 1981, la chaîne américaine MTV commence à diffuser des clips. Le premier s’appelle « Video Killed the Radio Star ». L’image d’un groupe compte désormais autant que son refrain.",
+      "retenir": "Le clip est l’ancêtre de nos vidéos courtes.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, MTV",
+          "lien": "https://en.wikipedia.org/wiki/MTV"
+        }
+      ]
+    },
+    {
+      "annee": "1985",
+      "titre": "Le stade chante",
+      "texte": "Le 13 juillet 1985, Queen a 21 minutes au Live Aid, à Wembley. Freddie Mercury lance une phrase, et le stade la lui renvoie.",
+      "retenir": "Le public est le cinquième musicien.",
+      "mouvement": "souffle",
+      "sources": [
+        {
+          "media": "Wikipedia, Queen at Live Aid",
+          "lien": "https://en.wikipedia.org/wiki/Queen_at_Live_Aid"
+        }
+      ]
+    },
+    {
+      "annee": "1991",
+      "titre": "Le son se salit",
+      "texte": "Le 24 septembre 1991, Nirvana sort « Nevermind ». Des guitares saturées, une voix qui craque, et des mélodies de chansons pop. L’album atteint la première place américaine début 1992.",
+      "retenir": "Pop et rock se disputent souvent, et finissent toujours par se retrouver.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Nevermind",
+          "lien": "https://en.wikipedia.org/wiki/Nevermind"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qui chante « Strange Things Happening Every Day » en 1945 ?",
+      "choix": [
+        "Sister Rosetta Tharpe",
+        "Chuck Berry",
+        "Elvis Presley"
+      ],
+      "reponse": "Sister Rosetta Tharpe",
+      "explication": "Elle jouait déjà de la guitare électrique."
+    },
+    {
+      "question": "Qui a écrit « Johnny B. Goode » ?",
+      "choix": [
+        "Chuck Berry",
+        "Les Beatles",
+        "Freddie Mercury"
+      ],
+      "reponse": "Chuck Berry",
+      "explication": "En 1958."
+    },
+    {
+      "question": "Combien de concerts Téléphone donne-t-il en dix ans ?",
+      "choix": [
+        "Plus de 470",
+        "Environ 50",
+        "Plus de 3 000"
+      ],
+      "reponse": "Plus de 470",
+      "explication": "Entre 1976 et 1986."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "titre": "L’histoire de la calisthénie",
+  "discipline": "Cirque",
+  "ordre": 2,
+  "publier": true,
+  "accroche": "Beauté et force : le mot dit déjà tout. Comment s’entraîner avec son seul corps est passé des Grecs aux barres de ton quartier.",
+  "note": "Cette histoire suit surtout l’Europe et l’Amérique. Les autres traditions méritent leurs propres chapitres.",
+  "chapitres": [
+    {
+      "annee": "Antiquité",
+      "titre": "S’entraîner au gymnase",
+      "texte": "En Grèce, le gymnase est le lieu où se préparent les concurrents des jeux publics. Son nom vient de gymnos, « nu » : on s’y entraîne sans vêtements.",
+      "retenir": "Le mot « gymnastique » vient de là.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Gymnasium",
+          "lien": "https://en.wikipedia.org/wiki/Gymnasium_(ancient_Greece)"
+        }
+      ]
+    },
+    {
+      "annee": "VIe siècle avant notre ère",
+      "titre": "Milon et le veau",
+      "texte": "Milon de Crotone, lutteur six fois vainqueur à Olympie, aurait porté un veau sur ses épaules chaque jour. L’animal grandissait, et lui devenait plus fort.\n\nC’est une légende. Mais l’idée est restée.",
+      "retenir": "Progresser, c’est ajouter un peu de difficulté à la fois.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Milo of Croton",
+          "lien": "https://en.wikipedia.org/wiki/Milo_of_Croton"
+        }
+      ]
+    },
+    {
+      "annee": "1811",
+      "titre": "Des barres en plein air",
+      "texte": "À Berlin, Friedrich Ludwig Jahn ouvre un terrain de gymnastique en plein air. On lui attribue les barres parallèles, la barre fixe et les anneaux.\n\nSon projet est aussi politique et nationaliste. Le lieu ferme en 1819.",
+      "retenir": "Le parc à barres d’aujourd’hui a un ancêtre de plus de deux cents ans.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Friedrich Ludwig Jahn",
+          "lien": "https://en.wikipedia.org/wiki/Friedrich_Ludwig_Jahn"
+        }
+      ]
+    },
+    {
+      "annee": "1817",
+      "titre": "Un gymnase à Paris",
+      "texte": "Francisco Amorós, venu d’Espagne, ouvre un gymnase à Paris en 1817, puis un autre en 1820, pour les militaires et pour la population.",
+      "retenir": "La gymnastique sort peu à peu de l’armée.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Francisco Amorós",
+          "lien": "https://en.wikipedia.org/wiki/Francisco_Amor%C3%B3s"
+        }
+      ]
+    },
+    {
+      "annee": "XIXe siècle",
+      "titre": "La force et la beauté, en musique",
+      "texte": "Le mot calisthénie réunit deux mots grecs : kallos, la beauté, et sthenos, la force.\n\nAux États-Unis, l’enseignante Catharine Beecher met au point un programme de calisthénie pour les femmes, à faire en musique. Elle défend l’exercice quotidien, mais aussi une vision très traditionnelle de leur rôle.",
+      "retenir": "Dès le départ, le mouvement compte autant que la force.",
+      "mouvement": "hollow-body",
+      "sources": [
+        {
+          "media": "Wikipedia, Calisthenics",
+          "lien": "https://en.wikipedia.org/wiki/Calisthenics"
+        },
+        {
+          "media": "Wikipedia, Catharine Beecher",
+          "lien": "https://en.wikipedia.org/wiki/Catharine_Beecher"
+        }
+      ]
+    },
+    {
+      "annee": "1896",
+      "titre": "La gymnastique aux Jeux",
+      "texte": "Aux premiers Jeux olympiques modernes, à Athènes, huit épreuves de gymnastique sont au programme. Toutes sont réservées aux hommes.",
+      "retenir": "La gymnastique est olympique dès la première édition.",
+      "mouvement": "equilibre-face-au-mur",
+      "sources": [
+        {
+          "media": "Wikipedia, Gymnastics at the 1896 Summer Olympics",
+          "lien": "https://en.wikipedia.org/wiki/Gymnastics_at_the_1896_Summer_Olympics"
+        }
+      ]
+    },
+    {
+      "annee": "Depuis 2005",
+      "titre": "Le quartier devient une salle",
+      "texte": "YouTube arrive en 2005. Des groupes filment leurs figures sur les barres des parcs, et leurs vidéos cumulent des dizaines de millions de vues.\n\nLe street workout a maintenant sa fédération, installée à Riga, et ses championnats : des enchaînements chronométrés, devant des juges.",
+      "retenir": "Une barre, un téléphone, et une discipline fait le tour du monde.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Street workout",
+          "lien": "https://en.wikipedia.org/wiki/Street_workout"
+        },
+        {
+          "media": "Wikipedia, Calisthenics",
+          "lien": "https://en.wikipedia.org/wiki/Calisthenics"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Que veut dire « calisthénie » ?",
+      "choix": [
+        "Beauté et force",
+        "Course et saut",
+        "Corps et esprit"
+      ],
+      "reponse": "Beauté et force",
+      "explication": "Du grec kallos et sthenos."
+    },
+    {
+      "question": "Où Jahn ouvre-t-il son terrain de gymnastique en 1811 ?",
+      "choix": [
+        "À Berlin",
+        "À Paris",
+        "À Athènes"
+      ],
+      "reponse": "À Berlin",
+      "explication": "En plein air, dans le parc de la Hasenheide."
+    },
+    {
+      "question": "Que retient-on de la légende de Milon ?",
+      "choix": [
+        "Augmenter la difficulté peu à peu",
+        "Porter très lourd dès le premier jour",
+        "S’entraîner une fois par mois"
+      ],
+      "reponse": "Augmenter la difficulté peu à peu",
+      "explication": "Le veau grandit un peu chaque jour, et Milon avec lui."
+    }
+  ],
+  "parent": "cirque"
+}

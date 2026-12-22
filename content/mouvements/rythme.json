@@ -1,0 +1,60 @@
+{
+  "titre": "Le rythme dans le corps",
+  "discipline": "Musique",
+  "style": "Solfège",
+  "date": "2026-12-21",
+  "publier": true,
+  "accroche": "Noire, blanche, croche : avant de les lire, fais-les avec tes pieds et tes mains.",
+  "niveau": "Débutant",
+  "duree": "5 min",
+  "figure": "rythme",
+  "video_lien": "",
+  "video_fichier": "",
+  "video_affiche": "",
+  "origine": "Première leçon de solfège",
+  "comprendre": "Le solfège fait souvent peur parce qu’on commence par le papier. Commence par ton corps.\n\nLa pulsation, c’est le battement régulier qui te fait bouger la tête. Les notes disent seulement combien de temps dure un son par rapport à elle. Quand la noire vaut un temps, la blanche en vaut deux, et la croche un demi.",
+  "reperes": [
+    {
+      "annee": "1 temps",
+      "texte": "La noire. Un pas, un son."
+    },
+    {
+      "annee": "2 temps",
+      "texte": "La blanche. Deux pas, un son."
+    },
+    {
+      "annee": "½ temps",
+      "texte": "La croche. Un pas, deux sons."
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Marche sur place",
+      "texte": "Un pas par seconde environ, toujours pareil. Compte à voix haute : un, deux, trois, quatre."
+    },
+    {
+      "titre": "Les noires",
+      "texte": "Frappe dans tes mains à chaque pas. Un, deux, trois, quatre."
+    },
+    {
+      "titre": "Les blanches",
+      "texte": "Frappe une fois tous les deux pas : sur un et sur trois. Laisse durer."
+    },
+    {
+      "titre": "Les croches",
+      "texte": "Frappe deux fois par pas, bien égales. Dis : un-et, deux-et, trois-et, quatre-et."
+    }
+  ],
+  "erreur": "Accélérer les pieds quand les mains vont plus vite. Les pieds sont ton horloge : ils ne changent jamais.",
+  "conseil": "Mets une chanson que tu aimes, trouve la pulsation, puis enchaîne quatre noires, deux blanches et huit croches.",
+  "conseil_auteur": "",
+  "securite": "",
+  "metier": "",
+  "metier_lien": "",
+  "sources": [
+    {
+      "media": "Wikipedia, Note value",
+      "lien": "https://en.wikipedia.org/wiki/Note_value"
+    }
+  ]
+}

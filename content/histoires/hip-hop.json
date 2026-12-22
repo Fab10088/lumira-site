@@ -1,0 +1,142 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire de la danse hip-hop",
+  "discipline": "Danse",
+  "parent": "danse",
+  "ordre": 1,
+  "accroche": "Des fêtes du Bronx aux grandes scènes françaises : sept moments d’une danse née sans école.",
+  "chapitres": [
+    {
+      "annee": "Années 1970",
+      "titre": "Une erreur devient un style",
+      "texte": "À Los Angeles, Don Campbell n’arrive pas à faire un pas à la mode. Il bloque son mouvement en plein milieu. Le geste plaît : c’est le locking.",
+      "retenir": "Rater avec style, c’est parfois inventer.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Locking",
+          "lien": "https://en.wikipedia.org/wiki/Locking_(dance)"
+        }
+      ]
+    },
+    {
+      "annee": "1973",
+      "titre": "Le break, au bon moment",
+      "texte": "Le 11 août 1973, dans le Bronx, DJ Kool Herc prolonge la partie du disque où il ne reste que le rythme. Les danseurs s’en emparent. On les appellera les breakers.",
+      "retenir": "La danse suit le disque, et le disque suit les danseurs.",
+      "mouvement": "pas-indien",
+      "sources": [
+        {
+          "media": "Wikipedia, DJ Kool Herc",
+          "lien": "https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+        }
+      ]
+    },
+    {
+      "annee": "1977",
+      "titre": "Les groupes s’organisent",
+      "texte": "À New York, Jimmy Dee et Jimmy Lee fondent la première version du Rock Steady Crew. En Californie, le popping se développe à la même époque : des contractions très brèves, au rythme de la musique.",
+      "retenir": "Breaking, locking, popping : trois styles, trois histoires.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Rock Steady Crew",
+          "lien": "https://en.wikipedia.org/wiki/Rock_Steady_Crew"
+        },
+        {
+          "media": "Wikipedia, Popping",
+          "lien": "https://en.wikipedia.org/wiki/Popping"
+        }
+      ]
+    },
+    {
+      "annee": "1984",
+      "titre": "Le dimanche, sur TF1",
+      "texte": "En France, l’émission H.I.P. H.O.P., présentée par Sidney, montre la danse et le rap à la télévision. Elle ne dure qu’un an. Beaucoup de jeunes s’y mettent devant leur poste.",
+      "retenir": "La France adopte le hip-hop très tôt.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, H.I.P. H.O.P.",
+          "lien": "https://fr.wikipedia.org/wiki/H.I.P._H.O.P."
+        }
+      ]
+    },
+    {
+      "annee": "1990",
+      "titre": "Le battle devient un rendez-vous",
+      "texte": "Le Battle of the Year démarre en 1990, avec de simples démonstrations. Les affrontements entre équipes viendront ensuite. La finale mondiale s’est installée à Montpellier.",
+      "retenir": "On ne se bat pas contre l’autre : on lui répond.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Battle of the Year",
+          "lien": "https://en.wikipedia.org/wiki/Battle_of_the_Year"
+        }
+      ]
+    },
+    {
+      "annee": "1996",
+      "titre": "Du cercle au théâtre",
+      "texte": "Mourad Merzouki, formé au cirque et aux arts martiaux, crée la compagnie Käfig. Elle fait entrer le hip-hop dans les grands théâtres, en France et dans des dizaines de pays.",
+      "retenir": "Cirque et danse se nourrissent l’un l’autre.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Mourad Merzouki",
+          "lien": "https://fr.wikipedia.org/wiki/Mourad_Merzouki"
+        }
+      ]
+    },
+    {
+      "annee": "2002 à 2024",
+      "titre": "Debout, puis olympique",
+      "texte": "En 2002, Bruce Ykanji crée Juste Debout, consacré aux danses hip-hop qui se pratiquent debout. En août 2024, le breaking est aux Jeux olympiques de Paris.",
+      "retenir": "Une danse de rue peut aller partout sans perdre son cercle.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Juste Debout",
+          "lien": "https://fr.wikipedia.org/wiki/Juste_Debout"
+        },
+        {
+          "media": "Wikipedia, Breaking at the 2024 Summer Olympics",
+          "lien": "https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Comment naît le locking ?",
+      "choix": [
+        "D’un pas raté",
+        "D’un ballet",
+        "D’un jeu vidéo"
+      ],
+      "reponse": "D’un pas raté",
+      "explication": "Don Campbell bloquait son mouvement, et le public a aimé."
+    },
+    {
+      "question": "Qui présente H.I.P. H.O.P. sur TF1 en 1984 ?",
+      "choix": [
+        "Sidney",
+        "Bruce Ykanji",
+        "Mourad Merzouki"
+      ],
+      "reponse": "Sidney",
+      "explication": "Il venait de la radio."
+    },
+    {
+      "question": "À quoi est consacré Juste Debout ?",
+      "choix": [
+        "Aux danses hip-hop debout",
+        "Au breaking au sol",
+        "À la danse classique"
+      ],
+      "reponse": "Aux danses hip-hop debout",
+      "explication": "D’où son nom."
+    }
+  ]
+}

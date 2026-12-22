@@ -1,0 +1,142 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire du cirque",
+  "discipline": "Cirque",
+  "parent": "",
+  "ordre": 3,
+  "accroche": "D’un manège à chevaux de Londres aux acrobates d’aujourd’hui : comment une piste ronde a fait le tour du monde.",
+  "chapitres": [
+    {
+      "annee": "1768",
+      "titre": "Tout commence avec un cheval",
+      "texte": "Le 4 avril 1768, à Londres, Philip Astley et sa femme Patty présentent des exercices à cheval devant un public. Ils tournent en rond : c’est plus facile de tenir debout sur un cheval qui galope en cercle.\n\nLa piste ronde vient de là. Elle finira par se fixer à 13 mètres de diamètre, la taille encore utilisée aujourd’hui.",
+      "retenir": "La forme de la piste a été décidée par le cheval.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Philip Astley",
+          "lien": "https://en.wikipedia.org/wiki/Philip_Astley"
+        },
+        {
+          "media": "BnF et CNAC, Arts du cirque",
+          "lien": "https://cirque-cnac.bnf.fr/en/acrobatics/equestrian/origins"
+        }
+      ]
+    },
+    {
+      "annee": "1770",
+      "titre": "Les acrobates remplissent les pauses",
+      "texte": "Entre deux numéros équestres, il faut occuper le public. Astley engage des acrobates, des funambules, des jongleurs et un clown.\n\nCe qui servait de bouche-trou deviendra le cœur du cirque.",
+      "retenir": "Le mélange des arts est la vraie invention d’Astley.",
+      "mouvement": "equilibre-face-au-mur",
+      "sources": [
+        {
+          "media": "Wikipedia, Philip Astley",
+          "lien": "https://en.wikipedia.org/wiki/Philip_Astley"
+        }
+      ]
+    },
+    {
+      "annee": "1793",
+      "titre": "Paris adopte la piste",
+      "texte": "Astley avait aussi ouvert un manège à Paris. Quand il doit quitter la France, l’écuyer italien Antonio Franconi s’y installe. Sa famille dirigera ensuite plusieurs cirques parisiens.",
+      "retenir": "Le cirque devient une affaire de familles.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Antonio Franconi",
+          "lien": "https://fr.wikipedia.org/wiki/Antonio_Franconi"
+        }
+      ]
+    },
+    {
+      "annee": "1852",
+      "titre": "Un palais pour le cirque",
+      "texte": "À Paris, l’architecte Jacques Hittorff construit le cirque Napoléon. Il existe toujours, sous le nom de Cirque d’Hiver, et appartient à la famille Bouglione depuis 1934.",
+      "retenir": "Avant le chapiteau de nos souvenirs, le cirque avait aussi ses bâtiments en dur.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Cirque d'Hiver",
+          "lien": "https://fr.wikipedia.org/wiki/Cirque_d'Hiver_(Paris)"
+        }
+      ]
+    },
+    {
+      "annee": "1859",
+      "titre": "Un homme s’envole",
+      "texte": "Le 12 novembre 1859, dans ce même cirque, Jules Léotard passe d’un trapèze à l’autre. C’est le premier numéro de trapèze volant.\n\nIl s’était entraîné au-dessus d’une piscine. Le vêtement qu’il portait a gardé son nom en anglais : leotard.",
+      "retenir": "Il cherchait la grâce plus que la peur.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Jules Léotard",
+          "lien": "https://en.wikipedia.org/wiki/Jules_L%C3%A9otard"
+        }
+      ]
+    },
+    {
+      "annee": "1974",
+      "titre": "Le cirque ouvre ses écoles",
+      "texte": "Jusque-là, on apprenait surtout en famille. En 1974, Annie Fratellini et Pierre Étaix créent à Paris une école de cirque destinée à tout le monde.",
+      "retenir": "On peut désormais devenir artiste de cirque sans être né dedans.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Annie Fratellini",
+          "lien": "https://fr.wikipedia.org/wiki/Annie_Fratellini"
+        }
+      ]
+    },
+    {
+      "annee": "Depuis les années 1970",
+      "titre": "Le nouveau cirque raconte des histoires",
+      "texte": "En France, des troupes comme Archaos ou le Cirque Plume mêlent acrobatie, théâtre et musique. Le numéro ne suffit plus : il doit raconter quelque chose.\n\nAu même moment, des compagnies naissent aux États-Unis, en Australie et au Québec, dont le Cirque du Soleil.",
+      "retenir": "Le corps remplace peu à peu l’animal au centre de la piste.",
+      "mouvement": "hollow-body",
+      "sources": [
+        {
+          "media": "Wikipedia, Nouveau cirque",
+          "lien": "https://fr.wikipedia.org/wiki/Nouveau_cirque"
+        },
+        {
+          "media": "Wikipedia, Contemporary circus",
+          "lien": "https://en.wikipedia.org/wiki/Contemporary_circus"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Pourquoi la piste est-elle ronde ?",
+      "choix": [
+        "Pour les chevaux",
+        "Pour les clowns",
+        "Pour le chapiteau"
+      ],
+      "reponse": "Pour les chevaux",
+      "explication": "Il est plus facile de tenir debout sur un cheval qui tourne."
+    },
+    {
+      "question": "Que fait Jules Léotard en 1859 ?",
+      "choix": [
+        "Le premier trapèze volant",
+        "Le premier numéro de clown",
+        "La première école de cirque"
+      ],
+      "reponse": "Le premier trapèze volant",
+      "explication": "C’était au cirque Napoléon, l’actuel Cirque d’Hiver."
+    },
+    {
+      "question": "Qu’est-ce qui change en 1974 ?",
+      "choix": [
+        "Une école de cirque ouvre à tous",
+        "Les chevaux disparaissent",
+        "La piste devient carrée"
+      ],
+      "reponse": "Une école de cirque ouvre à tous",
+      "explication": "Elle est créée par Annie Fratellini et Pierre Étaix."
+    }
+  ]
+}

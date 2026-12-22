@@ -1,0 +1,19 @@
+{
+  "publier": true,
+  "horaires": "15 h à 19 h",
+  "tarif": "9 € ou 13 € en ligne, 16 € sur place",
+  "partenaire": false,
+  "verifie_le": "2026-12-22",
+  "titre": "Open Breaking France",
+  "discipline": "Danse",
+  "debut": "2027-02-07",
+  "fin": "2027-02-07",
+  "lieu": "L’Aéronef",
+  "adresse": "168 avenue Willy-Brandt, 59777 Lille",
+  "ville": "Lille",
+  "latitude": 50.637,
+  "longitude": 3.075,
+  "description": "La qualification française pour l’Open Breaking de Dubaï. Les breakeurs improvisent sur un groupe qui joue en direct.",
+  "lien_billets": "https://flow.lille.fr/open-breaking-france-hip-open-dance-2027",
+  "lien_nom": "Le Flow, Lille"
+}

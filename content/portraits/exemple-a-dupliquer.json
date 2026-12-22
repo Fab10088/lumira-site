@@ -1,0 +1,36 @@
+{
+  "nom": "Prénom Nom (exemple)",
+  "role": "Breakeuse et professeure",
+  "discipline": "Danse",
+  "ville": "Lyon",
+  "date": "2026-12-22",
+  "publier": false,
+  "accord": true,
+  "geste": "Le top rock",
+  "phrase": "Exemple : une phrase courte de la personne, dite devant la caméra.",
+  "video_fichier": "",
+  "video_lien": "",
+  "video_affiche": "",
+  "image": "/media/portrait.jpg",
+  "questions": [
+    {
+      "question": "Quel geste nous montres-tu ?",
+      "reponse": "Exemple de réponse."
+    },
+    {
+      "question": "Quelle erreur vois-tu le plus souvent ?",
+      "reponse": "Exemple de réponse."
+    },
+    {
+      "question": "Comment en vis-tu aujourd’hui ?",
+      "reponse": "Exemple de réponse."
+    }
+  ],
+  "mouvement": "pas-indien",
+  "liens": [
+    {
+      "nom": "Instagram",
+      "lien": "https://instagram.com/lumiramedia_"
+    }
+  ]
+}

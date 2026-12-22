@@ -1,0 +1,172 @@
+{
+  "titre": "L’histoire du chant",
+  "discipline": "Musique",
+  "ordre": 2,
+  "publier": true,
+  "accroche": "D’une chanson gravée dans la pierre au pop rock dans les stades : comment la voix a trouvé sa place.",
+  "note": "Cette histoire suit surtout l’Europe et l’Amérique. Les autres traditions méritent leurs propres chapitres.",
+  "chapitres": [
+    {
+      "annee": "Antiquité",
+      "titre": "La plus vieille chanson complète",
+      "texte": "Une stèle grecque porte l’épitaphe de Seikilos : quelques lignes à chanter, avec leur mélodie. C’est la plus ancienne composition complète qui nous soit parvenue.",
+      "retenir": "On sait encore la chanter aujourd’hui.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Seikilos epitaph",
+          "lien": "https://en.wikipedia.org/wiki/Seikilos_epitaph"
+        }
+      ]
+    },
+    {
+      "annee": "XIe siècle",
+      "titre": "Des lignes pour retenir les sons",
+      "texte": "Les moines apprennent des centaines de chants par cœur. Guido d’Arezzo, moine italien, cherche plus rapide. Il développe la notation sur des lignes, ancêtre de notre portée.\n\nOn peut enfin chanter juste un air qu’on n’a jamais entendu.",
+      "retenir": "La portée est d’abord un outil pour apprendre plus vite.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Guido of Arezzo",
+          "lien": "https://en.wikipedia.org/wiki/Guido_of_Arezzo"
+        }
+      ]
+    },
+    {
+      "annee": "XIIe siècle",
+      "titre": "Hildegarde compose pour ses sœurs",
+      "texte": "Hildegarde de Bingen dirige un monastère en Allemagne. Elle écrit des chants sacrés : une seule ligne de voix, sans accompagnement noté.\n\nC’est l’une des rares personnes de cette époque dont on connaît à la fois les textes et la musique.",
+      "retenir": "Une voix seule suffit à remplir un lieu.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Hildegard of Bingen",
+          "lien": "https://en.wikipedia.org/wiki/Hildegard_of_Bingen"
+        }
+      ]
+    },
+    {
+      "annee": "1637",
+      "titre": "La voix doit porter jusqu’au fond",
+      "texte": "L’opéra public naît à Venise. Il faut passer au-dessus de l’orchestre, sans aucun micro. Les chanteurs développent la puissance, le souffle et l’agilité.",
+      "retenir": "La technique lyrique répond d’abord à un problème de salle.",
+      "mouvement": "souffle",
+      "sources": [
+        {
+          "media": "Wikipedia, Teatro San Cassiano",
+          "lien": "https://en.wikipedia.org/wiki/Teatro_San_Cassiano"
+        }
+      ]
+    },
+    {
+      "annee": "XVIIe au XIXe siècle",
+      "titre": "Le prix d’une voix",
+      "texte": "En Italie, des garçons sont castrés avant la mue pour garder une voix aiguë. Certains deviennent célèbres. Beaucoup y perdent tout.\n\nEn 1878, le pape Léon XIII interdit d’en recruter de nouveaux dans l’Église. Alessandro Moreschi est le seul à avoir laissé des enregistrements en solo.",
+      "retenir": "Une beauté du passé peut reposer sur une violence.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Castrato",
+          "lien": "https://en.wikipedia.org/wiki/Castrato"
+        }
+      ]
+    },
+    {
+      "annee": "1840 à 1855",
+      "titre": "On regarde enfin à l’intérieur",
+      "texte": "Manuel García, professeur de chant, présente en 1840 un mémoire sur la voix à l’Académie des sciences. En 1854, il observe son propre larynx avec des miroirs.",
+      "retenir": "Le chant devient une technique qu’on peut expliquer et transmettre.",
+      "mouvement": "souffle",
+      "sources": [
+        {
+          "media": "Wikipedia, Manuel García",
+          "lien": "https://en.wikipedia.org/wiki/Manuel_Garc%C3%ADa_(baritone)"
+        }
+      ]
+    },
+    {
+      "annee": "Années 1920 et 1930",
+      "titre": "Le micro permet de chuchoter",
+      "texte": "Avant le micro, il fallait projeter jusqu’au dernier rang. Avec lui, les crooners chantent tout près, presque à l’oreille.\n\nÀ la même époque, Thomas A. Dorsey mêle le blues et la musique d’église, et contribue à faire naître le gospel moderne.",
+      "retenir": "Le micro n’amplifie pas seulement la voix : il invente un nouveau style.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Crooner",
+          "lien": "https://en.wikipedia.org/wiki/Crooner"
+        },
+        {
+          "media": "Wikipedia, Thomas A. Dorsey",
+          "lien": "https://en.wikipedia.org/wiki/Thomas_A._Dorsey"
+        }
+      ]
+    },
+    {
+      "annee": "1954 à 1985",
+      "titre": "Le pop rock : une voix, une foule",
+      "texte": "En juillet 1954, Elvis Presley enregistre That’s All Right, un blues d’Arthur Crudup. Le 9 février 1964, plus de 73 millions d’Américains regardent les Beatles à la télévision.\n\nLe 13 juillet 1985, au stade de Wembley, Queen joue 21 minutes au Live Aid. Freddie Mercury y fait chanter le stade avec lui.",
+      "retenir": "Le pop rock ne cherche pas la voix parfaite : il cherche celle qu’on reconnaît et qu’on reprend en chœur.",
+      "mouvement": "souffle",
+      "sources": [
+        {
+          "media": "Wikipedia, That's All Right",
+          "lien": "https://en.wikipedia.org/wiki/That's_All_Right"
+        },
+        {
+          "media": "Wikipedia, The Beatles on The Ed Sullivan Show",
+          "lien": "https://en.wikipedia.org/wiki/The_Beatles_on_The_Ed_Sullivan_Show"
+        },
+        {
+          "media": "Wikipedia, Queen at Live Aid",
+          "lien": "https://en.wikipedia.org/wiki/Queen_at_Live_Aid"
+        }
+      ]
+    },
+    {
+      "annee": "1998",
+      "titre": "La machine devient un effet",
+      "texte": "Dans Believe, Cher pousse l’Auto-Tune à fond. L’outil devait corriger discrètement les fausses notes. On l’entend, et c’est voulu.\n\nLe procédé sera beaucoup imité.",
+      "retenir": "Un outil devient un style quand quelqu’un ose mal s’en servir.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Believe",
+          "lien": "https://en.wikipedia.org/wiki/Believe_(Cher_song)"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Qu’est-ce que le micro a changé pour les crooners ?",
+      "choix": [
+        "Ils pouvaient chanter tout bas",
+        "Ils devaient chanter plus fort",
+        "Ils n’avaient plus besoin de musiciens"
+      ],
+      "reponse": "Ils pouvaient chanter tout bas",
+      "explication": "Le micro capte des sons doux et proches."
+    },
+    {
+      "question": "Pourquoi l’opéra a-t-il développé la puissance vocale ?",
+      "choix": [
+        "Il n’y avait pas de micro",
+        "Les textes étaient longs",
+        "Les salles étaient en plein air"
+      ],
+      "reponse": "Il n’y avait pas de micro",
+      "explication": "La voix devait passer au-dessus de l’orchestre."
+    },
+    {
+      "question": "Combien de temps dure le passage de Queen au Live Aid ?",
+      "choix": [
+        "21 minutes",
+        "2 heures",
+        "5 minutes"
+      ],
+      "reponse": "21 minutes",
+      "explication": "C’était à Wembley, le 13 juillet 1985."
+    }
+  ],
+  "parent": "musique"
+}

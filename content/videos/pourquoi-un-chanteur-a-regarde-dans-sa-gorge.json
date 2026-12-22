@@ -1,0 +1,27 @@
+{
+  "titre": "Il a regardé sa propre voix",
+  "format": "Le portrait",
+  "discipline": "Musique",
+  "date": "2026-12-23",
+  "publier": false,
+  "accroche": "Portrait du chant en une minute, avec un professeur, deux miroirs et un rayon de soleil.",
+  "video_fichier": "",
+  "video_lien": "",
+  "video_affiche": "",
+  "texte": "En 1854, Manuel García est professeur de chant. Il veut voir ce qui se passe quand il chante. Avec deux miroirs et la lumière du soleil, il observe sa propre gorge.\n\nLa voix n’est pas un don mystérieux. C’est un geste du corps, et il commence par le souffle.",
+  "mouvement": "souffle",
+  "sources": [
+    {
+      "media": "LITFL, Manuel García",
+      "lien": "https://litfl.com/manuel-garcia/"
+    },
+    {
+      "media": "Wikipedia, Manuel García",
+      "lien": "https://en.wikipedia.org/wiki/Manuel_Garc%C3%ADa_(baritone)"
+    },
+    {
+      "media": "Cours et fiches, respiration abdominale",
+      "lien": "https://cours-et-fiches.com/chanter/respiration-abdominale/"
+    }
+  ]
+}

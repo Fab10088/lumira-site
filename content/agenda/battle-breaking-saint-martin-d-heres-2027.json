@@ -1,0 +1,19 @@
+{
+  "publier": true,
+  "horaires": "20 h à 22 h",
+  "tarif": "12 à 17 €, réduit 10 à 14 €",
+  "partenaire": false,
+  "verifie_le": "2026-12-22",
+  "titre": "Battle Breaking",
+  "discipline": "Danse",
+  "debut": "2027-02-20",
+  "fin": "2027-02-20",
+  "lieu": "L’Heure bleue",
+  "adresse": "Rue Jean-Vilar, 38400 Saint-Martin-d’Hères",
+  "ville": "Saint-Martin-d’Hères",
+  "latitude": 45.172,
+  "longitude": 5.756,
+  "description": "Une soirée de battles près de Grenoble, dans le cadre du festival Hip-Hop Never Stop.",
+  "lien_billets": "https://culture.isere.fr/agenda/battle-breaking",
+  "lien_nom": "Isère Culture"
+}

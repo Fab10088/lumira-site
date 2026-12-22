@@ -1,0 +1,21 @@
+{
+  "surtitre": "Business",
+  "titre": "Du cours à la scène.",
+  "introduction": "Où apprendre, quoi aller voir, et comment en vivre.",
+  "offres_titre": "Travailler avec LUMIRA",
+  "offres_texte": "LUMIRA relie ceux qui apprennent, ceux qui enseignent et ceux qui programment. Tout contenu payé est signalé comme tel.",
+  "offres": [
+    {
+      "titre": "Écoles et studios",
+      "texte": "Un mouvement filmé chez vous, avec vos professeurs, et un lien vers vos cours."
+    },
+    {
+      "titre": "Salles et festivals",
+      "texte": "Votre date dans l’agenda, reliée au geste que le public verra sur scène."
+    },
+    {
+      "titre": "Artistes et coachs",
+      "texte": "Un portrait vidéo autour de votre geste, livré prêt à publier sur vos réseaux."
+    }
+  ]
+}

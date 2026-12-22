@@ -1,0 +1,193 @@
+{
+  "titre": "L’histoire de la musique",
+  "discipline": "Musique",
+  "parent": "",
+  "ordre": 1,
+  "publier": true,
+  "accroche": "D’une flûte en os à ton téléphone : dix inventions qui ont changé notre façon de jouer et d’écouter.",
+  "note": "Cette histoire suit surtout l’Europe et l’Amérique. Les danses et musiques d’Afrique, d’Inde et d’Asie méritent leurs propres chapitres : ils viendront.",
+  "chapitres": [
+    {
+      "annee": "Il y a environ 40 000 ans",
+      "titre": "Une flûte dans une grotte",
+      "texte": "Dans le sud de l’Allemagne, des archéologues ont retrouvé des flûtes vieilles d’environ 35 000 à 43 000 ans. L’une d’elles vient de la grotte de Hohle Fels.\n\nIl fallait choisir l’os, le percer, l’accorder à l’oreille. Quelqu’un a pris ce temps.",
+      "retenir": "La musique accompagne notre espèce depuis très longtemps.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Paleolithic flute",
+          "lien": "https://en.wikipedia.org/wiki/Paleolithic_flute"
+        }
+      ]
+    },
+    {
+      "annee": "Antiquité",
+      "titre": "La plus vieille chanson complète",
+      "texte": "À Ougarit, dans l’actuelle Syrie, des tablettes d’argile d’environ 1400 avant notre ère gardent la trace d’hymnes.\n\nBien plus tard, une stèle grecque nous transmet l’épitaphe de Seikilos : quelques lignes, avec leur mélodie. C’est la plus ancienne composition complète qui nous soit parvenue.",
+      "retenir": "On sait encore la chanter aujourd’hui.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Hurrian songs",
+          "lien": "https://en.wikipedia.org/wiki/Hurrian_songs"
+        },
+        {
+          "media": "Wikipedia, Seikilos epitaph",
+          "lien": "https://en.wikipedia.org/wiki/Seikilos_epitaph"
+        }
+      ]
+    },
+    {
+      "annee": "XIe siècle",
+      "titre": "Des lignes pour retenir les sons",
+      "texte": "Les moines apprennent des centaines de chants par cœur. Guido d’Arezzo, moine italien, cherche plus rapide. Il développe la notation sur des lignes, ancêtre de notre portée.\n\nOn peut enfin chanter juste un air qu’on n’a jamais entendu.",
+      "retenir": "La portée est d’abord un outil pour apprendre plus vite.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Guido of Arezzo",
+          "lien": "https://en.wikipedia.org/wiki/Guido_of_Arezzo"
+        }
+      ]
+    },
+    {
+      "annee": "1501",
+      "titre": "La musique s’imprime",
+      "texte": "À Venise, Ottaviano Petrucci publie l’Odhecaton, un recueil de chansons à plusieurs voix.\n\nAvant, il fallait recopier à la main. Désormais, la même page peut être jouée dans plusieurs villes.",
+      "retenir": "L’imprimerie fait pour la musique ce qu’elle a fait pour les livres.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Harmonice Musices Odhecaton",
+          "lien": "https://en.wikipedia.org/wiki/Harmonice_Musices_Odhecaton"
+        }
+      ]
+    },
+    {
+      "annee": "1607 à 1637",
+      "titre": "Naissance de l’opéra",
+      "texte": "En 1607, Monteverdi présente L’Orfeo à la cour de Mantoue. Le chant porte toute une histoire.\n\nTrente ans plus tard, Venise ouvre le San Cassiano, premier opéra public au monde. On n’a plus besoin d’être invité par un prince.",
+      "retenir": "Avec le billet d’entrée, la musique devient aussi un marché.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, L'Orfeo",
+          "lien": "https://en.wikipedia.org/wiki/L'Orfeo"
+        },
+        {
+          "media": "Wikipedia, Teatro San Cassiano",
+          "lien": "https://en.wikipedia.org/wiki/Teatro_San_Cassiano"
+        }
+      ]
+    },
+    {
+      "annee": "Vers 1700",
+      "titre": "Un clavier qui sait murmurer",
+      "texte": "À Florence, Bartolomeo Cristofori construit un clavier où des marteaux frappent les cordes. Selon la force du doigt, le son est doux ou fort.\n\nC’est le piano. Son nom vient de là : piano, doux ; forte, fort.",
+      "retenir": "Le toucher entre dans la musique : appuyer devient un geste d’interprète.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Bartolomeo Cristofori",
+          "lien": "https://en.wikipedia.org/wiki/Bartolomeo_Cristofori"
+        }
+      ]
+    },
+    {
+      "annee": "1824",
+      "titre": "Des voix dans la symphonie",
+      "texte": "Le 7 mai 1824, à Vienne, on crée la Neuvième Symphonie de Beethoven. Des solistes et un chœur y chantent l’Ode à la joie.\n\nBeethoven est alors presque totalement sourd.",
+      "retenir": "Une symphonie n’est plus seulement une affaire d’instruments.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Symphony No. 9",
+          "lien": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+        }
+      ]
+    },
+    {
+      "annee": "1877",
+      "titre": "Le son devient un objet",
+      "texte": "Thomas Edison invente le phonographe. Pour la première fois, on peut enregistrer une voix et la réécouter.\n\nJusque-là, pour entendre de la musique, il fallait être là où elle se jouait.",
+      "retenir": "Toute l’industrie de la musique part de cette idée.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Phonograph",
+          "lien": "https://en.wikipedia.org/wiki/Phonograph"
+        }
+      ]
+    },
+    {
+      "annee": "1917 à 1954",
+      "titre": "Le jazz, puis le rock",
+      "texte": "En 1917 sort un disque de l’Original Dixieland Jass Band, souvent cité comme le premier disque de jazz. Le groupe est blanc, alors que cette musique est née chez les musiciens noirs de La Nouvelle-Orléans.\n\nEn juillet 1954, Elvis Presley enregistre That’s All Right, un blues écrit et déjà chanté par Arthur Crudup.",
+      "retenir": "Demande-toi toujours qui a créé une musique, et qui en a profité.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Livery Stable Blues",
+          "lien": "https://en.wikipedia.org/wiki/Livery_Stable_Blues"
+        },
+        {
+          "media": "Wikipedia, That's All Right",
+          "lien": "https://en.wikipedia.org/wiki/That's_All_Right"
+        }
+      ]
+    },
+    {
+      "annee": "1973 à aujourd’hui",
+      "titre": "Des platines au téléphone",
+      "texte": "En 1973, dans le Bronx, DJ Kool Herc joue des disques comme on joue d’un instrument. En 1983, la norme MIDI permet aux machines de se parler.\n\nEn octobre 2008, Spotify se lance en Europe. La musique n’est plus un objet qu’on achète : c’est un accès.",
+      "retenir": "L’outil change, le besoin de se rassembler autour d’un rythme reste.",
+      "mouvement": "pas-indien",
+      "sources": [
+        {
+          "media": "Wikipedia, DJ Kool Herc",
+          "lien": "https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+        },
+        {
+          "media": "Wikipedia, MIDI",
+          "lien": "https://en.wikipedia.org/wiki/MIDI"
+        },
+        {
+          "media": "Wikipedia, Spotify",
+          "lien": "https://en.wikipedia.org/wiki/Spotify"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "À quoi sert d’abord la portée ?",
+      "choix": [
+        "À apprendre les chants plus vite",
+        "À vendre des partitions",
+        "À accorder les pianos"
+      ],
+      "reponse": "À apprendre les chants plus vite",
+      "explication": "Les moines devaient tout retenir par cœur."
+    },
+    {
+      "question": "D’où vient le nom du piano ?",
+      "choix": [
+        "De « doux » et « fort » en italien",
+        "De son inventeur",
+        "De la ville de Florence"
+      ],
+      "reponse": "De « doux » et « fort » en italien",
+      "explication": "Piano veut dire doux, forte veut dire fort."
+    },
+    {
+      "question": "Que rend possible le phonographe en 1877 ?",
+      "choix": [
+        "Réécouter une voix enregistrée",
+        "Imprimer la musique",
+        "Relier des synthétiseurs"
+      ],
+      "reponse": "Réécouter une voix enregistrée",
+      "explication": "Avant, il fallait être présent pour entendre."
+    }
+  ]
+}

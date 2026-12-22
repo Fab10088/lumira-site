@@ -1,0 +1,49 @@
+{
+  "titre": "Filmer et publier de la danse : ce qu’il faut demander",
+  "categorie": "Publier",
+  "date": "2026-12-21",
+  "auteur": "Fabio Bedek",
+  "introduction": "Une chorégraphie, une musique, un visage : trois autorisations différentes. Les connaître évite bien des ennuis.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "titre",
+      "titre": "La chorégraphie"
+    },
+    {
+      "_block": "texte",
+      "texte": "En France, une chorégraphie originale est une œuvre protégée par le droit d’auteur, à condition d’avoir été fixée, par écrit ou en vidéo par exemple.\n\nUn pas de base, comme un plié, appartient en général à tout le monde. C’est l’assemblage original qui est protégé. La limite se juge au cas par cas."
+    },
+    {
+      "_block": "titre",
+      "titre": "La musique"
+    },
+    {
+      "_block": "texte",
+      "texte": "Une chanson a ses propres droits. Les bibliothèques des réseaux sociaux couvrent certains usages dans l’application, souvent plus limités pour un compte professionnel. Pour ton site, choisis une musique dont tu as la licence."
+    },
+    {
+      "_block": "titre",
+      "titre": "La personne filmée"
+    },
+    {
+      "_block": "texte",
+      "texte": "Demande un accord écrit : qui est filmé, où la vidéo sera diffusée, combien de temps, et si l’usage est commercial. Pour un mineur, il faut l’accord des parents."
+    },
+    {
+      "_block": "titre",
+      "titre": "La règle de LUMIRA"
+    },
+    {
+      "_block": "texte",
+      "texte": "On montre des gestes de base, avec nos propres dessins ou des vidéos tournées avec l’accord des artistes. Aucun extrait pris ailleurs.\n\nCet article donne des repères, pas un conseil juridique."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Les œuvres protégées, par Artcena",
+      "lien": "https://www.artcena.fr/precis-juridique/droits-dauteurs-et-droits-voisins/droit-dauteur/oeuvres-protegees-par-le-droit-dauteur"
+    }
+  ]
+}

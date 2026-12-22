@@ -1,11 +1,11 @@
 {
   "surtitre": "Le média",
-  "titre": "L’actu qu’on retient.",
-  "introduction": "LUMIRA est un média d’actualité sport et musique qui fait aussi apprendre.",
-  "texte": "On fait défiler des dizaines d’informations chaque jour, et on en retient presque rien. LUMIRA choisit l’essentiel de la semaine, surtout dans le sport, la musique et la danse, et le raconte avec des méthodes inspirées des sciences cognitives et du numérique : capter l’attention, puis aider la mémoire.",
-  "analyse": "Peu d’infos, bien choisies : chaque actu tient en trois idées et un chiffre clé.",
-  "image_pilier": "Visuels, frise de la semaine, vidéos et bientôt schémas 3D : l’image aide le cerveau à comprendre.",
-  "voyage": "Un quiz à chaque édition, avec un rappel de la semaine précédente : se tester, c’est mieux retenir.",
+  "titre": "Du geste à la scène.",
+  "introduction": "LUMIRA part d’une histoire de musique, de danse ou de cirque, et t’emmène jusqu’à la salle, puis jusqu’au geste.",
+  "texte": "On regarde des musiciens, des danseurs et des acrobates toute la journée sur un écran. On sait rarement d’où ça vient, où les voir en vrai, ni par où commencer. LUMIRA fait ce lien, en quelques minutes.",
+  "analyse": "L’histoire du geste en une minute, avec les sources.",
+  "image_pilier": "Quatre étapes simples, l’erreur à éviter et une astuce.",
+  "voyage": "Les spectacles, concerts et battles où le voir, et les métiers derrière.",
   "image": "/media/voyage.jpg",
   "image_description": "Carte du monde, appareils photo, passeport et lunettes de soleil"
 }

@@ -1,0 +1,64 @@
+{
+  "titre": "Le plié",
+  "discipline": "Danse",
+  "style": "Danse classique",
+  "date": "2026-12-22",
+  "publier": true,
+  "accroche": "Plier les genoux, simplement. C’est pourtant le geste qui prépare les sauts et les tours de la danse classique.",
+  "niveau": "Débutant",
+  "duree": "3 min",
+  "figure": "plie",
+  "video_lien": "",
+  "video_fichier": "",
+  "video_affiche": "",
+  "origine": "Paris, XVIIe siècle",
+  "comprendre": "En mars 1661, Louis XIV fonde l’Académie royale de danse. C’est la première institution de danse du monde occidental. Son but : fixer des règles et former des danseurs.\n\nOn attribue à Pierre Beauchamp la codification des cinq positions des pieds. Le plié se travaille dans chacune d’elles. Aujourd’hui encore, un cours de danse classique commence le plus souvent par lui, à la barre.",
+  "reperes": [
+    {
+      "annee": "1661",
+      "texte": "Louis XIV fonde l’Académie royale de danse."
+    },
+    {
+      "annee": "XVIIe s.",
+      "texte": "Les cinq positions des pieds sont codifiées, un travail attribué à Pierre Beauchamp."
+    },
+    {
+      "annee": "Aujourd’hui",
+      "texte": "Le plié ouvre le plus souvent l’échauffement à la barre."
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Place-toi",
+      "texte": "Talons joints, pointes ouvertes sans forcer. Tiens le dossier d’une chaise. Grandis-toi."
+    },
+    {
+      "titre": "Descends",
+      "texte": "Plie les genoux dans la direction des orteils. Le dos reste vertical."
+    },
+    {
+      "titre": "Arrête-toi avant que les talons décollent",
+      "texte": "C’est le demi-plié. Inutile d’aller plus bas pour commencer."
+    },
+    {
+      "titre": "Remonte en poussant le sol",
+      "texte": "Tends les jambes lentement, comme si le plafond t’aspirait. Recommence huit fois."
+    }
+  ],
+  "erreur": "Les genoux qui rentrent vers l’intérieur. Ouvre moins les pieds : les genoux doivent rester au-dessus des orteils.",
+  "conseil": "Compte quatre temps pour descendre, quatre pour remonter. La lenteur montre tout de suite où ça bloque.",
+  "conseil_auteur": "",
+  "securite": "Aucune douleur au genou n’est normale. Si ça tire, monte plus haut ou arrête.",
+  "metier": "Le classique est l’une des trois danses dont l’enseignement payant demande un diplôme en France, sauf équivalence ou dispense.",
+  "metier_lien": "/business/donner-des-cours-de-danse/",
+  "sources": [
+    {
+      "media": "Universalis, École française de danse",
+      "lien": "https://www.universalis.fr/encyclopedie/ecole-francaise-de-danse/"
+    },
+    {
+      "media": "Wikipédia, Académie royale de danse",
+      "lien": "https://en.wikipedia.org/wiki/Acad%C3%A9mie_Royale_de_Danse"
+    }
+  ]
+}

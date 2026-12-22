@@ -2,6 +2,8 @@ name: Publier le site
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 3 * * *' # chaque nuit : nouvelles dates de l'agenda
   workflow_dispatch:
 permissions: {}
 concurrency:
@@ -24,6 +26,9 @@ jobs:
           node-version: 24
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      # Si la source ne répond pas, le dernier fichier enregistré est utilisé
+      - run: node outils/importer-agenda.mjs
+        continue-on-error: true
       - run: node build.mjs
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}

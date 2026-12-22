@@ -1,0 +1,51 @@
+{
+  "titre": "Le hollow body",
+  "discipline": "Cirque",
+  "style": "Calisthénie",
+  "date": "2026-12-20",
+  "publier": true,
+  "accroche": "Allongé, immobile, et pourtant tout travaille. C’est la forme du corps qu’on retrouve dans l’équilibre sur les mains.",
+  "niveau": "Débutant",
+  "duree": "4 min",
+  "figure": "hollow",
+  "video_lien": "",
+  "video_fichier": "",
+  "video_affiche": "",
+  "origine": "Gymnastique",
+  "comprendre": "« Hollow » veut dire creux. Vu de côté, le corps dessine une banane peu profonde : épaules et jambes levées, bas du dos collé au sol.\n\nLes gymnastes l’utilisent pour apprendre à garder le corps d’un seul bloc. La calisthénie, qui travaille avec le poids du corps, l’a reprise comme exercice de base.",
+  "reperes": [],
+  "etapes": [
+    {
+      "titre": "Allonge-toi",
+      "texte": "Sur le dos, genoux pliés. Appuie le bas du dos contre le sol."
+    },
+    {
+      "titre": "Décolle les épaules",
+      "texte": "Ramène les genoux vers toi et tends les bras le long du corps. Continue de respirer."
+    },
+    {
+      "titre": "Tends une jambe",
+      "texte": "Si le dos reste collé, tends une jambe, puis l’autre."
+    },
+    {
+      "titre": "Allonge les bras",
+      "texte": "Bras derrière la tête, jambes tendues. Tiens dix secondes, repose-toi, recommence."
+    }
+  ],
+  "erreur": "Le bas du dos qui se décolle. Replie les genoux : mieux vaut une version facile bien tenue.",
+  "conseil": "Glisse une feuille sous le bas du dos. Si quelqu’un peut la retirer, reviens à l’étape d’avant.",
+  "conseil_auteur": "",
+  "securite": "Arrête si tu sens une douleur dans le bas du dos ou dans la nuque.",
+  "metier": "Tu veux filmer tes figures et en vivre ? Regarde d’abord ce que tu as le droit de publier.",
+  "metier_lien": "/business/filmer-et-publier-de-la-danse/",
+  "sources": [
+    {
+      "media": "BarBend, Hollow body position",
+      "lien": "https://barbend.com/hollow-body-position-fitness/"
+    },
+    {
+      "media": "Peloton, Hollow hold",
+      "lien": "https://onepeloton.com/blog/hollow-hold"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "titre": "Le top rock",
+  "discipline": "Danse",
+  "style": "Breaking",
+  "date": "2026-12-21",
+  "publier": true,
+  "accroche": "Avant de tourner au sol, un breakeur danse debout. Voici le pas de base pour entrer dans le cercle.",
+  "niveau": "Débutant",
+  "duree": "5 min",
+  "figure": "toprock",
+  "video_lien": "",
+  "video_fichier": "",
+  "video_affiche": "",
+  "origine": "Le Bronx, années 1970",
+  "comprendre": "Août 1973, dans le Bronx, à New York. DJ Kool Herc anime la fête de rentrée de sa sœur, dans la salle commune de leur immeuble. Il prolonge les passages les plus rythmés des disques, les breaks. Ceux qui dansent dessus deviendront les breakers.\n\nLe breaking commence debout : c’est le top rock. Le travail au sol prend de l’ampleur ensuite. Le pas montré ici, le « cross step » ou « Indian step », fait partie des bases.",
+  "reperes": [
+    {
+      "annee": "1973",
+      "texte": "Fête de DJ Kool Herc dans le Bronx, souvent citée comme la naissance du hip-hop."
+    },
+    {
+      "annee": "Années 1970",
+      "texte": "Le breaking se danse d’abord debout, avant de descendre au sol."
+    },
+    {
+      "annee": "2024",
+      "texte": "Le breaking entre aux Jeux olympiques, à Paris."
+    }
+  ],
+  "etapes": [
+    {
+      "titre": "Bras croisés",
+      "texte": "Pieds écartés à la largeur des hanches, genoux souples, bras croisés devant toi."
+    },
+    {
+      "titre": "Croise et ouvre",
+      "texte": "Un pied passe devant l’autre. Au même moment, les bras s’ouvrent en grand."
+    },
+    {
+      "titre": "Reviens au centre",
+      "texte": "Ramène le pied et recroise les bras. Garde un petit rebond."
+    },
+    {
+      "titre": "Change de côté",
+      "texte": "Même chose avec l’autre pied. Enchaîne sans t’arrêter."
+    }
+  ],
+  "erreur": "Regarder ses pieds. Lève la tête : le top rock sert aussi à montrer qui tu es.",
+  "conseil": "Marche d’abord le pas sans musique. Ajoute les bras seulement quand les pieds sont automatiques.",
+  "conseil_auteur": "",
+  "securite": "Choisis un sol plat et non glissant, avec des chaussures qui tiennent bien.",
+  "metier": "Le hip-hop ne fait pas partie des trois danses soumises au diplôme d’État. Il y a quand même des règles à connaître.",
+  "metier_lien": "/business/donner-des-cours-de-danse/",
+  "sources": [
+    {
+      "media": "Red Bull, History of breaking",
+      "lien": "https://www.redbull.com/int-en/history-of-breaking"
+    },
+    {
+      "media": "NPR, 50 ans de hip-hop",
+      "lien": "https://www.npr.org/2023/07/11/1186407223/50-years-ago-teenagers-partied-in-the-bronx-and-gave-rise-to-hip-hop"
+    }
+  ]
+}
