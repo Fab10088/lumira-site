@@ -25,7 +25,7 @@
     {
       "_block": "bouton",
       "texte": "Trouver une aire près de chez toi",
-      "lien": "/cirque/#vis"
+      "lien": "/cirque/#carte"
     },
     {
       "_block": "titre",

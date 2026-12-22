@@ -1,0 +1,58 @@
+{
+  "titre": "Quelle danse est faite pour toi ?",
+  "discipline": "Danse",
+  "histoire": "danse",
+  "categorie": "Pour commencer",
+  "date": "2026-12-17",
+  "auteur": "Fabio Bedek",
+  "introduction": "Pas besoin d’être souple, ni d’avoir commencé à six ans. Pars de ce que tu aimes déjà.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "J’aimerais savoir danser. Si toi aussi, la question n’est peut-être pas « suis-je fait pour ça ? », mais « par laquelle je commence ? »."
+    },
+    {
+      "_block": "titre",
+      "titre": "Pars de ton envie"
+    },
+    {
+      "_block": "texte",
+      "texte": "Tu aimes les règles claires et le travail précis : essaie la danse classique. Il existe des cours pour adultes débutants.\n\nTu aimes le rythme et l’énergie du groupe : essaie le hip-hop.\n\nTu aimes chercher et improviser : essaie la danse contemporaine.\n\nTu veux surtout rencontrer du monde : essaie un bal. On y apprend souvent les pas sur place."
+    },
+    {
+      "_block": "titre",
+      "titre": "Avant de payer l’année"
+    },
+    {
+      "_block": "texte",
+      "texte": "Demande un cours d’essai. Regarde trois choses : est-ce que le professeur corrige sans moquer, est-ce que l’échauffement est sérieux, est-ce que tu as envie d’y retourner ?"
+    },
+    {
+      "_block": "titre",
+      "titre": "Commence ce soir"
+    },
+    {
+      "_block": "texte",
+      "texte": "Un seul geste suffit. Le plié prend trois minutes, et il sert dans presque toutes les danses."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Essayer le plié",
+      "lien": "/mouvements/plie/"
+    },
+    {
+      "_block": "bouton",
+      "texte": "Voir les écoles près de chez toi",
+      "lien": "/danse/#carte"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Ministère des Sports, Data ES",
+      "lien": "https://equipements.sports.gouv.fr/"
+    }
+  ]
+}

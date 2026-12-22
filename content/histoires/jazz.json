@@ -1,0 +1,134 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire du jazz",
+  "discipline": "Musique",
+  "parent": "musique",
+  "ordre": 4,
+  "accroche": "Une musique où l’on se parle sans prévoir la réponse : sept moments, de La Nouvelle-Orléans à Paris.",
+  "chapitres": [
+    {
+      "annee": "1917",
+      "titre": "Le premier disque",
+      "texte": "L’Original Dixieland Jass Band enregistre « Livery Stable Blues ». C’est le premier disque de jazz publié. Ses musiciens sont blancs, alors que cette musique est née dans les communautés noires de La Nouvelle-Orléans.",
+      "retenir": "Le premier enregistré n’est pas forcément le premier à jouer.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Original Dixieland Jass Band",
+          "lien": "https://en.wikipedia.org/wiki/Original_Dixieland_Jass_Band"
+        }
+      ]
+    },
+    {
+      "annee": "Années 1920",
+      "titre": "Le soliste prend la lumière",
+      "texte": "Dans le jazz de La Nouvelle-Orléans, tout le monde improvise ensemble. Avec son Hot Five, Louis Armstrong donne de plus en plus de place au solo.",
+      "retenir": "Le solo, c’est une personne qui raconte et un groupe qui l’écoute.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Louis Armstrong and His Hot Five",
+          "lien": "https://en.wikipedia.org/wiki/Louis_Armstrong_and_His_Hot_Five"
+        }
+      ]
+    },
+    {
+      "annee": "1934",
+      "titre": "Un jazz sans batterie, à Paris",
+      "texte": "Django Reinhardt et Stéphane Grappelli fondent le Quintette du Hot Club de France. Guitares, violon, contrebasse. Le jazz y rencontre le style manouche.",
+      "retenir": "La France a eu très tôt son propre jazz.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Quintette du Hot Club de France",
+          "lien": "https://fr.wikipedia.org/wiki/Quintette_du_Hot_Club_de_France"
+        }
+      ]
+    },
+    {
+      "annee": "1939",
+      "titre": "Une chanson contre la haine",
+      "texte": "Billie Holiday enregistre « Strange Fruit », écrite par Abel Meeropol. La chanson dénonce les lynchages d’Afro-Américains.",
+      "retenir": "Une voix posée peut frapper plus fort qu’un cri.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Strange Fruit",
+          "lien": "https://en.wikipedia.org/wiki/Strange_Fruit"
+        }
+      ]
+    },
+    {
+      "annee": "Années 1940",
+      "titre": "Trop rapide pour danser",
+      "texte": "De jeunes musiciens inventent le bebop. Tempos très vifs, mélodies en zigzag. On ne danse plus, on s’assoit et on écoute.",
+      "retenir": "Le jazz passe de la piste de danse au club.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Bebop",
+          "lien": "https://en.wikipedia.org/wiki/Bebop"
+        }
+      ]
+    },
+    {
+      "annee": "1959",
+      "titre": "Moins de notes, plus d’espace",
+      "texte": "Miles Davis enregistre « Kind of Blue » en deux séances, à New York. Autour de lui : John Coltrane, Cannonball Adderley, Bill Evans.",
+      "retenir": "Commence par ce disque si tu n’as jamais écouté de jazz.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Kind of Blue",
+          "lien": "https://en.wikipedia.org/wiki/Kind_of_Blue"
+        }
+      ]
+    },
+    {
+      "annee": "Aujourd’hui",
+      "titre": "Le bœuf est ouvert",
+      "texte": "Beaucoup de clubs proposent des jam sessions : des musiciens montent sur scène et jouent ensemble, parfois pour la première fois. L’entrée est souvent peu chère, et l’on y comprend l’improvisation en une soirée.",
+      "retenir": "Cherche « jam » dans les dates près de chez toi.",
+      "mouvement": "rythme",
+      "sources": [
+        {
+          "media": "OpenAgenda",
+          "lien": "https://openagenda.com/"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quel instrument manque au Quintette du Hot Club de France ?",
+      "choix": [
+        "La batterie",
+        "La guitare",
+        "Le violon"
+      ],
+      "reponse": "La batterie",
+      "explication": "Les guitares assurent le rythme."
+    },
+    {
+      "question": "Qu’est-ce qui change avec le bebop ?",
+      "choix": [
+        "On chante en chœur",
+        "On joue plus lentement",
+        "On écoute au lieu de danser"
+      ],
+      "reponse": "On écoute au lieu de danser",
+      "explication": "Les tempos deviennent très rapides."
+    },
+    {
+      "question": "Qui dirige « Kind of Blue » ?",
+      "choix": [
+        "Django Reinhardt",
+        "Miles Davis",
+        "Louis Armstrong"
+      ],
+      "reponse": "Miles Davis",
+      "explication": "Le disque est enregistré en deux séances, en 1959."
+    }
+  ]
+}

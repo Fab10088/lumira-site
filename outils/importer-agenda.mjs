@@ -39,7 +39,12 @@ for (const [discipline, filtre] of THEMES) {
     vus.set(cle, { discipline, titre, lieu: propre(x.location_name, 90), adresse: propre(x.location_address, 120), cp: propre(x.location_postalcode, 5), ville, la: +c.lat.toFixed(4), lo: +c.lon.toFixed(4), dates, styles: discipline === 'Musique' ? STYLES.flatMap(([, r], i) => (r.test(`${titre} ${[].concat(x.keywords_fr || []).join(' ')}`) ? [i] : [])) : [], lien: billets || lien(x.canonicalurl) });
   }
 }
-const evenements = [...vus.values()].map((e) => ({ ...e, dates: e.dates.slice(0, 12), n: e.dates.length })).sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
+// Même ville, même première date et titre contenu dans l'autre : on garde celui qui a le plus de dates
+const cle = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const parJour = new Map();
+for (const e of vus.values()) { const k = `${cle(e.ville)}|${e.dates[0]}`; if (!parJour.has(k)) parJour.set(k, []); parJour.get(k).push(e); }
+const uniques = [...parJour.values()].flatMap((g) => g.sort((a, b) => b.dates.length - a.dates.length).filter((e, i) => !g.slice(0, i).some((f) => { const [x, y] = [cle(e.titre), cle(f.titre)]; return Math.min(x.length, y.length) > 7 && (x.includes(y) || y.includes(x)); })));
+const evenements = uniques.map((e) => ({ ...e, dates: e.dates.slice(0, 12), n: e.dates.length })).sort((a, b) => a.dates[0].localeCompare(b.dates[0]));
 if (evenements.length < 50) throw new Error(`Seulement ${evenements.length} événements : ancien fichier conservé.`);
 fs.writeFileSync(sortie, JSON.stringify({ maj: new Date().toISOString().slice(0, 10), styles: STYLES.map(([n]) => n), evenements }) + '\n');
 console.log(STYLES.map(([n], i) => `${n} ${evenements.filter((e) => e.styles.includes(i)).length}`).join(', '));

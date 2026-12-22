@@ -1,0 +1,65 @@
+{
+  "titre": "Jongler à trois balles, étape par étape",
+  "discipline": "Cirque",
+  "histoire": "cirque",
+  "categorie": "À toi",
+  "date": "2026-12-16",
+  "auteur": "Fabio Bedek",
+  "introduction": "Trois balles, un lit pour les ramasser sans te baisser, dix minutes par jour. C’est tout ce qu’il te faut.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "Jongler, on croit que c’est une affaire de vitesse. C’est surtout une affaire de hauteur et de calme.\n\nMets-toi face à un lit : les balles tomberont dessus, et ton dos te dira merci. Trois paires de chaussettes roulées font l’affaire."
+    },
+    {
+      "_block": "titre",
+      "titre": "1. Une balle"
+    },
+    {
+      "_block": "texte",
+      "texte": "Lance-la d’une main à l’autre en faisant un arc. Le sommet arrive à hauteur des yeux. Regarde ce sommet, pas tes mains."
+    },
+    {
+      "_block": "titre",
+      "titre": "2. Deux balles"
+    },
+    {
+      "_block": "texte",
+      "texte": "Une dans chaque main. Lance la première. Quand elle est tout en haut, lance la seconde par-dessous. Puis rattrape, rattrape. L’erreur classique : passer la seconde de main en main au lieu de la lancer."
+    },
+    {
+      "_block": "titre",
+      "titre": "3. Trois balles"
+    },
+    {
+      "_block": "texte",
+      "texte": "Deux dans une main, une dans l’autre. Commence par la main qui en tient deux. Chaque fois qu’une balle arrive en haut, lance la suivante. Compte trois lancers, puis arrête. Quand trois sont propres, essaie quatre, puis cinq.\n\nCette figure s’appelle la cascade. C’est en général la première que l’on apprend."
+    },
+    {
+      "_block": "titre",
+      "titre": "Si tu avances en marchant"
+    },
+    {
+      "_block": "texte",
+      "texte": "C’est que tu lances vers l’avant. Mets-toi face à un mur : il te corrigera tout seul."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Trouver un lieu de cirque",
+      "lien": "/cirque/#carte"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Wikipedia, Cascade",
+      "lien": "https://en.wikipedia.org/wiki/Cascade_(juggling)"
+    },
+    {
+      "media": "Wikipedia, Toss juggling",
+      "lien": "https://en.wikipedia.org/wiki/Toss_juggling"
+    }
+  ]
+}

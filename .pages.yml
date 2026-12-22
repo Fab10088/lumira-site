@@ -437,7 +437,7 @@ content:
     fields:
       - { name: titre, label: Titre, type: string, required: true }
       - { name: discipline, label: Discipline, type: select, options: { values: [Musique, Danse, Cirque] } }
-      - { name: histoire, label: Histoire liée, type: select, description: L'article apparaît alors au bas de cette histoire., options: { values: [musique, chant, pop-rock, danse, hip-hop, cirque, calisthenie] } }
+      - { name: histoire, label: Histoire liée, type: select, description: L'article apparaît alors au bas de cette histoire., options: { values: [musique, chant, pop-rock, soul-rnb, jazz, rap, electro, danse, hip-hop, danse-classique, danse-contemporaine, cirque, calisthenie, clown] } }
       - { name: categorie, label: Catégorie, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
       - { name: auteur, label: Auteur, type: string }

@@ -54,7 +54,7 @@
     {
       "_block": "bouton",
       "texte": "Voir les concerts près de chez toi",
-      "lien": "/musique/#vois"
+      "lien": "/musique/#carte"
     }
   ],
   "sources": [

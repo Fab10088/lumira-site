@@ -1,0 +1,138 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire du rap",
+  "discipline": "Musique",
+  "parent": "musique",
+  "ordre": 5,
+  "accroche": "Des fêtes du Bronx au prix Pulitzer, en passant par Marseille : sept moments d’une parole en rythme.",
+  "chapitres": [
+    {
+      "annee": "1973",
+      "titre": "Parler sur le break",
+      "texte": "Dans les fêtes de DJ Kool Herc, dans le Bronx, on prolonge la partie rythmique des disques. Au micro, on encourage les danseurs. La parole en rythme s’installe peu à peu.",
+      "retenir": "Avant d’être un disque, le rap est une ambiance de fête.",
+      "mouvement": "rythme",
+      "sources": [
+        {
+          "media": "Wikipedia, DJ Kool Herc",
+          "lien": "https://en.wikipedia.org/wiki/DJ_Kool_Herc"
+        }
+      ]
+    },
+    {
+      "annee": "1979",
+      "titre": "Le grand public découvre",
+      "texte": "« Rapper’s Delight », du Sugarhill Gang, entre dans les 40 meilleures ventes américaines. Le morceau reprend la musique de « Good Times », de Chic, qui menace d’aller en justice.",
+      "retenir": "La question du sample naît presque en même temps que le succès.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Rapper's Delight",
+          "lien": "https://en.wikipedia.org/wiki/Rapper's_Delight"
+        }
+      ]
+    },
+    {
+      "annee": "1982",
+      "titre": "Le rap raconte la rue",
+      "texte": "Avec « The Message », Grandmaster Flash and the Furious Five parlent de la pauvreté et de la pression de la ville. Le rap ne sert plus seulement à faire la fête.",
+      "retenir": "Une chronique sociale, en rythme.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, The Message",
+          "lien": "https://en.wikipedia.org/wiki/The_Message_(Grandmaster_Flash_and_the_Furious_Five_song)"
+        }
+      ]
+    },
+    {
+      "annee": "1984",
+      "titre": "Le rap entre dans les salons français",
+      "texte": "Sur TF1, Sidney présente H.I.P. H.O.P. pendant un an. On y voit du rap et de la danse, le dimanche après-midi.",
+      "retenir": "Une des toutes premières émissions au monde consacrées au hip-hop.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, H.I.P. H.O.P.",
+          "lien": "https://fr.wikipedia.org/wiki/H.I.P._H.O.P."
+        }
+      ]
+    },
+    {
+      "annee": "1990 et 1991",
+      "titre": "Des disques en français",
+      "texte": "La compilation « Rapattitude » paraît le 28 mai 1990. En 1991, MC Solaar sort son premier album, « Qui sème le vent récolte le tempo ».",
+      "retenir": "Le rap français trouve sa langue et ses jeux de mots.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Rapattitude",
+          "lien": "https://fr.wikipedia.org/wiki/Rapattitude"
+        },
+        {
+          "media": "Wikipedia, Qui sème le vent récolte le tempo",
+          "lien": "https://fr.wikipedia.org/wiki/Qui_s%C3%A8me_le_vent_r%C3%A9colte_le_tempo"
+        }
+      ]
+    },
+    {
+      "annee": "1997",
+      "titre": "Marseille frappe fort",
+      "texte": "Le 18 mars 1997, IAM sort « L’École du micro d’argent ». Disque d’or le jour même.",
+      "retenir": "Un des grands classiques du rap français.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, L'École du micro d'argent",
+          "lien": "https://fr.wikipedia.org/wiki/L'%C3%89cole_du_micro_d'argent"
+        }
+      ]
+    },
+    {
+      "annee": "2018",
+      "titre": "Un prix réservé aux compositeurs",
+      "texte": "Kendrick Lamar reçoit le prix Pulitzer de musique pour l’album « Damn ». Jusque-là, ce prix récompensait surtout la musique classique et le jazz.",
+      "retenir": "Le rap entre dans une institution sans changer de langue.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Damn",
+          "lien": "https://en.wikipedia.org/wiki/Damn_(Kendrick_Lamar_album)"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Quel morceau « Rapper’s Delight » reprend-il ?",
+      "choix": [
+        "« Good Times », de Chic",
+        "« Respect »",
+        "« The Message »"
+      ],
+      "reponse": "« Good Times », de Chic",
+      "explication": "Chic a menacé d’aller en justice."
+    },
+    {
+      "question": "De quoi parle « The Message » ?",
+      "choix": [
+        "D’une fête",
+        "D’un voyage",
+        "De la vie dure en ville"
+      ],
+      "reponse": "De la vie dure en ville",
+      "explication": "Un des premiers grands raps à commenter la société."
+    },
+    {
+      "question": "Quel groupe sort « L’École du micro d’argent » ?",
+      "choix": [
+        "Téléphone",
+        "IAM",
+        "NTM"
+      ],
+      "reponse": "IAM",
+      "explication": "Le 18 mars 1997."
+    }
+  ]
+}

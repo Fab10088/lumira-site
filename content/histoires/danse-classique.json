@@ -1,0 +1,138 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire de la danse classique",
+  "discipline": "Danse",
+  "parent": "danse",
+  "ordre": 2,
+  "accroche": "Un roi qui danse, une ballerine sur les pointes, un scandale à Paris : sept moments pour comprendre le ballet.",
+  "chapitres": [
+    {
+      "annee": "1581",
+      "titre": "Un mariage, un ballet",
+      "texte": "Le 15 octobre 1581, à Paris, la cour assiste au « Ballet comique de la Reine », donné pour fêter un mariage. Beaucoup de spécialistes y voient le premier ballet.",
+      "retenir": "Le ballet commence comme un divertissement de cour.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Ballet comique de la reine",
+          "lien": "https://fr.wikipedia.org/wiki/Ballet_comique_de_la_reine"
+        }
+      ]
+    },
+    {
+      "annee": "1661",
+      "titre": "Le roi fonde une académie",
+      "texte": "En mars 1661, Louis XIV crée l’Académie royale de danse. Treize maîtres doivent fixer les règles. C’est pour cela que les pas ont encore des noms français dans le monde entier.",
+      "retenir": "Plié, tendu, jeté : tu connais déjà un peu la langue.",
+      "mouvement": "plie",
+      "sources": [
+        {
+          "media": "Wikipedia, Académie royale de danse",
+          "lien": "https://fr.wikipedia.org/wiki/Acad%C3%A9mie_royale_de_danse"
+        }
+      ]
+    },
+    {
+      "annee": "Fin du XVIIe siècle",
+      "titre": "Les femmes entrent en scène",
+      "texte": "Mademoiselle de La Fontaine est considérée comme la première danseuse professionnelle française. On l’appelle « la reine de la danse ».",
+      "retenir": "Avant elle, la scène professionnelle était masculine.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Mademoiselle de La Fontaine",
+          "lien": "https://fr.wikipedia.org/wiki/Mademoiselle_de_La_Fontaine"
+        }
+      ]
+    },
+    {
+      "annee": "1832",
+      "titre": "Danser comme si on ne pesait rien",
+      "texte": "Le 12 mars 1832, à l’Opéra de Paris, Marie Taglioni danse « La Sylphide », réglée par son père. Son travail sur les pointes marque les esprits.",
+      "retenir": "La pointe sert à raconter la légèreté.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, La Sylphide",
+          "lien": "https://fr.wikipedia.org/wiki/La_Sylphide"
+        },
+        {
+          "media": "Wikipedia, Marie Taglioni",
+          "lien": "https://en.wikipedia.org/wiki/Marie_Taglioni"
+        }
+      ]
+    },
+    {
+      "annee": "1877 à 1895",
+      "titre": "Le Lac des cygnes",
+      "texte": "Créé à Moscou en 1877, le ballet est repris à Saint-Pétersbourg en 1895 par Petipa et Ivanov. C’est cette version que la plupart des compagnies suivent encore.",
+      "retenir": "Un ballet peut être réécrit et devenir un classique.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Swan Lake",
+          "lien": "https://en.wikipedia.org/wiki/Swan_Lake"
+        }
+      ]
+    },
+    {
+      "annee": "1909",
+      "titre": "Les Ballets russes arrivent à Paris",
+      "texte": "Serge de Diaghilev organise sa première saison à Paris. Il réunit danseurs, peintres et compositeurs dans un même spectacle.",
+      "retenir": "Le ballet devient le rendez-vous de tous les arts.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Ballets russes",
+          "lien": "https://fr.wikipedia.org/wiki/Ballets_russes"
+        }
+      ]
+    },
+    {
+      "annee": "1913",
+      "titre": "Le soir où la salle a crié",
+      "texte": "Le 29 mai 1913, au Théâtre des Champs-Élysées, « Le Sacre du printemps » fait scandale. La musique de Stravinsky et la danse de Nijinski bousculent tout ce qu’on attend d’un ballet.",
+      "retenir": "La danse contemporaine n’est plus très loin.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Le Sacre du printemps",
+          "lien": "https://fr.wikipedia.org/wiki/Le_Sacre_du_printemps"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Pourquoi les pas ont-ils des noms français ?",
+      "choix": [
+        "Les règles ont été fixées en France",
+        "C’est plus court",
+        "Le ballet est né à Moscou"
+      ],
+      "reponse": "Les règles ont été fixées en France",
+      "explication": "Louis XIV crée l’Académie royale de danse en 1661."
+    },
+    {
+      "question": "Qui danse « La Sylphide » en 1832 ?",
+      "choix": [
+        "Isadora Duncan",
+        "Odette",
+        "Marie Taglioni"
+      ],
+      "reponse": "Marie Taglioni",
+      "explication": "À l’Opéra de Paris."
+    },
+    {
+      "question": "Que se passe-t-il le 29 mai 1913 ?",
+      "choix": [
+        "Louis XIV danse",
+        "Un ballet fait scandale",
+        "Le Lac des cygnes est créé"
+      ],
+      "reponse": "Un ballet fait scandale",
+      "explication": "« Le Sacre du printemps », au Théâtre des Champs-Élysées."
+    }
+  ]
+}

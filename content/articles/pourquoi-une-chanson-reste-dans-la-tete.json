@@ -1,0 +1,53 @@
+{
+  "titre": "Pourquoi cette chanson ne te lâche plus",
+  "discipline": "Musique",
+  "histoire": "pop-rock",
+  "categorie": "Comprendre",
+  "date": "2026-12-19",
+  "auteur": "Fabio Bedek",
+  "introduction": "Elle tourne en boucle depuis ce matin. Ce phénomène a un nom, et tu peux t’en servir pour apprendre.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "Tu ne l’as même pas choisie. Elle est arrivée au petit déjeuner, et elle est toujours là. En anglais, on appelle ça un « earworm ». En français, un ver d’oreille."
+    },
+    {
+      "_block": "titre",
+      "titre": "Ce qui se passe"
+    },
+    {
+      "_block": "texte",
+      "texte": "Les chercheurs parlent d’imagerie musicale involontaire : ton cerveau rejoue un morceau sans que tu le demandes. C’est très courant."
+    },
+    {
+      "_block": "titre",
+      "titre": "Comment t’en débarrasser"
+    },
+    {
+      "_block": "texte",
+      "texte": "Tu peux essayer d’écouter la chanson en entier, pour lui donner une fin. Ou occupe ta tête avec autre chose : une conversation, un livre, un autre air."
+    },
+    {
+      "_block": "titre",
+      "titre": "Comment t’en servir"
+    },
+    {
+      "_block": "texte",
+      "texte": "Un refrain qui reste, c’est court, répété et facile à chanter. Si tu veux retenir un rythme ou une leçon, fais pareil : une phrase courte, plusieurs fois, à voix haute.\n\nCommence par la pulsation. Marche, frappe dans tes mains, et laisse la boucle s’installer."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Essayer le rythme dans le corps",
+      "lien": "/mouvements/rythme/"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Wikipedia, Earworm",
+      "lien": "https://en.wikipedia.org/wiki/Earworm"
+    }
+  ]
+}

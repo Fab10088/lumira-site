@@ -1,0 +1,121 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire de la danse contemporaine",
+  "discipline": "Danse",
+  "parent": "danse",
+  "ordre": 3,
+  "accroche": "Pieds nus, à pile ou face ou dans la terre : six moments où la danse a changé les règles.",
+  "chapitres": [
+    {
+      "annee": "1891",
+      "titre": "De la soie et de la lumière",
+      "texte": "Loïe Fuller fait tourner de grands tissus de soie sous des lumières colorées qu’elle a conçues. Sa « danse serpentine » transforme le corps en flamme ou en fleur.",
+      "retenir": "La lumière aussi peut danser.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Loie Fuller",
+          "lien": "https://en.wikipedia.org/wiki/Loie_Fuller"
+        }
+      ]
+    },
+    {
+      "annee": "Début du XXe siècle",
+      "titre": "Enlever les chaussons",
+      "texte": "Isadora Duncan, née en Californie, s’installe en Europe à 22 ans. Elle devient l’une des pionnières de la danse moderne, loin des règles du ballet.",
+      "retenir": "Elle cherche un mouvement naturel, pas une figure parfaite.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Isadora Duncan",
+          "lien": "https://en.wikipedia.org/wiki/Isadora_Duncan"
+        }
+      ]
+    },
+    {
+      "annee": "1926",
+      "titre": "Une troupe qui dure",
+      "texte": "Martha Graham fonde sa compagnie en avril 1926. C’est aujourd’hui la plus ancienne compagnie de danse des États-Unis. Beaucoup de grands noms y ont débuté.",
+      "retenir": "Une école forme aussi ceux qui la quitteront.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Martha Graham Dance Company",
+          "lien": "https://en.wikipedia.org/wiki/Martha_Graham_Dance_Company"
+        }
+      ]
+    },
+    {
+      "annee": "1953",
+      "titre": "La danse à pile ou face",
+      "texte": "Merce Cunningham fonde sa compagnie en 1953. Pour « Suite by Chance », il lance une pièce afin de décider de l’ordre des mouvements.",
+      "retenir": "Le hasard peut être un outil de création.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Merce Cunningham",
+          "lien": "https://en.wikipedia.org/wiki/Merce_Cunningham"
+        }
+      ]
+    },
+    {
+      "annee": "1973 à 1975",
+      "titre": "De la terre sur scène",
+      "texte": "Pina Bausch prend la tête du ballet de Wuppertal, en Allemagne. Dans son « Sacre du printemps », en 1975, la scène est couverte de terre. Les danseurs s’y salissent et s’y épuisent.",
+      "retenir": "Ce qui l’intéresse : ce qui fait bouger les gens.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Pina Bausch",
+          "lien": "https://en.wikipedia.org/wiki/Pina_Bausch"
+        }
+      ]
+    },
+    {
+      "annee": "Aujourd’hui",
+      "titre": "Les styles se parlent",
+      "texte": "À Suresnes, un festival fait se rencontrer hip-hop et danse contemporaine depuis plus de trente ans. Sa 35e édition s’ouvre en janvier 2027.",
+      "retenir": "Les frontières entre les danses bougent encore.",
+      "mouvement": "pas-indien",
+      "sources": [
+        {
+          "media": "Théâtre de Suresnes",
+          "lien": "https://www.theatre-suresnes.fr/"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Comment Merce Cunningham choisit-il l’ordre des mouvements ?",
+      "choix": [
+        "À pile ou face",
+        "Par ordre alphabétique",
+        "En votant"
+      ],
+      "reponse": "À pile ou face",
+      "explication": "C’était pour « Suite by Chance », en 1953."
+    },
+    {
+      "question": "Que met Pina Bausch sur scène en 1975 ?",
+      "choix": [
+        "De la glace",
+        "Un miroir",
+        "De la terre"
+      ],
+      "reponse": "De la terre",
+      "explication": "Pour son « Sacre du printemps »."
+    },
+    {
+      "question": "Avec quoi Loïe Fuller danse-t-elle ?",
+      "choix": [
+        "Un masque",
+        "De la soie et de la lumière",
+        "Des échasses"
+      ],
+      "reponse": "De la soie et de la lumière",
+      "explication": "C’est la danse serpentine."
+    }
+  ]
+}

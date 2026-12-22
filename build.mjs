@@ -51,7 +51,7 @@ const toutes = [...editions.flatMap((e) => e.actus), ...(read('hors-edition.json
 
 const articles = dossier('articles').sort(byDate);
 const galerie = read('galerie.json');
-const RESERVES = new Set(['musique', 'danse', 'cirque', 'histoire', 'lieux', 'mouvements', 'videos', 'agenda', 'portraits', 'business', 'studio', 'recherche', 'contact', 'mentions-legales', 'confidentialite', 'actu', 'articles', 'galerie', 'qui-je-suis', 'a-propos', 'assets', 'media', '404', 'index']);
+const RESERVES = new Set(['carte', 'musique', 'danse', 'cirque', 'histoire', 'lieux', 'mouvements', 'videos', 'agenda', 'portraits', 'business', 'studio', 'recherche', 'contact', 'mentions-legales', 'confidentialite', 'actu', 'articles', 'galerie', 'qui-je-suis', 'a-propos', 'assets', 'media', '404', 'index']);
 const libres = dossier('pages-libres');
 for (const p of libres) if (RESERVES.has(p.slug)) throw new Error(`L'adresse /${p.slug}/ est déjà utilisée par le site : renommez cette page.`);
 
@@ -96,12 +96,13 @@ const entete = (surtitre, titre, suite = '', cls = '') => `<section class="head 
 const cta = (txt) => `<section class="end"><div class="wrap"><div class="cta reveal"><h2>${t(R.cta_titre)}</h2><p class="cta-t">${t(txt)}</p>${pill(`Suivre ${R.instagram_nom}`, R.instagram, I.insta())}</div></div></section>`;
 
 // Trois thèmes et Business en haut ; le reste est rangé dessous et rappelé en bas de page
-const NAV = [['Musique', '/musique/'], ['Danse', '/danse/'], ['Cirque', '/cirque/'], ['Business', '/business/'],
+const NAV = [['Musique', '/musique/'], ['Danse', '/danse/'], ['Cirque', '/cirque/'], ['Carte', '/carte/'], ['Business', '/business/'],
   ...libres.filter((p) => p.menu).map((p) => [t(p.nom_menu || p.titre), `/${p.slug}/`])];
-const DANS = { '/musique/': ['/histoire/musique/', '/histoire/chant/', '/histoire/pop-rock/'], '/danse/': ['/histoire/danse/', '/histoire/hip-hop/'], '/cirque/': ['/histoire/cirque/', '/histoire/calisthenie/'], '/business/': ['/agenda/', '/lieux/'] };
+const DANS = { '/carte/': ['/agenda/', '/lieux/'] };
+for (const f of fs.readdirSync(path.join(root, 'content/histoires'))) { const h = JSON.parse(fs.readFileSync(path.join(root, 'content/histoires', f), 'utf8')); (DANS[`/${h.discipline.toLowerCase()}/`] ||= []).push(`/histoire/${f.slice(0, -5)}/`); }
 const NAV_BAS = [...NAV, ['Histoire', '/histoire/'], ['Mouvements', '/mouvements/'], ['Lieux', '/lieux/'], ['Agenda', '/agenda/'], ['Vidéos', '/videos/'], ...(articles.length ? [['Articles', '/articles/']] : []), ...(galerie.photos?.length || galerie.videos?.length ? [['Galerie', '/galerie/']] : [])];
 const JS_ACTIF = "document.documentElement.classList.add('js')";
-const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self'", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
+const CSP = ["default-src 'none'", `script-src 'self' 'sha256-${crypto.createHash('sha256').update(JS_ACTIF).digest('base64')}'`, "style-src 'self'", "img-src 'self' data: https://data.geopf.fr", "font-src 'self'", "media-src 'self'", 'frame-src https://www.youtube-nocookie.com https://player.vimeo.com', "connect-src 'self'", "manifest-src 'self'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const pages = [];
 function page(route, { titre, description, image, corps, noindex, type = 'website', jsonld, lecture }) {
   const canon = esc(domaine + route);
@@ -268,6 +269,7 @@ legal('/mentions-legales/', 'Mentions légales', [
 ]);
 legal('/confidentialite/', 'Confidentialité', [
   ['Aucun traceur', ['LUMIRA ne dépose aucun cookie, n’utilise aucun outil de mesure d’audience et ne revend aucune donnée. Les polices et les images sont hébergées sur le site lui-même.']],
+  ['Carte', ['Le fond de carte est fourni par l’IGN (data.geopf.fr), service public français. Quand une carte s’affiche, votre navigateur lui demande les images de la zone regardée : l’IGN reçoit donc votre adresse IP. La recherche de ville et votre position sont traitées sur votre appareil et ne nous sont pas envoyées.']],
   ['Vidéos YouTube et Vimeo', ['Les vidéos intégrées ne se chargent qu’au clic sur lecture. À ce moment, le service concerné peut collecter des données selon sa propre politique de confidentialité.']],
   ['Hébergement', ['Comme tout hébergeur, GitHub peut enregistrer l’adresse IP des visiteurs dans ses journaux techniques, selon sa déclaration de confidentialité.']],
   ['Vos droits', [`Si vous nous écrivez, vos messages servent uniquement à vous répondre. Conformément au RGPD, vous pouvez demander l’accès ou la suppression de ces échanges en nous écrivant sur Instagram (${t(R.instagram_nom)}).`]],

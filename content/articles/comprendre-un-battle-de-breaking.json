@@ -1,0 +1,62 @@
+{
+  "titre": "Ton premier battle : cinq choses à regarder",
+  "discipline": "Danse",
+  "histoire": "hip-hop",
+  "categorie": "Voir autrement",
+  "date": "2026-12-18",
+  "auteur": "Fabio Bedek",
+  "introduction": "Ça va vite, ça tourne, tout le monde crie. Voici comment savoir ce qui se joue dans le cercle.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "La première fois, on regarde surtout les figures qui tournent. C’est normal, elles sont spectaculaires. Mais un battle se gagne aussi ailleurs."
+    },
+    {
+      "_block": "titre",
+      "titre": "Les cinq critères des Jeux de Paris"
+    },
+    {
+      "_block": "texte",
+      "texte": "En 2024, les juges comparaient les deux danseurs sur cinq points.\n\n1. La technique : le contrôle du corps, l’équilibre, la force.\n\n2. Le vocabulaire : la variété des pas.\n\n3. L’exécution : est-ce net, ou est-ce que ça accroche ?\n\n4. La musicalité : est-ce que la danse répond à la musique ?\n\n5. L’originalité : est-ce qu’on a déjà vu ça cent fois ?"
+    },
+    {
+      "_block": "titre",
+      "titre": "Le détail à ne pas rater"
+    },
+    {
+      "_block": "texte",
+      "texte": "Aux Jeux, les danseurs ne connaissaient pas la musique à l’avance. Regarde le moment où un accent tombe : celui qui le marque avec un arrêt net a tout de suite le public avec lui."
+    },
+    {
+      "_block": "titre",
+      "titre": "Regarde les pieds"
+    },
+    {
+      "_block": "texte",
+      "texte": "Avant de descendre au sol, on danse debout. C’est le top rock. Il donne le style et la confiance. Essaie-le chez toi : tu ne regarderas plus jamais un battle pareil."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Essayer le top rock",
+      "lien": "/mouvements/pas-indien/"
+    },
+    {
+      "_block": "bouton",
+      "texte": "Trouver un battle ou un spectacle",
+      "lien": "/danse/#carte"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Wikipedia, Breaking at the 2024 Summer Olympics",
+      "lien": "https://en.wikipedia.org/wiki/Breaking_at_the_2024_Summer_Olympics"
+    },
+    {
+      "media": "ESPN",
+      "lien": "https://global.espn.com/olympics/story/_/id/40502044/olympics-breaking-format-rules-judging"
+    }
+  ]
+}

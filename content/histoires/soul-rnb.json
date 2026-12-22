@@ -1,0 +1,134 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire de la soul et du RnB",
+  "discipline": "Musique",
+  "parent": "musique",
+  "ordre": 3,
+  "accroche": "De l’église aux clubs, puis aux écouteurs : sept moments d’une musique qui parle au corps et au cœur.",
+  "chapitres": [
+    {
+      "annee": "Années 1940",
+      "titre": "Un nom pour une musique",
+      "texte": "Aux États-Unis, les maisons de disques cherchent comment appeler la musique populaire des Afro-Américains. Elles choisissent « rhythm and blues ». Un rythme lourd et insistant, un piano, des saxophones, une voix.",
+      "retenir": "RnB est d’abord un mot de vendeurs de disques.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Rhythm and blues",
+          "lien": "https://en.wikipedia.org/wiki/Rhythm_and_blues"
+        }
+      ]
+    },
+    {
+      "annee": "1954",
+      "titre": "Le gospel sort de l’église",
+      "texte": "Ray Charles entend un chant religieux à la radio, pendant une tournée. Il en garde l’élan et parle d’amour à la place. « I Got a Woman » est enregistré à Atlanta le 18 novembre 1954.",
+      "retenir": "Même ferveur, autre sujet : c’est l’idée de la soul.",
+      "mouvement": "souffle",
+      "sources": [
+        {
+          "media": "Wikipedia, I Got a Woman",
+          "lien": "https://en.wikipedia.org/wiki/I_Got_a_Woman"
+        }
+      ]
+    },
+    {
+      "annee": "1959",
+      "titre": "Une usine à tubes à Detroit",
+      "texte": "Le 12 janvier 1959, Berry Gordy fonde le label qui deviendra Motown. Son pari : une soul que tout le monde a envie de chanter.",
+      "retenir": "Un son reconnaissable vaut une signature.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Motown",
+          "lien": "https://en.wikipedia.org/wiki/Motown"
+        }
+      ]
+    },
+    {
+      "annee": "1967",
+      "titre": "Une reprise devient un hymne",
+      "texte": "Otis Redding avait écrit et chanté « Respect » en 1965. Aretha Franklin la réarrange en 1967 et en change la portée. C’est sa version qu’on connaît.",
+      "retenir": "Reprendre une chanson, c’est parfois la réécrire.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Respect",
+          "lien": "https://en.wikipedia.org/wiki/Respect_(song)"
+        }
+      ]
+    },
+    {
+      "annee": "1971",
+      "titre": "La soul regarde le monde",
+      "texte": "Avec « What’s Going On », Marvin Gaye se met à la place d’un soldat rentré du Vietnam. Il y chante la guerre, la pauvreté et la drogue.",
+      "retenir": "On peut chanter doucement des choses graves.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, What's Going On",
+          "lien": "https://en.wikipedia.org/wiki/What's_Going_On_(Marvin_Gaye_album)"
+        }
+      ]
+    },
+    {
+      "annee": "Fin des années 1980",
+      "titre": "Le RnB croise le hip-hop",
+      "texte": "Le producteur Teddy Riley mélange les voix du RnB et les rythmes du hip-hop. Un journaliste donne un nom à ce son en 1987 : new jack swing.",
+      "retenir": "Le RnB d’aujourd’hui vient en partie de ce croisement.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, New jack swing",
+          "lien": "https://en.wikipedia.org/wiki/New_jack_swing"
+        }
+      ]
+    },
+    {
+      "annee": "1998",
+      "titre": "Lauryn Hill fait les deux",
+      "texte": "Le 19 août 1998 sort « The Miseducation of Lauryn Hill ». Elle y chante et y rappe, sur une base de soul, de RnB, de reggae et de hip-hop. Elle écrit et produit presque tout.",
+      "retenir": "Chanter ou rapper : elle n’a pas choisi.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, The Miseducation of Lauryn Hill",
+          "lien": "https://en.wikipedia.org/wiki/The_Miseducation_of_Lauryn_Hill"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "D’où vient l’élan de « I Got a Woman » ?",
+      "choix": [
+        "D’un chant religieux",
+        "D’une valse",
+        "D’une publicité"
+      ],
+      "reponse": "D’un chant religieux",
+      "explication": "Ray Charles l’avait entendu à la radio en tournée."
+    },
+    {
+      "question": "Qui a écrit « Respect » ?",
+      "choix": [
+        "Aretha Franklin",
+        "Marvin Gaye",
+        "Otis Redding"
+      ],
+      "reponse": "Otis Redding",
+      "explication": "Aretha Franklin l’a réarrangée deux ans plus tard."
+    },
+    {
+      "question": "Où naît Motown ?",
+      "choix": [
+        "À Londres",
+        "À Detroit",
+        "À New York"
+      ],
+      "reponse": "À Detroit",
+      "explication": "En 1959, à l’initiative de Berry Gordy."
+    }
+  ]
+}

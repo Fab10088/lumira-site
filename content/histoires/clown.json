@@ -1,0 +1,121 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire du clown",
+  "discipline": "Cirque",
+  "parent": "cirque",
+  "ordre": 2,
+  "accroche": "On le croit simple, c’est peut-être le numéro le plus difficile : six moments pour regarder le clown autrement.",
+  "chapitres": [
+    {
+      "annee": "1770",
+      "titre": "Un bouche-trou",
+      "texte": "À Londres, Philip Astley engage un clown pour occuper le public entre deux numéros équestres. Il ne sait pas encore qu’il vient de donner au cirque son personnage le plus célèbre.",
+      "retenir": "Le clown naît dans les temps morts.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Philip Astley",
+          "lien": "https://en.wikipedia.org/wiki/Philip_Astley"
+        }
+      ]
+    },
+    {
+      "annee": "Début du XIXe siècle",
+      "titre": "Le visage blanc",
+      "texte": "Joseph Grimaldi devient la vedette comique de Londres. Son maquillage blanc marque tellement qu’on surnomme encore les clowns « Joey », comme lui.",
+      "retenir": "Le masque blanc vient du théâtre anglais.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Joseph Grimaldi",
+          "lien": "https://en.wikipedia.org/wiki/Joseph_Grimaldi"
+        }
+      ]
+    },
+    {
+      "annee": "Belle Époque",
+      "titre": "Foottit et Chocolat",
+      "texte": "À Paris, le clown blanc George Foottit joue avec Rafael, né à Cuba et connu sous le nom de Chocolat. Leur duo a un immense succès. Il repose aussi sur les clichés racistes de l’époque. Longtemps oublié, Rafael a retrouvé sa place dans l’histoire.",
+      "retenir": "Rire d’un numéro n’empêche pas de regarder ce qu’il raconte de son temps.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Chocolat",
+          "lien": "https://fr.wikipedia.org/wiki/Chocolat_(clown)"
+        }
+      ]
+    },
+    {
+      "annee": "1909 à 1940",
+      "titre": "Trois frères",
+      "texte": "Paul, François et Albert Fratellini deviennent célèbres dans le monde entier. À trois, les rôles se précisent : l’élégant, le raisonnable, le maladroit.",
+      "retenir": "Le comique vient de la relation, pas du costume.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Famille Fratellini",
+          "lien": "https://fr.wikipedia.org/wiki/Famille_Fratellini"
+        }
+      ]
+    },
+    {
+      "annee": "Première moitié du XXe siècle",
+      "titre": "Un seul numéro, toute une vie",
+      "texte": "Le Suisse Grock retravaille le même numéro pendant des années. Musicien, il a composé près de 2 500 mélodies.",
+      "retenir": "Refaire mille fois la même chose, c’est aussi inventer.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Grock",
+          "lien": "https://fr.wikipedia.org/wiki/Grock"
+        }
+      ]
+    },
+    {
+      "annee": "1991",
+      "titre": "Le clown entre à l’hôpital",
+      "texte": "Le Rire Médecin est fondé en France. Ses clowns formés jouent pour les enfants hospitalisés, leurs parents et les soignants.",
+      "retenir": "Le clown n’a pas besoin de piste.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Le Rire médecin",
+          "lien": "https://fr.wikipedia.org/wiki/Le_Rire_m%C3%A9decin"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Pourquoi Astley engage-t-il un clown ?",
+      "choix": [
+        "Pour remplir les pauses",
+        "Pour dresser les chevaux",
+        "Pour vendre des billets"
+      ],
+      "reponse": "Pour remplir les pauses",
+      "explication": "Entre deux numéros équestres."
+    },
+    {
+      "question": "Qu’a composé Grock ?",
+      "choix": [
+        "Un opéra",
+        "Aucune musique",
+        "Près de 2 500 mélodies"
+      ],
+      "reponse": "Près de 2 500 mélodies",
+      "explication": "C’était un clown musicien."
+    },
+    {
+      "question": "Que fait Le Rire Médecin ?",
+      "choix": [
+        "Louer des chapiteaux",
+        "Jouer à l’hôpital",
+        "Former des médecins"
+      ],
+      "reponse": "Jouer à l’hôpital",
+      "explication": "Pour les enfants, leurs parents et les soignants."
+    }
+  ]
+}

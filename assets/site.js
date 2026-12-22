@@ -61,81 +61,118 @@ document.querySelectorAll('.filtres').forEach((f) => f.addEventListener('click',
   document.querySelectorAll('.fil .news').forEach((c) => { c.hidden = b.dataset.filtre !== 'tout' && c.dataset.famille !== b.dataset.filtre; });
 }));
 
-// Dates et lieux les plus proches d'une ville, d'un code postal ou de soi (calcul fait sur l'appareil)
-const formLieux = document.querySelector('#lieux');
-if (formLieux) {
-  const $ = (q) => document.querySelector(q), dit = $('.etat-l'), listeL = $('.lieux'), listeE = $('.evts'), ici = $('#ici'), champ = $('#ou'), quand = $('#quand'), plus = $('#plus'), style = $('#style'), points = $('#pts-dates'), form2 = $('#lieux-2'), dit2 = $('.etat-2');
+// Carte interactive : dates et lieux de la zone affichée. Tout le calcul se fait sur l'appareil.
+const blocCarte = document.querySelector('.mapx');
+if (blocCarte) {
+  const $ = (q) => blocCarte.querySelector(q), $$ = (q) => blocCarte.querySelectorAll(q);
+  const zone = $('.mapx-c'), liste = $('.mapx-l'), dit = $('.etat-l'), champ = $('[name=ou]'), quand = $('[name=quand]'), style = $('[name=style]'), plus = $('.mapx-p'), grand = $('.mapx-g button');
   const simple = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte').trim();
   const el = (n, texte, classe) => { const e = document.createElement(n); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; };
-  const pris = {}, charger = (u) => (pris[u] ||= fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { delete pris[u]; throw e; }));
-  const tout = async () => { const [l, e] = await Promise.all([charger('/lieux.json'), listeE ? charger('/evenements.json') : { evenements: [] }]); noms = l.disciplines; return { disc: l.disciplines.map(simple), noms: l.disciplines, types: l.types, lieux: l.lieux, evts: e.evenements }; };
-  let noms = [], disc = formLieux.dataset.disc || '', centre = null, nomCentre = '', montres = 20;
-  const km = (la, lo) => { const r = Math.PI / 180, h = Math.sin((la - centre[0]) * r / 2) ** 2 + Math.cos(la * r) * Math.cos(centre[0] * r) * Math.sin((lo - centre[1]) * r / 2) ** 2; return 12742 * Math.asin(Math.sqrt(h)); };
-  const loin = (k) => (k < 1 ? 'à moins de 1 km' : `à ${Math.round(k)} km`);
   const lien = (href, texte, nom, rel = 'noopener') => { const a = el('a', texte); a.href = href; if (!href.startsWith('/')) { a.target = '_blank'; a.rel = rel; } a.setAttribute('aria-label', `${texte} : ${nom}`); return a; };
   const adresse = (a, v) => { const p = a.split(',').map((x) => x.trim()).filter((x) => x && simple(x) !== simple(v)).join(', '); return simple(p).includes(simple(v)) ? p : [p, v].filter(Boolean).join(', '); };
   const jour = (s) => new Date(s.length > 10 ? s : s + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short' });
   const heure = (s) => (s.length > 10 ? s.slice(11, 16).replace(':', ' h ').replace(/^0/, '').replace(/ 00$/, '') : '');
-  const duStyle = (e) => (!disc || simple(noms[e[0]]) === disc) && (!style?.value || (e[12] || []).includes(+style.value));
-  const lesDates = (b) => {
+  const pluriel = (n, mot) => `${n.toLocaleString('fr-FR')} ${mot}${n > 1 ? 's' : ''}`;
+  const lire = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const script = (src) => new Promise((ok, ko) => { const s = el('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.append(s); });
+  let disc = blocCarte.dataset.disc, couche = blocCarte.dataset.couche, b, carte, groupe, moi, choix = [], montres = 20, pret;
+  const itineraire = (l) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([l[2], l[3], l[4], l[5]].filter(Boolean).join(', '));
+  const typeDe = (l) => (typeof l[1] === 'number' ? b.types[l[1]] : l[1]);
+
+  // Fiche ouverte au clic sur un point
+  const fiche = (xs) => {
+    const d = el('div', '', 'fiche-c');
+    if (couche === 'lieux') xs.slice(0, 5).forEach(({ x }) => { d.append(el('b', x[2]), el('p', `${typeDe(x)}, ${adresse(x[3], x[5])}`), lien(x[8]?.site || itineraire(x), x[8]?.site ? 'Voir le site' : 'Itinéraire', x[2])); });
+    else { d.append(el('p', xs[0].x[2] || xs[0].x[5])); xs.slice(0, 5).forEach(({ x, d: ds }) => { d.append(el('b', x[1]), el('p', [jour(ds[0]), heure(ds[0])].filter(Boolean).join(', ')), lien(x[9], 'Infos', x[1])); }); }
+    if (xs.length > 5) d.append(el('p', `Et ${xs.length - 5} de plus dans la liste.`));
+    return d;
+  };
+  const placer = () => {
     const a = new Date().toLocaleString('sv-SE').slice(0, 16).replace(' ', 'T'), fin = new Date(Date.now() + quand.value * 864e5).toLocaleDateString('sv-SE') + 'T99';
-    const v = b.evts.filter(duStyle).map((e) => ({ e, k: km(e[6], e[7]), d: e[8].filter((x) => (x.length > 10 ? x >= a : x >= a.slice(0, 10)) && x <= fin) })).filter((x) => x.d.length);
-    let rayon = 30; while (rayon < 120 && v.filter((x) => x.k <= rayon).length < 5) rayon += 30;
-    const p = v.filter((x) => x.k <= rayon).sort((x, y) => x.d[0].localeCompare(y.d[0]) || x.k - y.k);
-    listeE.replaceChildren(...p.slice(0, montres).map(({ e, k, d }) => {
-      const li = el('li', '', 'd-' + b.disc[e[0]]), h = el('time', jour(d[0])), g = el('div'), n = Math.max(d.length, quand.value === '120' ? e[10] : 0) - 1;
-      h.dateTime = d[0]; if (heure(d[0])) h.append(el('b', heure(d[0])));
-      g.append(el('h4', e[1]), el('p', [[e[2], adresse(e[3], e[5])].filter(Boolean).join(', '), loin(k), n > 0 ? `et ${n} autre${n > 1 ? 's' : ''} date${n > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ')));
-      li.append(h, g, lien(e[9], 'Infos', e[1])); return li;
+    const garde = (x) => !disc || b.disc[x[0]] === disc;
+    choix = couche === 'lieux' ? b.lieux.filter(garde).map((x) => ({ x }))
+      : b.evts.filter((x) => garde(x) && (!style?.value || (x[12] || []).includes(+style.value))).map((x) => ({ x, d: x[8].filter((y) => (y.length > 10 ? y >= a : y >= a.slice(0, 10)) && y <= fin) })).filter((e) => e.d.length).sort((e, f) => e.d[0].localeCompare(f.d[0]));
+    const points = new Map();
+    for (const e of choix) { const k = `${e.x[6].toFixed(4)},${e.x[7].toFixed(4)}`; if (!points.has(k)) points.set(k, []); points.get(k).push(e); }
+    groupe.clearLayers();
+    groupe.addLayers([...points.values()].map((xs) => {
+      const m = L.marker([xs[0].x[6], xs[0].x[7]], { n: xs.length, alt: xs[0].x[2] || xs[0].x[1], icon: L.divIcon({ className: `epingle ${couche === 'lieux' ? 'carree ' : ''}d-${b.disc[xs[0].x[0]]}`, iconSize: [22, 22] }) });
+      m.bindPopup(() => fiche(xs), { maxWidth: 270, maxHeight: 260 }); xs.forEach((e) => { e.m = m; }); return m;
     }));
-    plus.hidden = p.length <= montres;
-    return [p.length, rayon];
+    montres = 20; lister();
   };
-  const lesLieux = (b) => {
-    const v = b.lieux.filter((l) => !disc || b.disc[l[0]] === disc).map((l) => ({ l, k: km(l[6], l[7]) })).map((x) => ({ ...x, s: Boolean(x.l[8]?.sponsor) && x.k < 30 })).sort((x, y) => y.s - x.s || x.k - y.k).slice(0, listeE ? 12 : 20);
-    listeL.replaceChildren(...v.map(({ l, k, s }) => {
-      const li = el('li', '', 'd-' + b.disc[l[0]]), g = el('div'), h = el('h3', l[2]), type = typeof l[1] === 'number' ? b.types[l[1]] : l[1];
-      if (s) h.append(el('small', 'Sponsorisé'));
-      g.append(h, el('p', [type, [l[3], `${l[4]} ${l[5]}`.trim()].filter(Boolean).join(', '), loin(k)].join(' · ')));
-      if (l[8]?.texte) g.append(el('p', l[8].texte));
-      const site = l[8]?.site;
-      li.append(g, lien(site || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent([l[2], l[3], l[4], l[5]].filter(Boolean).join(', ')), site ? 'Voir le site' : 'Itinéraire', `${l[2]}, ${l[5]}`, s ? 'noopener sponsored' : 'noopener')); return li;
+  const lister = () => {
+    const vue = carte.getBounds(), c = carte.getCenter();
+    let v = choix.filter(({ x }) => vue.contains([x[6], x[7]]));
+    if (couche === 'lieux') v = v.map((e) => ({ ...e, s: Boolean(e.x[8]?.sponsor), k: c.distanceTo([e.x[6], e.x[7]]) })).sort((e, f) => f.s - e.s || e.k - f.k);
+    liste.replaceChildren(...v.slice(0, montres).map((e) => {
+      const { x, d, m } = e, li = el('li', '', 'd-' + b.disc[x[0]]), g = el('div'), h = el('h4'), nom = couche === 'lieux' ? x[2] : x[1], t = el('button', nom);
+      t.type = 'button'; t.title = 'Voir sur la carte'; t.addEventListener('click', () => { if (innerWidth < 960) zone.scrollIntoView({ block: 'center' }); groupe.zoomToShowLayer(m, () => m.openPopup()); });
+      h.append(t);
+      if (couche === 'lieux') {
+        if (e.s) h.append(el('small', 'Sponsorisé'));
+        g.append(h, el('p', [typeDe(x), [x[3], `${x[4]} ${x[5]}`.trim()].filter(Boolean).join(', ')].join(' · ')));
+        if (x[8]?.texte) g.append(el('p', x[8].texte));
+        li.classList.add('sans-h'); li.append(g, lien(x[8]?.site || itineraire(x), x[8]?.site ? 'Voir le site' : 'Itinéraire', nom, e.s ? 'noopener sponsored' : 'noopener'));
+      } else {
+        const q = el('time', jour(d[0])), n = Math.max(d.length, quand.value === '120' ? x[10] : 0) - 1;
+        q.dateTime = d[0]; if (heure(d[0])) q.append(el('b', heure(d[0])));
+        g.append(h, el('p', [[x[2], adresse(x[3], x[5])].filter(Boolean).join(', '), n > 0 ? `et ${pluriel(n, 'autre')} date${n > 1 ? 's' : ''}` : ''].filter(Boolean).join(' · ')));
+        li.append(q, g, lien(x[9], 'Infos', nom));
+      }
+      return li;
     }));
-    return v.length;
+    plus.hidden = v.length <= montres;
+    dit.textContent = v.length ? `${pluriel(v.length, couche === 'lieux' ? 'lieu' : 'date').replace('lieus', 'lieux')} dans la zone affichée.` : 'Rien dans cette zone. Dézoome ou change de filtre.';
   };
-  const montrer = async () => {
-    document.querySelectorAll('.pts').forEach((p) => p.classList.toggle('cache', Boolean(disc) && p.dataset.disc !== disc));
-    if (!centre && !style) return;
-    const b = await tout(), mots = [];
-    if (points) points.setAttribute('d', [...new Set(b.evts.filter((e) => duStyle(e) && e[6] > 41 && e[6] < 51.5 && e[7] > -5.5 && e[7] < 10).map((e) => `M${((e[7] + 5.3) * 41.2).toFixed(1)} ${((51.3 - e[6]) * 60).toFixed(1)}h0`))].join(''));
-    if (!centre) { const n = b.evts.filter(duStyle).length; dit.textContent = `${n.toLocaleString('fr-FR')} date${n > 1 ? 's' : ''} en France. Écris ta ville pour voir les plus proches.`; return; }
-    ici?.setAttribute('cx', (centre[1] + 5.3) * 41.2); ici?.setAttribute('cy', (51.3 - centre[0]) * 60);
-    if (listeE) { const [n, r] = lesDates(b); mots.push(n ? `${n} date${n > 1 ? 's' : ''} à moins de ${r} km ${nomCentre}` : `Aucune date recensée à moins de ${r} km ${nomCentre}`); }
-    if (listeL) { const n = lesLieux(b); if (dit2) dit2.textContent = `Les ${n} lieux les plus proches ${nomCentre}.`; else mots.push(listeE ? `les ${n} lieux les plus proches` : `Les ${n} lieux les plus proches ${nomCentre}`); }
-    dit.textContent = mots.join(', et ') + '.';
+  // Cadre la carte assez large pour montrer au moins cinq résultats
+  const aller = (la, lo) => {
+    const p = L.latLng(la, lo), r = [12, 25, 50, 100].find((km) => choix.filter(({ x }) => p.distanceTo([x[6], x[7]]) < km * 1000).length >= 5) || 100;
+    moi.setLatLng(p).addTo(carte); montres = 20; carte.fitBounds(p.toBounds(r * 2000), { animate: false });
   };
-  const panne = () => { dit.textContent = 'La liste ne se charge pas. Vérifie ta connexion et réessaie.'; if (dit2) dit2.textContent = dit.textContent; };
-  const lancer = () => { montres = 20; montrer().catch(panne); };
-  formLieux.addEventListener('click', (e) => { const b = e.target.closest('[data-filtre]'); if (!b) return; formLieux.querySelectorAll('[data-filtre]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); disc = b.dataset.filtre; lancer(); });
-  quand?.addEventListener('change', lancer);
-  style?.addEventListener('change', lancer);
-  form2?.addEventListener('submit', (e) => { e.preventDefault(); champ.value = $('#ou-2').value; if (champ.value.trim()) formLieux.requestSubmit(); else $('#ou-2').focus(); });
-  plus?.addEventListener('click', () => { montres += 20; montrer().catch(panne); });
-  formLieux.addEventListener('submit', (e) => {
+  const demarrer = () => (pret ||= (async () => {
+    const css = el('link'); css.rel = 'stylesheet'; css.href = '/assets/carte/leaflet.css'; document.head.prepend(css);
+    const [l, e] = await Promise.all([lire('/lieux.json'), lire('/evenements.json'), script('/assets/carte/leaflet.js').then(() => script('/assets/carte/grappes.js'))]);
+    b = { disc: l.disciplines.map(simple), types: l.types, lieux: l.lieux, evts: e.evenements };
+    zone.replaceChildren();
+    carte = L.map(zone, { zoomControl: false, scrollWheelZoom: blocCarte.dataset.pleine === '1', minZoom: 3, maxZoom: 18 }).fitBounds([[42.3, -4.8], [51.1, 8.2]]);
+    L.control.zoom({ zoomInTitle: 'Zoomer', zoomOutTitle: 'Dézoomer' }).addTo(carte);
+    carte.attributionControl.setPrefix('<a href="https://leafletjs.com/">Leaflet</a>');
+    L.tileLayer('https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}', { maxZoom: 18, attribution: '© <a href="https://geoservices.ign.fr/">IGN</a>' }).addTo(carte);
+    groupe = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 46, iconCreateFunction: (c) => { const n = c.getAllChildMarkers().reduce((s, m) => s + m.options.n, 0), t = n < 10 ? 34 : n < 100 ? 42 : 52; return L.divIcon({ html: `<span>${n}</span>`, className: 'grappe', iconSize: [t, t] }); } }).addTo(carte);
+    moi = L.marker([0, 0], { interactive: false, keyboard: false, icon: L.divIcon({ className: 'moi', iconSize: [18, 18] }) });
+    carte.on('moveend', () => lister()); carte.on('click', () => carte.scrollWheelZoom.enable());
+    zone.addEventListener('mouseleave', () => { if (blocCarte.dataset.pleine !== '1' && !blocCarte.classList.contains('plein')) carte.scrollWheelZoom.disable(); });
+    placer();
+  })().catch((e) => { pret = null; dit.textContent = 'La carte ne se charge pas. Vérifie ta connexion et réessaie.'; throw e; }));
+  const refaire = () => demarrer().then(placer).catch(() => {});
+  new IntersectionObserver((v, o) => { if (v.some((x) => x.isIntersecting)) { o.disconnect(); demarrer().catch(() => {}); } }, { rootMargin: '500px' }).observe(blocCarte);
+  blocCarte.addEventListener('click', (e) => {
+    const f = e.target.closest('[data-filtre],[data-voir]'); if (!f) return;
+    f.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === f)));
+    if ('voir' in f.dataset) { couche = f.dataset.voir; $$('.pour-dates').forEach((x) => { x.hidden = couche === 'lieux'; }); } else { disc = f.dataset.filtre; if (style && disc && disc !== 'musique') style.value = ''; }
+    refaire();
+  });
+  quand.addEventListener('change', refaire); style?.addEventListener('change', refaire);
+  plus.addEventListener('click', () => { montres += 20; lister(); });
+  $('form').addEventListener('submit', (e) => {
     e.preventDefault(); const q = simple(champ.value); if (!q) { champ.focus(); return; }
-    tout().then((b) => {
+    demarrer().then(() => {
       const cp = /^\d+$/.test(q), base = [...b.lieux, ...b.evts], exact = base.filter((l) => (cp ? l[4].startsWith(q) : simple(l[5]) === q));
       const v = exact.length ? exact : base.filter((l) => (cp ? q.length === 5 && l[4].startsWith(q.slice(0, 2)) : simple(l[5]).startsWith(q)));
-      if (!v.length) { dit.textContent = `Ville introuvable : « ${champ.value.trim()} ». Essaie une ville plus grande à côté.`; if (dit2) dit2.textContent = dit.textContent; listeL?.replaceChildren(); listeE?.replaceChildren(); if (plus) plus.hidden = true; centre = null; ici?.setAttribute('cx', -50); return; }
+      if (!v.length) { dit.textContent = `Ville introuvable : « ${champ.value.trim()} ». Essaie une ville plus grande à côté.`; return; }
       const ref = v.filter((l) => simple(l[5]) === simple(v[0][5])), milieu = (i) => ref.map((l) => l[i]).sort((x, y) => x - y)[ref.length >> 1];
-      centre = [milieu(6), milieu(7)]; nomCentre = `de ${ref[0][5]}`; if (form2) $('#ou-2').value = champ.value; lancer();
-    }).catch(panne);
+      aller(milieu(6), milieu(7));
+    }).catch(() => {});
   });
-  $('#autour').addEventListener('click', () => {
+  $('[data-autour]').addEventListener('click', () => {
     if (!navigator.geolocation) { dit.textContent = 'Ton navigateur ne donne pas ta position. Écris une ville.'; return; }
     dit.textContent = 'Recherche de ta position…';
-    navigator.geolocation.getCurrentPosition(({ coords: c }) => { centre = [c.latitude, c.longitude]; nomCentre = 'de toi'; lancer(); }, () => { dit.textContent = 'Position non disponible. Écris une ville.'; }, { timeout: 10000 });
+    navigator.geolocation.getCurrentPosition(({ coords: c }) => demarrer().then(() => aller(c.latitude, c.longitude)).catch(() => {}), () => { dit.textContent = 'Position non disponible. Écris une ville.'; }, { timeout: 10000 });
   });
+  const agrandir = (oui) => { blocCarte.classList.toggle('plein', oui); document.documentElement.classList.toggle('fige', oui); grand.textContent = oui ? 'Réduire' : 'Agrandir'; grand.setAttribute('aria-pressed', String(oui)); if (carte) { carte.invalidateSize(); if (oui) carte.scrollWheelZoom.enable(); } };
+  grand.addEventListener('click', () => agrandir(!blocCarte.classList.contains('plein')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && blocCarte.classList.contains('plein')) agrandir(false); });
 }
 
 // Silhouettes : étape par étape, ou en continu

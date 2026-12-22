@@ -1,0 +1,61 @@
+{
+  "titre": "Le cirque sans fauves, c’est pour 2028",
+  "discipline": "Cirque",
+  "histoire": "cirque",
+  "categorie": "Actu cirque",
+  "date": "2026-12-21",
+  "auteur": "Fabio Bedek",
+  "introduction": "La loi est votée depuis 2021. Voici ce qui change, ce qui ne change pas, et pourquoi le cirque a déjà commencé sa mue.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "Le cirque est né autour du cheval. Les fauves sont venus ensuite, et ils vont quitter les cirques itinérants."
+    },
+    {
+      "_block": "titre",
+      "titre": "Ce que dit la loi"
+    },
+    {
+      "_block": "texte",
+      "texte": "La loi du 30 novembre 2021 fixe deux étapes. Depuis le 1er décembre 2023, les cirques itinérants ne peuvent plus acquérir ni faire se reproduire d’animaux sauvages. À partir du 1er décembre 2028, ils ne pourront plus en présenter.\n\nSelon le ministère de la Transition écologique, environ 600 animaux sont concernés, dont près de 400 fauves."
+    },
+    {
+      "_block": "titre",
+      "titre": "Ce qui ne change pas"
+    },
+    {
+      "_block": "texte",
+      "texte": "La loi vise les animaux sauvages. Les animaux domestiques, comme le cheval ou le chien, ne sont pas concernés par cette interdiction."
+    },
+    {
+      "_block": "titre",
+      "titre": "Le corps au centre de la piste"
+    },
+    {
+      "_block": "texte",
+      "texte": "Depuis les années 1970, des compagnies ont choisi de se passer d’animaux. Acrobatie, théâtre, musique : le spectacle repose sur les artistes. Va voir un cirque contemporain et un cirque traditionnel le même hiver. Tu verras deux façons très différentes de tenir un public."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Trouver un cirque près de chez toi",
+      "lien": "/cirque/#carte"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Ministère de la Transition écologique",
+      "lien": "https://www.ecologie.gouv.fr/presse/accompagnement-filiere-circassienne-interdiction-animaux-sauvages-cirques-2028"
+    },
+    {
+      "media": "Vie publique",
+      "lien": "https://www.vie-publique.fr/loi/278249-loi-lutte-contre-la-maltraitance-animale"
+    },
+    {
+      "media": "Sénat",
+      "lien": "https://www.senat.fr/questions/base/2025/qSEQ251006387.html"
+    }
+  ]
+}

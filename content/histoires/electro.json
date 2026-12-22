@@ -1,0 +1,138 @@
+{
+  "publier": true,
+  "note": "",
+  "titre": "L’histoire de la musique électronique",
+  "discipline": "Musique",
+  "parent": "musique",
+  "ordre": 6,
+  "accroche": "Une antenne qu’on joue sans la toucher, une autoroute, une chambre à Paris : sept moments pour comprendre l’électro.",
+  "chapitres": [
+    {
+      "annee": "1928",
+      "titre": "Jouer sans toucher",
+      "texte": "Léon Theremin fait breveter un instrument étrange : deux antennes, et des mains qui bougent dans l’air. L’une règle la hauteur, l’autre le volume.",
+      "retenir": "Le premier geste de l’électro est presque une danse.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Theremin",
+          "lien": "https://en.wikipedia.org/wiki/Theremin"
+        }
+      ]
+    },
+    {
+      "annee": "Années 1940",
+      "titre": "Le bruit devient musique",
+      "texte": "En France, Pierre Schaeffer compose avec des sons enregistrés, qu’il coupe, ralentit et assemble. Il appelle cela la musique concrète.",
+      "retenir": "L’idée du sample est déjà là.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Musique concrète",
+          "lien": "https://fr.wikipedia.org/wiki/Musique_concr%C3%A8te"
+        }
+      ]
+    },
+    {
+      "annee": "1964 à 1968",
+      "titre": "Un son qu’on fabrique",
+      "texte": "Robert Moog met au point son synthétiseur en 1964. En 1968, Wendy Carlos joue Bach dessus, et le disque se vend très bien. Le grand public découvre l’instrument.",
+      "retenir": "Un nouvel outil perce souvent avec un vieux répertoire.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Moog synthesizer",
+          "lien": "https://en.wikipedia.org/wiki/Moog_synthesizer"
+        }
+      ]
+    },
+    {
+      "annee": "1974",
+      "titre": "22 minutes d’autoroute",
+      "texte": "Le groupe allemand Kraftwerk sort « Autobahn ». Le morceau-titre dure 22 minutes. Synthétiseurs et boîtes à rythmes prennent presque toute la place.",
+      "retenir": "La machine devient un style, pas un effet.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Autobahn",
+          "lien": "https://en.wikipedia.org/wiki/Autobahn_(album)"
+        }
+      ]
+    },
+    {
+      "annee": "1977",
+      "titre": "La machine fait danser",
+      "texte": "Donna Summer chante « I Feel Love », produit par Giorgio Moroder et Pete Bellotte. Le son est construit autour d’un synthétiseur Moog, pour imaginer le futur.",
+      "retenir": "Une voix humaine sur un moteur : la recette sert encore.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, I Feel Love",
+          "lien": "https://en.wikipedia.org/wiki/I_Feel_Love"
+        }
+      ]
+    },
+    {
+      "annee": "Années 1980",
+      "titre": "Chicago invente la house",
+      "texte": "Dans les clubs noirs et gays de Chicago, des DJ transforment le disco avec un rythme plus mécanique. Frankie Knuckles est l’un de ceux qui font connaître ce son.",
+      "retenir": "La house est née d’une communauté, pas d’une machine.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, House music",
+          "lien": "https://en.wikipedia.org/wiki/House_music"
+        },
+        {
+          "media": "Wikipedia, Frankie Knuckles",
+          "lien": "https://en.wikipedia.org/wiki/Frankie_Knuckles"
+        }
+      ]
+    },
+    {
+      "annee": "1997",
+      "titre": "Fait à la maison",
+      "texte": "Daft Punk sort « Homework » le 20 janvier 1997. Le titre le dit : l’album a été enregistré dans un studio à la maison. Il se classe dans 14 pays.",
+      "retenir": "On peut partir d’une chambre et faire danser le monde.",
+      "mouvement": "",
+      "sources": [
+        {
+          "media": "Wikipedia, Homework",
+          "lien": "https://en.wikipedia.org/wiki/Homework_(Daft_Punk_album)"
+        }
+      ]
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Comment joue-t-on du theremin ?",
+      "choix": [
+        "Sans le toucher",
+        "Avec un archet",
+        "En soufflant"
+      ],
+      "reponse": "Sans le toucher",
+      "explication": "Les mains bougent près de deux antennes."
+    },
+    {
+      "question": "Où naît la house ?",
+      "choix": [
+        "À Paris",
+        "À Berlin",
+        "À Chicago"
+      ],
+      "reponse": "À Chicago",
+      "explication": "Dans les clubs, au début des années 1980."
+    },
+    {
+      "question": "Pourquoi « Homework » s’appelle-t-il ainsi ?",
+      "choix": [
+        "C’est un nom de rue",
+        "Il a été enregistré à la maison",
+        "Il parle d’école"
+      ],
+      "reponse": "Il a été enregistré à la maison",
+      "explication": "Le titre fait référence au studio à domicile."
+    }
+  ]
+}

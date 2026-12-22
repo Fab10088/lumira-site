@@ -1,0 +1,57 @@
+{
+  "titre": "Va au concert, garde tes oreilles",
+  "discipline": "Musique",
+  "histoire": "musique",
+  "categorie": "Pratique",
+  "date": "2026-12-22",
+  "auteur": "Fabio Bedek",
+  "introduction": "Des bouchons gratuits t’attendent dans les salles, et peu de gens le savent. Quatre réflexes pour profiter sans le payer après.",
+  "image": "",
+  "image_description": "",
+  "publier": true,
+  "blocs": [
+    {
+      "_block": "texte",
+      "texte": "Un concert, on l’attend parfois des mois. Ce serait dommage d’en repartir avec un sifflement dans les oreilles."
+    },
+    {
+      "_block": "titre",
+      "titre": "Les bouchons sont gratuits"
+    },
+    {
+      "_block": "texte",
+      "texte": "En France, un décret de 2017 oblige les lieux qui diffusent régulièrement de la musique amplifiée à mettre des protections à disposition du public, gratuitement. Demande au bar, à l’accueil ou au vestiaire. Pour un enfant, il faut un casque adapté."
+    },
+    {
+      "_block": "titre",
+      "titre": "Quatre réflexes simples"
+    },
+    {
+      "_block": "texte",
+      "texte": "1. Ne te colle pas aux enceintes. Quelques mètres changent beaucoup de choses.\n\n2. Sors faire une pause. Tes oreilles se reposent dans le calme.\n\n3. Mets les bouchons avant d’avoir mal, pas après.\n\n4. Laisse passer une nuit calme avant de remettre ton casque."
+    },
+    {
+      "_block": "titre",
+      "titre": "Quand s’inquiéter"
+    },
+    {
+      "_block": "texte",
+      "texte": "Si un sifflement ou une impression d’oreille bouchée dure le lendemain, n’attends pas : appelle un médecin rapidement."
+    },
+    {
+      "_block": "bouton",
+      "texte": "Trouver un concert près de chez toi",
+      "lien": "/musique/#carte"
+    }
+  ],
+  "sources": [
+    {
+      "media": "Ministère de la Transition écologique, décret n° 2017-1244",
+      "lien": "https://www.developpement-durable.gouv.fr/sites/default/files/2017.08.10_renforcement_pr%C3%A9vention_bruit.pdf"
+    },
+    {
+      "media": "ARS Normandie",
+      "lien": "https://www.normandie.ars.sante.fr/media/39799/download"
+    }
+  ]
+}
