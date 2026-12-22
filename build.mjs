@@ -176,7 +176,7 @@ ${frise(e, liste)}<section class="list"><div class="wrap">${liste.length ? `<div
 const Q = P['qui-je-suis'];
 page('/qui-je-suis/', {
   titre: 'Qui je suis · LUMIRA', description: Q.introduction, image: Q.image, corps: `
-${entete(Q.surtitre, Q.titre, '', 'short')}<section class="bio"><div class="wrap"><div class="photo">${img(Q.image, Q.image_description, false)}</div><div>${lead(Q.introduction)}<p class="body">${t(Q.texte)}</p></div></div></section>
+${entete(Q.surtitre, Q.titre, '', 'short')}<section class="bio"><div class="wrap"><div class="photo">${img(Q.image, Q.image_description, false)}</div><div>${lead(Q.introduction)}${String(Q.texte).split(/\n\s*\n/).map((x) => `<p class="body">${t(x)}</p>`).join('')}</div></div></section>
 <section class="part"><div class="wrap"><div class="tint reveal"><p class="kicker">Partenariats &#38; collaborations</p><h2 class="h2">${t(Q.partenariat_titre)}</h2><p class="body">${t(Q.partenariat_texte)}</p>${btn('Écrire sur Instagram', R.instagram, ext)}</div></div></section>`,
 });
 
